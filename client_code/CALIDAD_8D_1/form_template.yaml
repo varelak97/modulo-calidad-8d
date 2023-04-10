@@ -1,0 +1,17 @@
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{}'}
+components:
+- type: ColumnPanel
+  properties: {role: card, col_widths: '{}'}
+  name: card_1
+  layout_properties: {grid_position: 'ETKPGN,FQDTOF'}
+  components:
+  - type: Label
+    properties: {role: headline, align: center, tooltip: '', border: '', foreground: '',
+      visible: true, text: REPORTE DE ACCIONES CORRECTIVAS, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: ''}
+    name: label_reporte_acciones_correctivas
+    layout_properties: {grid_position: 'JZALJD,URMFDL'}
+is_package: true

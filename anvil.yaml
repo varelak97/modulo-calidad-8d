@@ -1,6 +1,10 @@
 allow_embedding: false
-package_name: Material_Design_1
-name: Material Design 1
-startup_form: Form1
+package_name: Modulo_Calidad_8D
+startup: {type: form, module: A_Inicio}
+name: Modulo_Calidad_8D
+startup_form: null
 runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
-services: []
+services:
+- source: /runtime/services/tables.yml
+  client_config: {}
+  server_config: {}
