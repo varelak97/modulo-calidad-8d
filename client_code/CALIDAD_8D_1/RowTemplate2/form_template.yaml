@@ -1,0 +1,40 @@
+container: {type: DataRowPanel}
+components:
+- type: TextArea
+  properties: {role: null, align: left, height: '', tooltip: '', placeholder: Escribe aquí la actividad,
+    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+    auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
+    background: '', bold: false, underline: false}
+  name: text_area_actividad
+  layout_properties: {column: NKFPHV}
+- type: DropDown
+  properties:
+    role: null
+    align: full
+    tooltip: ''
+    placeholder: -- ELEGIR --
+    border: ''
+    enabled: true
+    foreground: ''
+    items: []
+    visible: true
+    font_size: null
+    font: ''
+    spacing_above: small
+    spacing_below: small
+    italic: false
+    background: ''
+    bold: false
+    underline: false
+    include_placeholder: true
+  name: drop_down_responsable
+  layout_properties: {column: LYXPWE}
+- type: DatePicker
+  properties: {}
+  name: date_picker_fecha_planeada
+  layout_properties: {column: YGPODS}
+- type: DatePicker
+  properties: {}
+  name: date_picker_fecha_alcanzada
+  layout_properties: {column: NXOEQM}
+is_package: true

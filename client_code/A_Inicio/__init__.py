@@ -1,5 +1,6 @@
 from ._anvil_designer import A_InicioTemplate
 from anvil import *
+from ..CALIDAD_8D_1 import CALIDAD_8D_1
 
 class A_Inicio(A_InicioTemplate):
   def __init__(self, **properties):
@@ -7,3 +8,7 @@ class A_Inicio(A_InicioTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+
+  def form_show(self, **event_args):
+    open_form('CALIDAD_8D_1', None, None)
+
