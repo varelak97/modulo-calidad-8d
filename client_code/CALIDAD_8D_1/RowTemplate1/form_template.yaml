@@ -7,6 +7,7 @@ components:
     background: '', bold: false, underline: false}
   name: text_box_integrante
   layout_properties: {column: NOMTZE}
+  event_bindings: {change: text_box_integrante_change, lost_focus: text_box_integrante_lost_focus}
 - type: DropDown
   properties:
     role: null

@@ -220,6 +220,7 @@ components:
           italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
         name: button_agregar_integrante_equipo_de_trabajo
         layout_properties: {slot: footer}
+        event_bindings: {click: button_agregar_integrante_equipo_de_trabajo_click}
 - type: ColumnPanel
   properties: {role: card, col_widths: '{}'}
   name: card_paso_2

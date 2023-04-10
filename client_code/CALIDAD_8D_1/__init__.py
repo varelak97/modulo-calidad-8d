@@ -4,6 +4,8 @@ from anvil import *
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
   def __init__(self, numero_empleado, operacion, **properties):
     self.init_components(**properties)
+    #areas = [area.strip() for area in str(self.label_ref_areas.text).split(',')]
+    #alert(areas)
     #La siguiente línea es de prueba:
     operacion = "Generación 8D"
 
@@ -17,5 +19,10 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.repeating_panel_equipo_de_trabajo.items = [None]
       self.repeating_panel_acciones_de_contencion.items = [None]
       self.repeating_panel_inventarios.items = [None]
+
+  def button_agregar_integrante_equipo_de_trabajo_click(self, **event_args):
+    items = list(self.repeating_panel_equipo_de_trabajo.items)
+    items.append(None)
+    self.repeating_panel_equipo_de_trabajo.items = items
 
   
