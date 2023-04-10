@@ -1,10 +1,18 @@
 from ._anvil_designer import CALIDAD_8D_1Template
 from anvil import *
+import string
 
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
+  abecedario = string.ascii_letters + 'ñÑ '
+  ban_mal_integrante = False
+  
   def __init__(self, numero_empleado, operacion, **properties):
     self.init_components(**properties)
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
+    
+    areas = [area.strip().upper() for area in str(self.label_ref_areas.text).split(',')]
+    self.drop_down_departamento.items = areas
+
     
     #La siguiente línea es de prueba:
     operacion = "Generación 8D"
@@ -16,14 +24,43 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       #self.label_ref_lote.text = registro_existente['lote']
       #self.label_ref_numero_de_parte.text = registro_existente['numero_de_parte']
       #...y así con los demás campos.
-      self.repeating_panel_equipo_de_trabajo.items = []
-      areas = [area.strip().upper() for area in str(self.label_ref_areas.text).split(',')]
-      self.drop_down_departamento.items = areas
+      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
+      #APLICAR LA LÍNEA ANTERIOR PERO PARA LOS OTROS REPEATING PANELS. HAY QUE AGREGAR LABEL QUE INDICA LA CANTIDAD DE RENGLONES
+    
+      
 
   def depurar_entrada_de_texto(self, componente):
     while "  " in componente.text:
       componente.text = str(componente.text).replace('  ',' ')
-      componente.text = str(componente.text).strip()
+    componente.text = str(componente.text).strip().upper()
+
+  def actualizar_repeating_panel(self, repeating_panel, items, label):
+    repeating_panel.items = items
+    label.text = f"INTEGRANTES REGISTRADOS: {len(items)}"
+
+  def evaluar_boton_aniadir_integrante(self):
+    if len(self.text_box_integrante.text) > 0 and not self.ban_mal_integrante and self.drop_down_departamento.selected_value != None:
+      self.button_agregar_integrante_equipo_de_trabajo.enabled = True
+    else:
+      self.button_agregar_integrante_equipo_de_trabajo.enabled = False
+  
+  def text_box_integrante_change(self, **event_args):
+    self.ban_mal_integrante = False
+    self.label_nombre_invalido.visible = False
+    self.text_box_integrante.background = None
+    if len(self.text_box_integrante.text) > 0:
+      for caracter in self.text_box_integrante.text:
+        if caracter not in self.abecedario:
+          self.label_nombre_invalido.visible = True
+          self.ban_mal_integrante = True
+          self.text_box_integrante.background = 'theme:Red'     
+    self.evaluar_boton_aniadir_integrante()
+
+  def text_box_integrante_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_box_integrante)
+
+  def drop_down_departamento_change(self, **event_args):
+    self.evaluar_boton_aniadir_integrante()
   
   def button_agregar_integrante_equipo_de_trabajo_click(self, **event_args):
     items = list(self.repeating_panel_equipo_de_trabajo.items)
@@ -33,9 +70,15 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         "departamento":self.drop_down_departamento.selected_value
       }
     )
-    self.repeating_panel_equipo_de_trabajo.items = items
-
+    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
+    self.drop_down_departamento.selected_value = None
+    self.text_box_integrante.text = ""
+    self.text_box_integrante_change()
+  
   def eliminar_integrante_click(self, referencia, **event_args):
     items_inicial = list(self.repeating_panel_equipo_de_trabajo.items)
-    items = list(filter(lambda d:d['nombre_integrante'] != referencia, items_inicial))
-    self.repeating_panel_equipo_de_trabajo.items = items
+    items = list(filter(lambda d:d['nombre_integrante'] != referencia, items_inicial)) #¿Validar por puro nombre o también por depto?
+    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
+
+
+          

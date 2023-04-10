@@ -228,6 +228,7 @@ components:
               background: '', bold: false, underline: false}
             name: text_box_integrante
             layout_properties: {grid_position: 'NTYBGJ,IGOZFJ', width: 374}
+            event_bindings: {change: text_box_integrante_change, lost_focus: text_box_integrante_lost_focus}
         - type: ColumnPanel
           properties: {col_widths: '{}'}
           name: column_panel_2
@@ -264,9 +265,20 @@ components:
               include_placeholder: true
             name: drop_down_departamento
             layout_properties: {grid_position: 'XOCCRX,DZGJIN'}
+            event_bindings: {change: drop_down_departamento_change}
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Red',
+            visible: false, text: 'El nombre no puede contener acentos, símbolos o
+              valores numéricos.', font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: false, underline: false, icon: ''}
+          name: label_nombre_invalido
+          layout_properties:
+            col_widths: {}
+            grid_position: GWEXTK,SZOMZE
         - type: Button
           properties: {role: primary-color, align: center, tooltip: '', border: '',
-            enabled: true, foreground: '', visible: true, text: AÑADIR, font_size: null,
+            enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
             font: '', spacing_above: small, icon_align: left, spacing_below: small,
             italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
           name: button_agregar_integrante_equipo_de_trabajo
