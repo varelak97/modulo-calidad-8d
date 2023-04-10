@@ -16,13 +16,17 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       #self.label_ref_lote.text = registro_existente['lote']
       #self.label_ref_numero_de_parte.text = registro_existente['numero_de_parte']
       #...y así con los demás campos.
-      self.repeating_panel_equipo_de_trabajo.items = [None]
-      self.repeating_panel_acciones_de_contencion.items = [None]
-      self.repeating_panel_inventarios.items = [None]
+      self.repeating_panel_equipo_de_trabajo.items = []
+      areas = [area.strip().upper() for area in str(self.label_ref_areas.text).split(',')]
+      self.drop_down_departamento.items = areas
+      
 
   def button_agregar_integrante_equipo_de_trabajo_click(self, **event_args):
     items = list(self.repeating_panel_equipo_de_trabajo.items)
-    items.append(None)
+    items.append(
+      {
+        "nombre_integrante":self.text_box_integrante.text,
+        "departamento":self.drop_down_departamento.selected_value
+      }
+    )
     self.repeating_panel_equipo_de_trabajo.items = items
-
-  

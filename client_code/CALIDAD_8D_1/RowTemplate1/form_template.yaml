@@ -1,37 +1,5 @@
 container: {type: DataRowPanel}
 components:
-- type: TextBox
-  properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Escribe el nombre del integrante,
-    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-    font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-    background: '', bold: false, underline: false}
-  name: text_box_integrante
-  layout_properties: {column: NOMTZE}
-  event_bindings: {change: text_box_integrante_change, lost_focus: text_box_integrante_lost_focus}
-- type: DropDown
-  properties:
-    role: null
-    align: full
-    tooltip: ''
-    placeholder: -- ELIGE UNA OPCIÓN --
-    border: ''
-    enabled: true
-    foreground: ''
-    items: [Almacén MP, Almacén PT, Atn. a Clientes, Calidad, Desmenuzado, Digital,
-      Diseño, Embozado, Ensamble, Estabilizado, Impresión, Láser, Pick & Place, Revelado,
-      Suaje]
-    visible: true
-    font_size: null
-    font: ''
-    spacing_above: small
-    spacing_below: small
-    italic: false
-    background: ''
-    bold: false
-    underline: false
-    include_placeholder: true
-  name: drop_down_departamento
-  layout_properties: {column: QZJAHX}
 - type: Link
   properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Red',
     visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,
@@ -39,4 +7,5 @@ components:
     background: '', bold: false, underline: false, icon: 'fa:times'}
   name: link_eliminar_renglon
   layout_properties: {column: MWWVBJ}
+  event_bindings: {click: link_eliminar_renglon_click}
 is_package: true
