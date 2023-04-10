@@ -7,34 +7,23 @@ components:
     background: '', bold: false, underline: false}
   name: text_area_actividad
   layout_properties: {column: NKFPHV}
-- type: DropDown
-  properties:
-    role: null
-    align: full
-    tooltip: ''
-    placeholder: -- ELEGIR --
-    border: ''
-    enabled: true
-    foreground: ''
-    items: []
-    visible: true
-    font_size: null
-    font: ''
-    spacing_above: small
-    spacing_below: small
-    italic: false
-    background: ''
-    bold: false
-    underline: false
-    include_placeholder: true
-  name: drop_down_responsable
+- type: TextBox
+  properties: {}
+  name: text_box_1
   layout_properties: {column: LYXPWE}
 - type: DatePicker
   properties: {}
-  name: date_picker_fecha_planeada
+  name: date_picker_1
   layout_properties: {column: YGPODS}
 - type: DatePicker
   properties: {}
-  name: date_picker_fecha_alcanzada
+  name: date_picker_2
   layout_properties: {column: NXOEQM}
+- type: Link
+  properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Red',
+    visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,
+    spacing_above: small, icon_align: left, col_widths: '', spacing_below: none, italic: false,
+    background: '', bold: false, underline: false, icon: 'fa:times'}
+  name: link_eliminar_renglon
+  layout_properties: {column: BEWYDU}
 is_package: true
