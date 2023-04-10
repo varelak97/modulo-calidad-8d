@@ -1,24 +1,5 @@
 container: {type: DataRowPanel}
 components:
-- type: TextArea
-  properties: {role: null, align: left, height: '', tooltip: '', placeholder: Escribe aquí la actividad,
-    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-    auto_expand: true, font: '', spacing_above: small, spacing_below: small, italic: false,
-    background: '', bold: false, underline: false}
-  name: text_area_actividad
-  layout_properties: {column: NKFPHV}
-- type: TextBox
-  properties: {}
-  name: text_box_1
-  layout_properties: {column: LYXPWE}
-- type: DatePicker
-  properties: {}
-  name: date_picker_1
-  layout_properties: {column: YGPODS}
-- type: DatePicker
-  properties: {}
-  name: date_picker_2
-  layout_properties: {column: NXOEQM}
 - type: Link
   properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Red',
     visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,

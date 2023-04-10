@@ -8,4 +8,4 @@ class RowTemplate1(RowTemplate1Template):
 
   def link_eliminar_renglon_click(self, **event_args):
     componentes = self.get_components()
-    #aquí hacer un raise_event
+    self.parent.parent.parent.parent.parent.parent.parent.raise_event('x-eliminar_integrante_click', referencia=componentes[1].text)

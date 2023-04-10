@@ -108,7 +108,7 @@ components:
         layout_properties: {grid_position: 'MOIIPI,OGADTQ'}
       - type: DatePicker
         properties: {role: null, align: center, max_date: '', pick_time: false, tooltip: '',
-          placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+          placeholder: '', border: '', enabled: false, foreground: '', visible: true,
           font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
           date: now, min_date: '', background: '', bold: false, underline: false,
           format: ''}
@@ -203,45 +203,75 @@ components:
       name: flow_panel_1
       layout_properties: {grid_position: 'FGWRXN,CBOOQD'}
       components:
-      - type: TextBox
-        properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Nombe del integrante...,
-          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-          font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-          background: '', bold: false, underline: false}
-        name: text_box_integrante
-        layout_properties: {grid_position: 'FGWRXN,JAQHRQ', width: 374}
-      - type: DropDown
-        properties:
-          role: null
-          align: center
-          tooltip: ''
-          placeholder: -- ELEGIR --
-          border: ''
-          enabled: true
-          foreground: ''
-          items: [Almacén MP, Almacén PT, Atn. a Clientes, Calidad, Desmenuzado, Digital,
-            Diseño, Embozado, Ensamble, Estabilizado, Impresión, Láser, Pick & Place,
-            Revelado, Suaje]
-          visible: true
-          font_size: null
-          font: ''
-          spacing_above: small
-          spacing_below: small
-          italic: false
-          background: ''
-          bold: false
-          underline: false
-          include_placeholder: true
-        name: drop_down_departamento
-        layout_properties: {}
-      - type: Button
-        properties: {role: primary-color, align: center, tooltip: '', border: '',
-          enabled: true, foreground: '', visible: true, text: '', font_size: null,
-          font: '', spacing_above: small, icon_align: left, spacing_below: small,
-          italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
-        name: button_agregar_integrante_equipo_de_trabajo
-        layout_properties: {slot: footer, grid_position: 'XQYYZS,URYCRW'}
-        event_bindings: {click: button_agregar_integrante_equipo_de_trabajo_click}
+      - type: ColumnPanel
+        properties: {role: card, col_widths: '{"RCFNLT":40,"FZPBIT":20}'}
+        name: card_1
+        layout_properties: {grid_position: 'WIGUTZ,SKMYPL', width: 594}
+        components:
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_1
+          layout_properties: {grid_position: 'BFSYWP,RCFNLT'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: NOMBRE DEL INTEGRANTE, font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+              background: '', bold: true, underline: false, icon: ''}
+            name: label_integrante
+            layout_properties: {grid_position: 'UGAAAG,VRBABZ'}
+          - type: TextBox
+            properties: {role: null, align: center, hide_text: false, tooltip: '',
+              placeholder: Escribe aquí el nombe del integrante..., border: '', enabled: true,
+              foreground: '', visible: true, text: '', font_size: null, font: '',
+              spacing_above: none, type: text, spacing_below: small, italic: false,
+              background: '', bold: false, underline: false}
+            name: text_box_integrante
+            layout_properties: {grid_position: 'NTYBGJ,IGOZFJ', width: 374}
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_2
+          layout_properties: {grid_position: 'BFSYWP,FZPBIT'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: DEPARTAMENTO, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_departamento
+            layout_properties: {grid_position: 'ZWGJET,SZCORE'}
+          - type: DropDown
+            properties:
+              role: null
+              align: center
+              tooltip: ''
+              placeholder: -- ELEGIR --
+              border: ''
+              enabled: true
+              foreground: ''
+              items: [Almacén MP, Almacén PT, Atn. a Clientes, Calidad, Desmenuzado,
+                Digital, Diseño, Embozado, Ensamble, Estabilizado, Impresión, Láser,
+                Pick & Place, Revelado, Suaje]
+              visible: true
+              font_size: null
+              font: ''
+              spacing_above: none
+              spacing_below: small
+              italic: false
+              background: ''
+              bold: false
+              underline: false
+              include_placeholder: true
+            name: drop_down_departamento
+            layout_properties: {grid_position: 'XOCCRX,DZGJIN'}
+        - type: Button
+          properties: {role: primary-color, align: center, tooltip: '', border: '',
+            enabled: true, foreground: '', visible: true, text: AÑADIR, font_size: null,
+            font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
+          name: button_agregar_integrante_equipo_de_trabajo
+          layout_properties: {slot: footer, grid_position: 'JMXDDP,ENJKSD'}
+          event_bindings: {click: button_agregar_integrante_equipo_de_trabajo_click}
     - type: FlowPanel
       properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
         foreground: '', visible: true, spacing_above: small, spacing_below: small,
@@ -251,9 +281,16 @@ components:
       components:
       - type: ColumnPanel
         properties: {role: card, col_widths: '{}'}
-        name: card_1
+        name: card_data_grid_paso_1
         layout_properties: {grid_position: 'EAEXMD,ALUOBV'}
         components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Green',
+            visible: true, text: 'INTEGRANTES REGISTRADOS: ##', font_size: null, font: '',
+            spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+            background: '', bold: true, underline: false, icon: ''}
+          name: label_cantidad_integrantes
+          layout_properties: {grid_position: 'CBLOLJ,DGYQGR'}
         - type: DataGrid
           properties:
             role: null
@@ -380,13 +417,96 @@ components:
       layout_properties:
         col_widths: {}
         grid_position: KQQHKX,YZVKTX
+    - type: FlowPanel
+      properties: {}
+      name: flow_panel_acciones_de_contencion
+      layout_properties: {grid_position: 'UJMDCR,BJUHYC'}
+      components:
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_actividad
+        layout_properties: {width: 405}
+        components:
+        - type: Label
+          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+            visible: true, text: ACTIVIDAD, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_actividad
+          layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
+        - type: TextArea
+          properties: {role: null, align: left, height: '', tooltip: '', placeholder: Detalla aquí la actividad...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            auto_expand: false, font: '', spacing_above: small, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false}
+          name: text_area_actividad
+          layout_properties: {width: 402, grid_position: 'IGEJQW,CJRIMF'}
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_responsable
+        layout_properties: {width: 237}
+        components:
+        - type: Label
+          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+            visible: true, text: RESPONSABLE, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_responsable
+          layout_properties: {grid_position: 'JZLWRQ,JLEVEL'}
+        - type: TextBox
+          properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Nombre del Responsable...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+            background: '', bold: false, underline: false}
+          name: text_box_responsable
+          layout_properties: {grid_position: 'EJOAMD,OAFDAP'}
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_fecha_planeada
+        layout_properties: {width: 145}
+        components:
+        - type: Label
+          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+            visible: true, text: FECHA PLANEADA, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_fecha_planeada
+          layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+        - type: DatePicker
+          properties: {}
+          name: date_picker_fecha_planeada
+          layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_fecha_planeada_copy
+        layout_properties: {width: 145}
+        components:
+        - type: Label
+          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+            visible: true, text: FECHA ALCANZADA, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_fecha_planeada_copy
+          layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+        - type: DatePicker
+          properties: {}
+          name: date_picker_fecha_planeada_copy
+          layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: AÑADIR, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:plus'}
+      name: button_agregar_accion_de_contencion
+      layout_properties: {slot: footer, grid_position: 'LGRCTY,BVOADL'}
     - type: DataGrid
       properties:
         role: null
         columns:
-        - {id: NKFPHV, title: Actividad, data_key: actividad, $$hashKey: 'object:178953'}
+        - {id: NKFPHV, title: Actividad, data_key: actividad, $$hashKey: 'object:178953',
+          width: '350'}
         - {id: LYXPWE, title: Responsable, data_key: responsable, $$hashKey: 'object:178954',
-          width: '200'}
+          width: '280'}
         - {id: YGPODS, title: Fecha Planeada, data_key: fecha_planeada, $$hashKey: 'object:178955',
           width: '130'}
         - {id: NXOEQM, title: Fecha Alcanzada, data_key: fecha_alcanzada, $$hashKey: 'object:179049',
@@ -410,13 +530,6 @@ components:
         properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D_1.RowTemplate2}
         name: repeating_panel_acciones_de_contencion
         layout_properties: {}
-      - type: Button
-        properties: {role: primary-color, align: center, tooltip: '', border: '',
-          enabled: true, foreground: '', visible: true, text: '', font_size: null,
-          font: '', spacing_above: small, icon_align: left, spacing_below: small,
-          italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
-        name: button_agregar_accion_de_contencion
-        layout_properties: {slot: footer}
     - type: Spacer
       properties: {visible: true, spacing_above: small, spacing_below: small, height: '1',
         tooltip: ''}

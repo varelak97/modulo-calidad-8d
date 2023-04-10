@@ -4,8 +4,8 @@ from anvil import *
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
   def __init__(self, numero_empleado, operacion, **properties):
     self.init_components(**properties)
-    #areas = [area.strip() for area in str(self.label_ref_areas.text).split(',')]
-    #alert(areas)
+    self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
+    
     #La siguiente línea es de prueba:
     operacion = "Generación 8D"
 
@@ -19,8 +19,12 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.repeating_panel_equipo_de_trabajo.items = []
       areas = [area.strip().upper() for area in str(self.label_ref_areas.text).split(',')]
       self.drop_down_departamento.items = areas
-      
 
+  def depurar_entrada_de_texto(self, componente):
+    while "  " in componente.text:
+      componente.text = str(componente.text).replace('  ',' ')
+      componente.text = str(componente.text).strip()
+  
   def button_agregar_integrante_equipo_de_trabajo_click(self, **event_args):
     items = list(self.repeating_panel_equipo_de_trabajo.items)
     items.append(
@@ -29,4 +33,9 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         "departamento":self.drop_down_departamento.selected_value
       }
     )
+    self.repeating_panel_equipo_de_trabajo.items = items
+
+  def eliminar_integrante_click(self, referencia, **event_args):
+    items_inicial = list(self.repeating_panel_equipo_de_trabajo.items)
+    items = list(filter(lambda d:d['nombre_integrante'] != referencia, items_inicial))
     self.repeating_panel_equipo_de_trabajo.items = items
