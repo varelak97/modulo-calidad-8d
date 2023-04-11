@@ -111,7 +111,7 @@ components:
           placeholder: '', border: '', enabled: false, foreground: '', visible: true,
           font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
           date: now, min_date: '', background: '', bold: false, underline: false,
-          format: ''}
+          format: '%d-%m-%Y'}
         name: date_picker_fecha_apertura
         layout_properties: {grid_position: 'JOKIMK,PSTUCZ'}
     - type: ColumnPanel
@@ -130,7 +130,7 @@ components:
         properties: {role: null, align: center, max_date: '', pick_time: false, tooltip: '',
           placeholder: '', border: '', enabled: true, foreground: '', visible: true,
           font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
-          date: '', min_date: '', background: '', bold: false, underline: false, format: ''}
+          date: '', min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
         name: date_picker_fecha_cierre
         layout_properties: {grid_position: 'CPYIEE,IIHNMC'}
     - type: ColumnPanel
@@ -200,17 +200,17 @@ components:
       properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
         foreground: '', visible: true, spacing_above: small, spacing_below: small,
         background: ''}
-      name: flow_panel_1
+      name: flow_panel_aniadir_integrante
       layout_properties: {grid_position: 'FGWRXN,CBOOQD'}
       components:
       - type: ColumnPanel
         properties: {role: card, col_widths: '{"RCFNLT":40,"FZPBIT":20}'}
-        name: card_1
+        name: card_aniadir_integrante
         layout_properties: {grid_position: 'WIGUTZ,SKMYPL', width: 594}
         components:
         - type: ColumnPanel
           properties: {col_widths: '{}'}
-          name: column_panel_1
+          name: column_panel_integrante
           layout_properties: {grid_position: 'BFSYWP,RCFNLT'}
           components:
           - type: Label
@@ -231,7 +231,7 @@ components:
             event_bindings: {change: text_box_integrante_change, lost_focus: text_box_integrante_lost_focus}
         - type: ColumnPanel
           properties: {col_widths: '{}'}
-          name: column_panel_2
+          name: column_panel_departamento
           layout_properties: {grid_position: 'BFSYWP,FZPBIT'}
           components:
           - type: Label
@@ -410,7 +410,7 @@ components:
         layout_properties: {grid_position: 'QIKJIK,QCFIFJ'}
   - type: ColumnPanel
     properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"PWQWZQ":20,"IZBVHF":20,"BSUORD":10,"ALFGDL":10}',
       spacing_below: small, background: ''}
     name: card_paso_3
     layout_properties:
@@ -429,81 +429,97 @@ components:
       layout_properties:
         col_widths: {}
         grid_position: KQQHKX,YZVKTX
-    - type: FlowPanel
-      properties: {}
-      name: flow_panel_acciones_de_contencion
-      layout_properties: {grid_position: 'UJMDCR,BJUHYC'}
+    - type: ColumnPanel
+      properties: {col_widths: '{}'}
+      name: column_panel_actividad
+      layout_properties: {width: 272, grid_position: 'EDOWQV,PWQWZQ'}
       components:
-      - type: ColumnPanel
-        properties: {col_widths: '{}'}
-        name: column_panel_actividad
-        layout_properties: {width: 405}
-        components:
-        - type: Label
-          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-            visible: true, text: ACTIVIDAD, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
-            bold: true, underline: false, icon: ''}
-          name: label_actividad
-          layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
-        - type: TextArea
-          properties: {role: null, align: left, height: '', tooltip: '', placeholder: Detalla aquí la actividad...,
-            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-            auto_expand: false, font: '', spacing_above: small, spacing_below: small,
-            italic: false, background: '', bold: false, underline: false}
-          name: text_area_actividad
-          layout_properties: {width: 402, grid_position: 'IGEJQW,CJRIMF'}
-      - type: ColumnPanel
-        properties: {col_widths: '{}'}
-        name: column_panel_responsable
-        layout_properties: {width: 237}
-        components:
-        - type: Label
-          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-            visible: true, text: RESPONSABLE, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
-            bold: true, underline: false, icon: ''}
-          name: label_responsable
-          layout_properties: {grid_position: 'JZLWRQ,JLEVEL'}
-        - type: TextBox
-          properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Nombre del Responsable...,
-            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-            font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
-            background: '', bold: false, underline: false}
-          name: text_box_responsable
-          layout_properties: {grid_position: 'EJOAMD,OAFDAP'}
-      - type: ColumnPanel
-        properties: {col_widths: '{}'}
-        name: column_panel_fecha_planeada
-        layout_properties: {width: 145}
-        components:
-        - type: Label
-          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-            visible: true, text: FECHA PLANEADA, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
-            bold: true, underline: false, icon: ''}
-          name: label_fecha_planeada
-          layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
-        - type: DatePicker
-          properties: {}
-          name: date_picker_fecha_planeada
-          layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
-      - type: ColumnPanel
-        properties: {col_widths: '{}'}
-        name: column_panel_fecha_planeada_copy
-        layout_properties: {width: 145}
-        components:
-        - type: Label
-          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-            visible: true, text: FECHA ALCANZADA, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
-            bold: true, underline: false, icon: ''}
-          name: label_fecha_planeada_copy
-          layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
-        - type: DatePicker
-          properties: {}
-          name: date_picker_fecha_planeada_copy
-          layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+      - type: Label
+        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+          visible: true, text: ACTIVIDAD, font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+          underline: false, icon: ''}
+        name: label_actividad
+        layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
+      - type: TextArea
+        properties: {role: null, align: left, height: '', tooltip: '', placeholder: Detalla aquí la actividad...,
+          border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+          auto_expand: false, font: '', spacing_above: small, spacing_below: small,
+          italic: false, background: '', bold: false, underline: false}
+        name: text_area_actividad
+        layout_properties: {width: 402, grid_position: 'IGEJQW,CJRIMF'}
+    - type: ColumnPanel
+      properties: {col_widths: '{}'}
+      name: column_panel_responsable
+      layout_properties: {width: 237, grid_position: 'EDOWQV,IZBVHF'}
+      components:
+      - type: Label
+        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+          visible: true, text: RESPONSABLE, font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+          underline: false, icon: ''}
+        name: label_responsable
+        layout_properties: {grid_position: 'JZLWRQ,JLEVEL'}
+      - type: DropDown
+        properties:
+          role: null
+          align: full
+          tooltip: ''
+          placeholder: -- ELEGIR --
+          border: ''
+          enabled: true
+          foreground: ''
+          items: []
+          visible: true
+          font_size: null
+          font: ''
+          spacing_above: small
+          spacing_below: small
+          italic: false
+          background: ''
+          bold: false
+          underline: false
+          include_placeholder: true
+        name: drop_down_responsable
+        layout_properties: {grid_position: 'BMMDBL,KLEJBX'}
+    - type: ColumnPanel
+      properties: {col_widths: '{}'}
+      name: column_panel_fecha_planeada
+      layout_properties: {width: 145, grid_position: 'EDOWQV,BSUORD'}
+      components:
+      - type: Label
+        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+          visible: true, text: FECHA PLANEADA, font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+          underline: false, icon: ''}
+        name: label_fecha_planeada
+        layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+      - type: DatePicker
+        properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
+          placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+          font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+          date: '', min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
+        name: date_picker_fecha_planeada
+        layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+    - type: ColumnPanel
+      properties: {col_widths: '{}'}
+      name: column_panel_fecha_planeada_copy
+      layout_properties: {width: 145, grid_position: 'EDOWQV,ALFGDL'}
+      components:
+      - type: Label
+        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+          visible: true, text: FECHA ALCANZADA, font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+          underline: false, icon: ''}
+        name: label_fecha_planeada_copy
+        layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+      - type: DatePicker
+        properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
+          placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+          font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
+          date: '', min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
+        name: date_picker_fecha_planeada_copy
+        layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
     - type: Button
       properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
         foreground: '', visible: true, text: AÑADIR, font_size: null, font: '', spacing_above: small,
