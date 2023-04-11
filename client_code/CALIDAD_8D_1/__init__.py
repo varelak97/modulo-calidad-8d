@@ -24,7 +24,16 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       #self.label_ref_lote.text = registro_existente['lote']
       #self.label_ref_numero_de_parte.text = registro_existente['numero_de_parte']
       #...y así con los demás campos.
+
+      #La siguiente línea debe ser eliminada una vez terminada las pruebas:
+      items_pruebas = [
+        {"nombre_integrante":"FERNANDO DANIEL CORTÉS MENA", "departamento":self.drop_down_departamento.items[0]},
+        {"nombre_integrante":"ALFREDO VARELA CELESTINO", "departamento":self.drop_down_departamento.items[1]},
+        {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
+      ]
       self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
+      #La siguiente línea debe descomentarse una vez terminadas las pruebas:
+      #self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
       #APLICAR LA LÍNEA ANTERIOR PERO PARA LOS OTROS REPEATING PANELS. HAY QUE AGREGAR LABEL QUE INDICA LA CANTIDAD DE RENGLONES
 
     self.actualizar_lista_responsables()
