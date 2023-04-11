@@ -26,16 +26,16 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       #...y así con los demás campos.
 
       #La siguiente línea debe ser eliminada una vez terminada las pruebas:
-      items_pruebas = [
+      items = [
         {"nombre_integrante":"FERNANDO DANIEL CORTÉS MENA", "departamento":self.drop_down_departamento.items[0]},
         {"nombre_integrante":"ALFREDO VARELA CELESTINO", "departamento":self.drop_down_departamento.items[1]},
         {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
       ]
-      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
-      #La siguiente línea debe descomentarse una vez terminadas las pruebas:
-      #self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
-      #APLICAR LA LÍNEA ANTERIOR PERO PARA LOS OTROS REPEATING PANELS. HAY QUE AGREGAR LABEL QUE INDICA LA CANTIDAD DE RENGLONES
-
+    
+    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
+    #La siguiente línea debe descomentarse una vez terminadas las pruebas:
+    #self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
+    #APLICAR LA LÍNEA ANTERIOR PERO PARA LOS OTROS REPEATING PANELS. HAY QUE AGREGAR LABEL QUE INDICA LA CANTIDAD DE RENGLONES
     self.actualizar_lista_responsables()
 
   def depurar_entrada_de_texto(self, componente):
@@ -45,7 +45,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
 
   def actualizar_repeating_panel(self, repeating_panel, items, label):
     for i in range(len(items)):
-      items[i]["partida"] = i +1 
+      items[i]["partida"] = i + 1 
     repeating_panel.items = items
     label.text = f"INTEGRANTES REGISTRADOS: {len(items)}"
 
@@ -95,6 +95,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.text_box_integrante.text = ""
     self.text_box_integrante_change()
     self.actualizar_lista_responsables()
+    self.text_box_integrante.focus()
        
       
   def eliminar_integrante_click(self, referencia, **event_args):
