@@ -586,6 +586,7 @@ components:
             width: ''}
           - {id: NXOEQM, title: Fecha Alcanzada, data_key: fecha_alcanzada, $$hashKey: 'object:179049',
             width: ''}
+          - {id: GLTJIV, title: '', data_key: '', $$hashKey: 'object:108232', width: '50'}
           - {id: BEWYDU, title: '', data_key: '', $$hashKey: 'object:179051', width: '50'}
           auto_header: true
           tooltip: ''

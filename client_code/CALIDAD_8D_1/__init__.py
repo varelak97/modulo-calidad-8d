@@ -10,6 +10,8 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.init_components(**properties)
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
+    self.set_event_handler('x-editar_actividad_click', self.editar_actividad_click)
+    
     
     areas = [area.strip().upper() for area in str(self.label_ref_areas.text).split(',')]
     self.drop_down_departamento.items = areas
@@ -161,6 +163,12 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.text_area_actividad.focus()
 
   def eliminar_actividad_click(self, referencia, **event_args):
+    items_iniciales = list(self.repeating_panel_acciones_de_contencion.items)
+    items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
+   
+  
+  def editar_actividad_click(self, referencia, **event_args):
     items_iniciales = list(self.repeating_panel_acciones_de_contencion.items)
     items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
