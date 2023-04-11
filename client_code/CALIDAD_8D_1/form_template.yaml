@@ -307,6 +307,8 @@ components:
           properties:
             role: null
             columns:
+            - {id: ZSMSPK, title: Pt., data_key: partida, $$hashKey: 'object:15046',
+              width: '50'}
             - {id: NOMTZE, title: Nombre, data_key: nombre_integrante, $$hashKey: 'object:48435',
               width: '350'}
             - {id: QZJAHX, title: Departamento, data_key: departamento, $$hashKey: 'object:48436',
@@ -515,7 +517,7 @@ components:
         layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
       - type: DatePicker
         properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-          placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+          placeholder: Opcional, border: '', enabled: true, foreground: '', visible: true,
           font_size: null, font: '', spacing_above: small, spacing_below: small, italic: false,
           date: '', min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
         name: date_picker_fecha_planeada_copy
@@ -547,7 +549,7 @@ components:
         rows_per_page: 10
         visible: true
         wrap_on: never
-        show_page_controls: false
+        show_page_controls: true
         spacing_above: small
         spacing_below: small
         background: ''
@@ -580,7 +582,7 @@ components:
         rows_per_page: 10
         visible: true
         wrap_on: never
-        show_page_controls: false
+        show_page_controls: true
         spacing_above: small
         spacing_below: small
         background: ''

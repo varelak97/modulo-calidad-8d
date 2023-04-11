@@ -26,8 +26,8 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       #...y así con los demás campos.
       self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
       #APLICAR LA LÍNEA ANTERIOR PERO PARA LOS OTROS REPEATING PANELS. HAY QUE AGREGAR LABEL QUE INDICA LA CANTIDAD DE RENGLONES
-    
-      
+
+    self.actualizar_lista_responsables()
 
   def depurar_entrada_de_texto(self, componente):
     while "  " in componente.text:
@@ -35,6 +35,8 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     componente.text = str(componente.text).strip().upper()
 
   def actualizar_repeating_panel(self, repeating_panel, items, label):
+    for i in range(len(items)):
+      items[i]["partida"] = i +1 
     repeating_panel.items = items
     label.text = f"INTEGRANTES REGISTRADOS: {len(items)}"
 
@@ -43,6 +45,15 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.button_agregar_integrante_equipo_de_trabajo.enabled = True
     else:
       self.button_agregar_integrante_equipo_de_trabajo.enabled = False
+
+  def actualizar_lista_responsables(self): 
+    if self.repeating_panel_equipo_de_trabajo.items == None or len(self.repeating_panel_equipo_de_trabajo.items) == 0:
+      self.drop_down_responsable.placeholder = "-- SIN INTEGRANTES --"
+      self.drop_down_responsable.items = []
+    else: 
+      self.drop_down_responsable.placeholder = "-- ELEGIR RESPONSABLE --"
+      self.drop_down_responsable.items = sorted([item['nombre_integrante'] for item in list(self.repeating_panel_equipo_de_trabajo.items)])
+   
   
   def text_box_integrante_change(self, **event_args):
     self.ban_mal_integrante = False
@@ -74,11 +85,21 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.drop_down_departamento.selected_value = None
     self.text_box_integrante.text = ""
     self.text_box_integrante_change()
-  
+    self.actualizar_lista_responsables()
+       
+      
   def eliminar_integrante_click(self, referencia, **event_args):
-    items_inicial = list(self.repeating_panel_equipo_de_trabajo.items)
-    items = list(filter(lambda d:d['nombre_integrante'] != referencia, items_inicial)) #¿Validar por puro nombre o también por depto?
-    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
-
+    if self.repeating_panel_acciones_de_contencion.items == None or len(self.repeating_panel_acciones_de_contencion.items) == 0:
+      responsables_acciones_de_contencion = []
+    else:
+      responsables_acciones_de_contencion = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
+    #alert(responsables_acciones_de_contencion)
+    if referencia in responsables_acciones_de_contencion:
+      alert("El integrante de equipo que deseas eliminar ya tiene asignada actividad(es) de contención (ver sección \"PASO 3\").\n\nPara poder eliminar este integrante asigna su(s) actividad(es) a otro integrante o elimínala(s).",title="ACCIÓN DENEGADA")
+    else:
+      items_iniciales = list(self.repeating_panel_equipo_de_trabajo.items)
+      items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
+      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
+      self.actualizar_lista_responsables()
 
           
