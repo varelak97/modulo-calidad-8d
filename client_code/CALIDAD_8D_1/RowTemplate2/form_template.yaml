@@ -7,4 +7,5 @@ components:
     background: '', bold: false, underline: false, icon: 'fa:times'}
   name: link_eliminar_renglon
   layout_properties: {column: BEWYDU}
+  event_bindings: {click: link_eliminar_renglon_click}
 is_package: true

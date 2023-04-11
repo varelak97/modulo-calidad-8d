@@ -294,15 +294,24 @@ components:
       - type: ColumnPanel
         properties: {role: card, col_widths: '{}'}
         name: card_data_grid_paso_1
-        layout_properties: {grid_position: 'EAEXMD,ALUOBV'}
+        layout_properties: {grid_position: 'EAEXMD,ALUOBV', width: 457.578}
         components:
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Green',
-            visible: true, text: 'INTEGRANTES REGISTRADOS: ##', font_size: null, font: '',
-            spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+            visible: true, text: 'INTEGRANTES REGISTRADOS:', font_size: null, font: '',
+            spacing_above: small, icon_align: left, spacing_below: none, italic: false,
             background: '', bold: true, underline: false, icon: ''}
-          name: label_cantidad_integrantes
+          name: label_integrantes
           layout_properties: {grid_position: 'CBLOLJ,DGYQGR'}
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Green',
+            visible: true, text: '##', font_size: null, font: '', spacing_above: none,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_cantidad_integrantes
+          layout_properties:
+            col_widths: {}
+            grid_position: EZPCMK,PEXFDR
         - type: DataGrid
           properties:
             role: null
@@ -310,9 +319,9 @@ components:
             - {id: ZSMSPK, title: Pt., data_key: partida, $$hashKey: 'object:15046',
               width: '50'}
             - {id: NOMTZE, title: Nombre, data_key: nombre_integrante, $$hashKey: 'object:48435',
-              width: '350'}
+              width: ''}
             - {id: QZJAHX, title: Departamento, data_key: departamento, $$hashKey: 'object:48436',
-              width: '200'}
+              width: '150'}
             - {id: MWWVBJ, title: '', data_key: '', $$hashKey: 'object:48437', width: '50'}
             auto_header: true
             tooltip: ''
@@ -432,45 +441,46 @@ components:
         col_widths: {}
         grid_position: KQQHKX,YZVKTX
     - type: ColumnPanel
-      properties: {role: card, col_widths: '{"DJMMTD":20,"UQWOKT":20,"YGCECO":10,"OBMDXA":10}'}
+      properties: {role: card, col_widths: '{"RQJQMV":35,"EVRWSA":25}'}
       name: card_agregar_actividad
       layout_properties: {width: 666, grid_position: 'WGSDMJ,KJZSUW'}
       components:
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_actividad
-        layout_properties: {width: 272, grid_position: 'NIIMPW,DJMMTD'}
+        layout_properties: {width: 272, grid_position: 'TWDKVZ,RQJQMV'}
         components:
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
             visible: true, text: ACTIVIDAD, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
+            icon_align: left, spacing_below: none, italic: false, background: '',
             bold: true, underline: false, icon: ''}
           name: label_actividad
           layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
         - type: TextArea
-          properties: {role: null, align: left, height: '', tooltip: '', placeholder: Detalla aquí la actividad...,
+          properties: {role: null, align: left, height: 221, tooltip: '', placeholder: Detalla aquí la actividad...,
             border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-            auto_expand: false, font: '', spacing_above: small, spacing_below: small,
+            auto_expand: false, font: '', spacing_above: none, spacing_below: small,
             italic: false, background: '', bold: false, underline: false}
           name: text_area_actividad
           layout_properties: {width: 402, grid_position: 'IGEJQW,CJRIMF'}
+          event_bindings: {lost_focus: text_area_actividad_lost_focus, change: text_area_actividad_change}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_responsable
-        layout_properties: {width: 237, grid_position: 'NIIMPW,UQWOKT'}
+        layout_properties: {width: 237, grid_position: 'TWDKVZ,EVRWSA IZDECW,YNPEEB'}
         components:
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
             visible: true, text: RESPONSABLE, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
+            icon_align: left, spacing_below: none, italic: false, background: '',
             bold: true, underline: false, icon: ''}
           name: label_responsable
           layout_properties: {grid_position: 'JZLWRQ,JLEVEL'}
         - type: DropDown
           properties:
             role: null
-            align: full
+            align: center
             tooltip: ''
             placeholder: -- ELEGIR --
             border: ''
@@ -480,7 +490,7 @@ components:
             visible: true
             font_size: null
             font: ''
-            spacing_above: small
+            spacing_above: none
             spacing_below: small
             italic: false
             background: ''
@@ -489,53 +499,56 @@ components:
             include_placeholder: true
           name: drop_down_responsable
           layout_properties: {grid_position: 'BMMDBL,KLEJBX'}
+          event_bindings: {change: drop_down_responsable_change}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_fecha_planeada
-        layout_properties: {width: 145, grid_position: 'NIIMPW,YGCECO'}
+        layout_properties: {width: 145, grid_position: 'TWDKVZ,EVRWSA EQTUBH,HENMHF'}
         components:
         - type: Label
-          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
             visible: true, text: FECHA PLANEADA, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
+            icon_align: left, spacing_below: none, italic: false, background: '',
             bold: true, underline: false, icon: ''}
           name: label_fecha_planeada
           layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
         - type: DatePicker
-          properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-            placeholder: '', border: '', enabled: true, foreground: '', visible: true,
-            font_size: null, font: '', spacing_above: small, spacing_below: small,
+          properties: {role: null, align: center, max_date: '', pick_time: false,
+            tooltip: '', placeholder: '', border: '', enabled: true, foreground: '',
+            visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
             italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
             format: '%d-%m-%Y'}
           name: date_picker_fecha_planeada
           layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+          event_bindings: {change: date_picker_fecha_planeada_change}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_fecha_planeada_copy
-        layout_properties: {width: 145, grid_position: 'NIIMPW,OBMDXA'}
+        layout_properties: {width: 145, grid_position: 'TWDKVZ,EVRWSA IVAJBB,OWBSLT'}
         components:
         - type: Label
-          properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
             visible: true, text: FECHA ALCANZADA, font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
+            icon_align: left, spacing_below: none, italic: false, background: '',
             bold: true, underline: false, icon: ''}
           name: label_fecha_planeada_copy
           layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
         - type: DatePicker
-          properties: {role: null, align: left, max_date: '', pick_time: false, tooltip: '',
-            placeholder: Opcional, border: '', enabled: true, foreground: '', visible: true,
-            font_size: null, font: '', spacing_above: small, spacing_below: small,
+          properties: {role: null, align: center, max_date: '', pick_time: false,
+            tooltip: '', placeholder: Opcional, border: '', enabled: true, foreground: '',
+            visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
             italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
             format: '%d-%m-%Y'}
-          name: date_picker_fecha_planeada_copy
+          name: date_picker_fecha_alcanzada
           layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
       - type: Button
         properties: {role: primary-color, align: center, tooltip: '', border: '',
-          enabled: true, foreground: '', visible: true, text: AÑADIR, font_size: null,
+          enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
           font: '', spacing_above: small, icon_align: left, spacing_below: small,
           italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
         name: button_agregar_accion_de_contencion
-        layout_properties: {slot: footer, grid_position: 'ZILUHP,PJDYDA'}
+        layout_properties: {slot: footer, grid_position: 'NQCTSJ,SBRIJP'}
+        event_bindings: {click: button_agregar_accion_de_contencion_click}
     - type: ColumnPanel
       properties: {role: card, col_widths: '{}'}
       name: card_data_grid_paso_3
@@ -543,13 +556,22 @@ components:
       components:
       - type: Label
         properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Green',
-          visible: true, text: 'ACTIVIDADES REGISTRADAS: ##', font_size: null, font: '',
-          spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+          visible: true, text: 'ACTIVIDADES REGISTRADAS:', font_size: null, font: '',
+          spacing_above: small, icon_align: left, spacing_below: none, italic: false,
           background: '', bold: true, underline: false, icon: ''}
-        name: label_cantidad_actividades
+        name: label_actividades
         layout_properties:
           col_widths: {}
           grid_position: FMBSNK,CKSNCQ
+      - type: Label
+        properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Green',
+          visible: true, text: '##', font_size: null, font: '', spacing_above: none,
+          icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+          underline: false, icon: ''}
+        name: label_cantidad_actividades
+        layout_properties:
+          col_widths: {}
+          grid_position: IUTPBI,PZMSWI
       - type: DataGrid
         properties:
           role: null
@@ -557,13 +579,13 @@ components:
           - {id: RIFKSX, title: Pt, data_key: partida, $$hashKey: 'object:22179',
             width: '50'}
           - {id: NKFPHV, title: Actividad, data_key: actividad, $$hashKey: 'object:178953',
-            width: '325'}
+            width: ''}
           - {id: LYXPWE, title: Responsable, data_key: responsable, $$hashKey: 'object:178954',
-            width: '280'}
+            width: ''}
           - {id: YGPODS, title: Fecha Planeada, data_key: fecha_planeada, $$hashKey: 'object:178955',
-            width: '130'}
+            width: ''}
           - {id: NXOEQM, title: Fecha Alcanzada, data_key: fecha_alcanzada, $$hashKey: 'object:179049',
-            width: '130'}
+            width: ''}
           - {id: BEWYDU, title: '', data_key: '', $$hashKey: 'object:179051', width: '50'}
           auto_header: true
           tooltip: ''
