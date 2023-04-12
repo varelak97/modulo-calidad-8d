@@ -15,7 +15,7 @@ class RowTemplate2(RowTemplate2Template):
   def levantar_evento_en_padre(self, accion, **event_args):
     componentes = self.get_components()
     if accion == "eliminar_renglon":
-      self.parent.parent.parent.parent.parent.parent.raise_event('x-eliminar_actividad_click', referencia=componentes[2].text)
+      self.parent.parent.parent.parent.parent.parent.raise_event('x-eliminar_actividad_click', referencia=[componentes[2].text,componentes[3].text])
     elif accion == "editar_renglon":
       self.parent.parent.parent.parent.parent.parent.raise_event('x-editar_actividad_click', referencia=componentes[2].text)
     
