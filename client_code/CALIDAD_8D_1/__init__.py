@@ -2,6 +2,7 @@ from ._anvil_designer import CALIDAD_8D_1Template
 from anvil import *
 import string
 
+
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
   abecedario = string.ascii_letters + 'ñÑ '
   ban_mal_integrante = False
@@ -35,10 +36,20 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
       ]
 
-      items_acciones_de_contencion = []
-    
+      items_acciones_de_contencion = [
+        {"actividad": "Actividad de prueba ABC", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-15', "fecha_alcanzada": "Pendiente"},
+        {"actividad": "Actividad de prueba 123", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-16', "fecha_alcanzada": "Pendiente"},
+        {"actividad": "Actividad de prueba !$%", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-17', "fecha_alcanzada": "Pendiente"},
+        {"actividad": "Actividad de prueba XYZ", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-18', "fecha_alcanzada": "Pendiente"},
+        {"actividad": "Actividad de prueba 890", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-19', "fecha_alcanzada": "Pendiente"},
+        {"actividad": "Actividad de prueba =?¡", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-20', "fecha_alcanzada": "Pendiente"}
+      ]
+
+      items_inventarios = []
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
+    self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
+    
     #La siguiente línea debe descomentarse una vez terminadas las pruebas:
     #self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
     #self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, [], self.label_cantidad_actividades)
@@ -232,9 +243,62 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     else:
       self.button_agregar_accion_de_contencion.enabled = False
 
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 3A -------
+  #-------------------------** INICIO **------------------------------------
+  def text_box_inventario_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_box_inventario, False)
+  
+  def text_box_inventario_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_box_inventario_cantidad_lost_focus(self, **event_args):
+    if self.text_box_inventario_cantidad.text != None:
+      self.text_box_inventario_cantidad.text = int(self.text_box_inventario_cantidad.text)
+      if self.text_box_inventario_cantidad.text == 0:
+        self.text_box_inventario_cantidad.text = None
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_box_inventario_cantidad_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_area_accion_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_area_accion, False)
+
+  def text_area_accion_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_box_inventario_disposicion_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_box_inventario_disposicion, False)
+
+  def text_box_inventario_disposicion_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def button_agregar_inventario_click(self, **event_args):
+    items = list(self.repeating_panel_inventarios.items)
+    items.append(
+      {
+        "inventario": self.text_box_inventario.text,
+        "cantidad": self.text_box_inventario_cantidad.text,
+        "accion": self.text_area_accion.text,
+        "disposicion": self.text_box_inventario_disposicion.text
+      }
+    )
+    self.actualizar_repeating_panel(self.repeating_panel_inventarios, items, self.label_cantidad_inventarios)
+    for componente in [self.text_box_inventario, self.text_box_inventario_cantidad, self.text_area_accion, self.text_box_inventario_disposicion]:
+      componente.text = ""
+    self.evaluar_boton_aniadir_inventario()
+    self.text_box_inventario.focus()
+
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3B ------------
+  #-------------------------** INICIO **------------------------------------
+  def evaluar_boton_aniadir_inventario(self):
+    if len(self.text_box_inventario.text) > 0 and self.text_box_inventario_cantidad.text != None and len(self.text_area_accion.text) > 0 and len(self.text_box_inventario_disposicion.text) > 0:
+      self.button_agregar_inventario.enabled = True
+    else:
+      self.button_agregar_inventario.enabled = False
+
   
 
-
-  
 
 
