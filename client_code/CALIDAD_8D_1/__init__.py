@@ -169,10 +169,39 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
    
   
   def editar_actividad_click(self, referencia, **event_args):
-    items_iniciales = list(self.repeating_panel_acciones_de_contencion.items)
-    items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
-    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
-      
+    items = list(self.repeating_panel_acciones_de_contencion.items)
+    text_area_temporal = TextArea(text = items[referencia - 1]['actividad'],auto_expand=True)
+    drop_down_temporal = DropDown(align='center')
+    drop_down_temporal.placeholder = self.drop_down_responsable.placeholder
+    drop_down_temporal.items = self.drop_down_responsable.items
+    drop_down_temporal.selected_value = items[referencia - 1]['responsable']
+    date_picker_1_temporal = DatePicker(date=items[referencia - 1]['fecha_planeada'],format='%d-%m-%Y',align='center')
+    date_picker_2_temporal = DatePicker(format='%d-%m-%Y', align='center')
+    date_picker_2_temporal.date = items[referencia - 1]['fecha_alcanzada'] if items[referencia - 1]['fecha_alcanzada'] != 'Pendiente' else ''
+    column_panel_temporal = ColumnPanel(width=300)
+    column_panel_temporal.add_component(text_area_temporal)
+    column_panel_temporal.add_component(drop_down_temporal)
+    column_panel_temporal.add_component(date_picker_1_temporal)
+    column_panel_temporal.add_component(date_picker_2_temporal)
+    respuesta = alert(
+      content = column_panel_temporal,
+      title = "ACTUALIZAR DATOS",
+      buttons = [
+        ("GUARDAR", True),
+        ("CANCELAR", False)
+      ],
+      dismissible = False,
+      large = True
+    )
+    if respuesta:
+      while "  " in text_area_temporal.text:
+        text_area_temporal.text = str(text_area_temporal.text).replace('  ',' ')
+      items[referencia - 1]["actividad"] = str(text_area_temporal.text).strip()
+      items[referencia - 1]["responsable"] = drop_down_temporal.selected_value
+      items[referencia - 1]["fecha_planeada"] = f"{date_picker_1_temporal.date}"
+      items[referencia - 1]["fecha_alcanzada"] = "Pendiente" if date_picker_2_temporal.date in ('',None) else f"{date_picker_2_temporal.date}" 
+      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
+   
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3A ------------
   #-------------------------** INICIO **------------------------------------
   def evaluar_boton_aniadir_actividad(self):
