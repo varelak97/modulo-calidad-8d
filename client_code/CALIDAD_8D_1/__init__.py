@@ -149,10 +149,11 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 1 ------------
   #-------------------------** INICIO **------------------------------------
   def evaluar_boton_aniadir_integrante(self):
-      if len(self.text_box_integrante.text) > 0 and not self.ban_mal_integrante and self.drop_down_departamento.selected_value != None:
-        self.button_agregar_integrante_equipo_de_trabajo.enabled = True
-      else:
-        self.button_agregar_integrante_equipo_de_trabajo.enabled = False
+    if len(self.text_box_integrante.text) > 0 and not self.ban_mal_integrante and self.drop_down_departamento.selected_value != None:
+      self.button_agregar_integrante_equipo_de_trabajo.enabled = True
+    else:
+      self.button_agregar_integrante_equipo_de_trabajo.enabled = False
+    self.button_guardar_cambios_integrante.enabled = self.button_agregar_integrante_equipo_de_trabajo.enabled
 
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 3A -------
   #-------------------------** INICIO **------------------------------------

@@ -8,4 +8,11 @@ components:
   name: link_eliminar_renglon
   layout_properties: {column: MWWVBJ}
   event_bindings: {click: link_eliminar_renglon_click}
+- type: Link
+  properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,
+    spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
+  name: link_editar_renglon
+  layout_properties: {column: LBVPIF}
 is_package: true

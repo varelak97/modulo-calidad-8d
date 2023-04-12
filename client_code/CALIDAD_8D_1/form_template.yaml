@@ -1,6 +1,6 @@
 container:
   type: ColumnPanel
-  properties: {col_widths: '{}'}
+  properties: {col_widths: '{"VRTUZQ":2,"QUCIMJ":56,"GQDBAC":2}'}
 components:
 - type: ColumnPanel
   properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
@@ -16,50 +16,35 @@ components:
       background: 'theme:Green', bold: true, underline: false, icon: ''}
     name: label_reporte_acciones_correctivas
     layout_properties: {grid_position: 'JZALJD,URMFDL', full_width_row: true}
-- type: ColumnPanel
-  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-    spacing_below: small, background: ''}
-  name: column_panel_formulario_8d_1
-  layout_properties: {grid_position: 'QYVCIX,PKUCYL', full_width_row: true}
+- type: Spacer
+  properties: {visible: true, spacing_above: small, spacing_below: small, height: '0',
+    tooltip: ''}
+  name: spacer_6
+  layout_properties: {grid_position: 'TJHQFN,VRTUZQ', full_width_row: true}
+- type: FlowPanel
+  properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+    foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+  name: flow_panel_info_base_1
+  layout_properties: {grid_position: 'TJHQFN,QUCIMJ', full_width_row: true}
   components:
   - type: ColumnPanel
     properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
       wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
       spacing_below: small, background: ''}
-    name: column_panel_info_base
+    name: column_panel_info_base_1
     layout_properties:
       col_widths: {}
-      grid_position: DGHSNM,SCKFFF
+      grid_position: VWKFXX,GUQCVT
       full_width_row: false
+      expand: true
+      width: null
     components:
     - type: ColumnPanel
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
         spacing_below: small, background: ''}
-      name: card_folio
-      layout_properties: {grid_position: 'YDOSUZ,HYMWKC', full_width_row: false}
-      components:
-      - type: Label
-        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-          visible: true, text: FOLIO, font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
-          underline: false, icon: ''}
-        name: label_folio
-        layout_properties: {grid_position: 'OKWFKH,FCQQPN'}
-      - type: Label
-        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-          visible: true, text: RQ-010323-023, font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: label_ref_folio
-        layout_properties: {grid_position: 'SUKPPZ,OCFZIC'}
-    - type: ColumnPanel
-      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-        spacing_below: small, background: ''}
       name: card_lote
-      layout_properties: {grid_position: 'YDOSUZ,ZVBGHO', full_width_row: false}
+      layout_properties: {grid_position: 'YDOSUZ,ZVBGHO', full_width_row: true}
       components:
       - type: Label
         properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -79,8 +64,29 @@ components:
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
         spacing_below: small, background: ''}
+      name: card_folio
+      layout_properties: {grid_position: 'YDOSUZ,TUPYQV', full_width_row: true}
+      components:
+      - type: Label
+        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+          visible: true, text: FOLIO, font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
+          underline: false, icon: ''}
+        name: label_folio
+        layout_properties: {grid_position: 'OKWFKH,FCQQPN'}
+      - type: Label
+        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+          visible: true, text: RQ-010323-023, font_size: null, font: '', spacing_above: none,
+          icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+          underline: false, icon: ''}
+        name: label_ref_folio
+        layout_properties: {grid_position: 'SUKPPZ,OCFZIC'}
+    - type: ColumnPanel
+      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+        spacing_below: small, background: ''}
       name: card_numero_de_parte
-      layout_properties: {grid_position: 'YDOSUZ,WDNXMK', full_width_row: false}
+      layout_properties: {grid_position: 'YDOSUZ,WDNXMK', full_width_row: true}
       components:
       - type: Label
         properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -97,9 +103,33 @@ components:
         name: label_ref_numero_de_parte
         layout_properties: {grid_position: 'CQECFU,BLGFDB'}
     - type: ColumnPanel
+      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+        spacing_below: small, background: ''}
+      name: card_numero_de_parte_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: YDOSUZ,VXSFGH
+        full_width_row: true
+      components:
+      - type: Label
+        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+          visible: true, text: CANTIDAD, font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
+          underline: false, icon: ''}
+        name: label_cantidad
+        layout_properties: {grid_position: 'BMFOGN,UWGQOO'}
+      - type: Label
+        properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+          visible: true, text: '500', font_size: null, font: '', spacing_above: none,
+          icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+          underline: false, icon: ''}
+        name: label_ref_cantidad
+        layout_properties: {grid_position: 'CQECFU,BLGFDB'}
+    - type: ColumnPanel
       properties: {role: card, col_widths: '{}'}
       name: card_fecha_apertura
-      layout_properties: {grid_position: 'YDOSUZ,ZZOLIU', full_width_row: false}
+      layout_properties: {grid_position: 'YDOSUZ,ZZOLIU', full_width_row: true}
       components:
       - type: Label
         properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -117,9 +147,11 @@ components:
         name: date_picker_fecha_apertura
         layout_properties: {grid_position: 'JOKIMK,PSTUCZ'}
     - type: ColumnPanel
-      properties: {role: card, col_widths: '{}'}
+      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+        spacing_below: small, background: ''}
       name: card_fecha_cierre
-      layout_properties: {grid_position: 'YDOSUZ,BKEEZI', full_width_row: false}
+      layout_properties: {grid_position: 'YDOSUZ,BKEEZI', full_width_row: true}
       components:
       - type: Label
         properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -140,7 +172,7 @@ components:
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
         spacing_below: small, background: ''}
       name: card_descripcion_producto
-      layout_properties: {grid_position: 'MJVJYE,MDMMCF', full_width_row: false}
+      layout_properties: {grid_position: 'TDQPKM,HYYBPD', full_width_row: true}
       components:
       - type: Label
         properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -161,13 +193,13 @@ components:
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
         spacing_below: small, background: ''}
       name: card_areas
-      layout_properties: {grid_position: 'MJVJYE,NHYZRS', full_width_row: false}
+      layout_properties: {grid_position: 'TDQPKM,DTZKKS', full_width_row: true}
       components:
       - type: Label
         properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-          visible: true, text: ÁREA(S), font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: true,
-          underline: false, icon: ''}
+          visible: true, text: ÁREA(S) INVOLUCRADA(S), font_size: null, font: '',
+          spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+          background: '', bold: true, underline: false, icon: ''}
         name: label_areas
         layout_properties: {grid_position: 'RZIWGE,YSMTTK'}
       - type: Label
@@ -179,6 +211,18 @@ components:
         layout_properties:
           col_widths: {}
           grid_position: OZHNSL,CNGMHN
+- type: Spacer
+  properties: {visible: true, spacing_above: small, spacing_below: small, height: '1',
+    tooltip: ''}
+  name: spacer_7
+  layout_properties: {grid_position: 'TJHQFN,GQDBAC', full_width_row: true}
+- type: ColumnPanel
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
+  name: column_panel_formulario_8d_1
+  layout_properties: {grid_position: 'QYVCIX,PKUCYL', full_width_row: true}
+  components:
   - type: Label
     properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
       visible: true, text: 'PASO 1:
@@ -295,6 +339,27 @@ components:
           name: button_agregar_integrante_equipo_de_trabajo
           layout_properties: {slot: footer, grid_position: 'JMXDDP,ENJKSD'}
           event_bindings: {click: button_agregar_integrante_equipo_de_trabajo_click}
+        - type: ColumnPanel
+          properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: column_panel_guardar_cambios_integrante
+          layout_properties: {grid_position: 'BXMPSD,KVPCTH'}
+          components:
+          - type: Button
+            properties: {role: primary-color, align: center, tooltip: '', border: '',
+              enabled: true, foreground: '', visible: true, text: GUARDAR CAMBIOS,
+              font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+              italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
+            name: button_guardar_cambios_integrante
+            layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+          - type: Button
+            properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+              foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+              background: '', bold: false, underline: false, icon: 'fa:times'}
+            name: button_cancelar_cambios_integrante
+            layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
     - type: FlowPanel
       properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
         foreground: '', visible: true, spacing_above: small, spacing_below: small,
@@ -340,6 +405,7 @@ components:
               width: ''}
             - {id: QZJAHX, title: Departamento, data_key: departamento, $$hashKey: 'object:48436',
               width: '150'}
+            - {id: LBVPIF, title: '', data_key: '', $$hashKey: 'object:28294', width: '50'}
             - {id: MWWVBJ, title: '', data_key: '', $$hashKey: 'object:48437', width: '50'}
             auto_header: true
             tooltip: ''
