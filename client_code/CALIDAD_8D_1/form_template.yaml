@@ -531,7 +531,7 @@ components:
             visible: true, text: FECHA ALCANZADA, font_size: null, font: '', spacing_above: small,
             icon_align: left, spacing_below: none, italic: false, background: '',
             bold: true, underline: false, icon: ''}
-          name: label_fecha_planeada_copy
+          name: label_fecha_alcanzada
           layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
         - type: DatePicker
           properties: {role: null, align: center, max_date: '', pick_time: false,
@@ -551,7 +551,7 @@ components:
         event_bindings: {click: button_agregar_accion_de_contencion_click}
     - type: ColumnPanel
       properties: {role: card, col_widths: '{}'}
-      name: card_data_grid_paso_3
+      name: card_data_grid_paso_3_acciones_de_contencion
       layout_properties: {grid_position: 'RXATYW,EPUVOV'}
       components:
       - type: Label
@@ -581,11 +581,11 @@ components:
           - {id: NKFPHV, title: Actividad, data_key: actividad, $$hashKey: 'object:178953',
             width: ''}
           - {id: LYXPWE, title: Responsable, data_key: responsable, $$hashKey: 'object:178954',
-            width: ''}
+            width: '180'}
           - {id: YGPODS, title: Fecha Planeada, data_key: fecha_planeada, $$hashKey: 'object:178955',
-            width: ''}
+            width: '100'}
           - {id: NXOEQM, title: Fecha Alcanzada, data_key: fecha_alcanzada, $$hashKey: 'object:179049',
-            width: ''}
+            width: '100'}
           - {id: GLTJIV, title: '', data_key: '', $$hashKey: 'object:108232', width: '50'}
           - {id: BEWYDU, title: '', data_key: '', $$hashKey: 'object:179051', width: '50'}
           auto_header: true
@@ -607,10 +607,140 @@ components:
           name: repeating_panel_acciones_de_contencion
           layout_properties: {}
     - type: Spacer
-      properties: {visible: true, spacing_above: small, spacing_below: small, height: '1',
+      properties: {visible: true, spacing_above: small, spacing_below: small, height: '10',
         tooltip: ''}
       name: spacer_1
       layout_properties: {grid_position: 'YBEJTL,XIFQYF', row_background: 'theme:Green'}
+    - type: Label
+      properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:Green',
+        visible: true, text: INVENTARIOS, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: label_paso_3_inventarios
+      layout_properties:
+        col_widths: {}
+        grid_position: LDVEVS,GITJYY
+    - type: ColumnPanel
+      properties: {role: card, col_widths: '{"NCYJYI":15,"XGIWGF":10,"GHQULX":20,"NWOPZS":15}'}
+      name: card_agregar_inventario
+      layout_properties: {grid_position: 'PAQALK,XKSVIB'}
+      components:
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_1
+        layout_properties: {grid_position: 'ZZHZHM,NCYJYI'}
+        components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: INVENTARIO, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_inventario
+          layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+        - type: TextBox
+          properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: Especifica el inventario...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            font: '', spacing_above: small, type: text, spacing_below: small, italic: false,
+            background: '', bold: false, underline: false}
+          name: text_box_inventario
+          layout_properties:
+            col_widths: {}
+            grid_position: ARREVZ,CLOAVH
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_1_copy
+        layout_properties:
+          col_widths: {}
+          grid_position: ZZHZHM,XGIWGF
+        components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: CANTIDAD, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_inventario_copy
+          layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+        - type: TextBox
+          properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: '####',
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+            background: '', bold: false, underline: false}
+          name: text_box_cantidad
+          layout_properties:
+            col_widths: {}
+            grid_position: IHKQBR,ERKRBB
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_1_copy_2
+        layout_properties:
+          col_widths: {}
+          grid_position: ZZHZHM,GHQULX
+        components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: ACCIÓN, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_inventario_copy_2
+          layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+        - type: TextArea
+          properties: {role: null, align: left, height: '', tooltip: '', placeholder: Especifica la acción...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            auto_expand: true, font: '', spacing_above: small, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false}
+          name: text_area_accion
+          layout_properties:
+            col_widths: {}
+            grid_position: ZJFWFO,IPAKSI
+      - type: ColumnPanel
+        properties: {col_widths: '{}'}
+        name: column_panel_1_copy_3
+        layout_properties:
+          col_widths: {}
+          grid_position: ZZHZHM,NWOPZS
+        components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: DISPOSICIÓN, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_inventario_copy_3
+          layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+        - type: DropDown
+          properties:
+            role: null
+            align: full
+            tooltip: ''
+            placeholder: -- ELEGIR --
+            border: ''
+            enabled: true
+            foreground: ''
+            items: []
+            visible: true
+            font_size: null
+            font: ''
+            spacing_above: small
+            spacing_below: small
+            italic: false
+            background: ''
+            bold: false
+            underline: false
+            include_placeholder: true
+          name: drop_down_disposicion
+          layout_properties:
+            col_widths: {}
+            grid_position: TXPBRD,JCJASG
+      - type: Button
+        properties: {role: primary-color, align: center, tooltip: '', border: '',
+          enabled: true, foreground: '', visible: true, text: AÑADIR, font_size: null,
+          font: '', spacing_above: small, icon_align: left, spacing_below: small,
+          italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
+        name: button_agregar_inventario
+        layout_properties: {slot: footer, grid_position: 'UYJFGG,XDLWMQ'}
+    - type: ColumnPanel
+      properties: {role: card}
+      name: card_data_grid_paso_3_inventarios
+      layout_properties: {grid_position: 'HPJPAA,NEHXFR'}
     - type: DataGrid
       properties:
         role: null
@@ -639,11 +769,4 @@ components:
         properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D_1.RowTemplate3}
         name: repeating_panel_inventarios
         layout_properties: {}
-      - type: Button
-        properties: {role: primary-color, align: center, tooltip: '', border: '',
-          enabled: true, foreground: '', visible: true, text: '', font_size: null,
-          font: '', spacing_above: small, icon_align: left, spacing_below: small,
-          italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
-        name: button_agregar_inventario
-        layout_properties: {slot: footer}
 is_package: true

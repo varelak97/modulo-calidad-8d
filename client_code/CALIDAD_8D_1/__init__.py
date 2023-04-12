@@ -69,7 +69,18 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.drop_down_responsable.placeholder = "-- ELEGIR RESPONSABLE --"
       self.drop_down_responsable.items = sorted([item['nombre_integrante'] for item in list(self.repeating_panel_equipo_de_trabajo.items)])
 
-  
+  def solicitar_confirmacion(self, mensaje):
+    respuesta = confirm(
+      content = mensaje,
+      title = "CONFIRMACIÓN REQUERIDA",
+      buttons = [
+        ("SÍ",True),
+        ("NO", False)
+      ] 
+    )
+    return respuesta
+
+    
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 1---------
   #-------------------------** INICIO **------------------------------------
   def text_box_integrante_change(self, **event_args):
@@ -117,10 +128,12 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         large=True
       )
     else:
-      items_iniciales = list(self.repeating_panel_equipo_de_trabajo.items)
-      items = list(filter(lambda d:d['partida'] != referencias[0], items_iniciales)) #¿Validar por puro nombre o también por depto?
-      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
-      self.actualizar_lista_responsables()
+      confirmacion = self.solicitar_confirmacion(f"¿Confirmas que deseas eliminar a {referencias[1]} de la lista de integrantes?")
+      if confirmacion:
+        items_iniciales = list(self.repeating_panel_equipo_de_trabajo.items)
+        items = list(filter(lambda d:d['partida'] != referencias[0], items_iniciales)) #¿Validar por puro nombre o también por depto?
+        self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
+        self.actualizar_lista_responsables()
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 1 ------------
   #-------------------------** INICIO **------------------------------------
@@ -163,25 +176,34 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.text_area_actividad.focus()
 
   def eliminar_actividad_click(self, referencia, **event_args):
-    items_iniciales = list(self.repeating_panel_acciones_de_contencion.items)
-    items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
-    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
+    confirmacion = self.solicitar_confirmacion(f"¿Confirmas que deseas eliminar la actividad {referencia} de la lista de acciones de contención?")
+    if confirmacion:
+      items_iniciales = list(self.repeating_panel_acciones_de_contencion.items)
+      items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
+      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
    
   
   def editar_actividad_click(self, referencia, **event_args):
     items = list(self.repeating_panel_acciones_de_contencion.items)
-    text_area_temporal = TextArea(text = items[referencia - 1]['actividad'],auto_expand=True)
-    drop_down_temporal = DropDown(align='center')
+    text_area_temporal = TextArea(text = items[referencia - 1]['actividad'],auto_expand=True, spacing_above='none')
+    drop_down_temporal = DropDown(align='center',spacing_above='none')
     drop_down_temporal.placeholder = self.drop_down_responsable.placeholder
     drop_down_temporal.items = self.drop_down_responsable.items
     drop_down_temporal.selected_value = items[referencia - 1]['responsable']
-    date_picker_1_temporal = DatePicker(date=items[referencia - 1]['fecha_planeada'],format='%d-%m-%Y',align='center')
-    date_picker_2_temporal = DatePicker(format='%d-%m-%Y', align='center')
+    date_picker_1_temporal = DatePicker(date=items[referencia - 1]['fecha_planeada'], format='%d-%m-%Y', align='center', spacing_above='none')
+    date_picker_2_temporal = DatePicker(format='%d-%m-%Y', align='center', spacing_above='none', placeholder="(Opcional)")
     date_picker_2_temporal.date = items[referencia - 1]['fecha_alcanzada'] if items[referencia - 1]['fecha_alcanzada'] != 'Pendiente' else ''
-    column_panel_temporal = ColumnPanel(width=300)
+    column_panel_temporal = ColumnPanel(width=260)
+    column_panel_temporal.add_component(Label(text=self.label_actividad.text, bold=True, align="center", spacing_below='none'))
     column_panel_temporal.add_component(text_area_temporal)
+    column_panel_temporal.add_component(Spacer(height=10))
+    column_panel_temporal.add_component(Label(text=self.label_responsable.text, bold=True, align="center", spacing_below='none'))
     column_panel_temporal.add_component(drop_down_temporal)
+    column_panel_temporal.add_component(Spacer(height=10))
+    column_panel_temporal.add_component(Label(text=self.label_fecha_planeada.text, bold=True, align="center", spacing_below='none'))
     column_panel_temporal.add_component(date_picker_1_temporal)
+    column_panel_temporal.add_component(Spacer(height=10))
+    column_panel_temporal.add_component(Label(text=self.label_fecha_alcanzada.text, bold=True, align="center", spacing_below='none'))
     column_panel_temporal.add_component(date_picker_2_temporal)
     respuesta = alert(
       content = column_panel_temporal,
@@ -190,8 +212,8 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         ("GUARDAR", True),
         ("CANCELAR", False)
       ],
-      dismissible = False,
-      large = True
+      dismissible = False
+      #large = True
     )
     if respuesta:
       while "  " in text_area_temporal.text:
