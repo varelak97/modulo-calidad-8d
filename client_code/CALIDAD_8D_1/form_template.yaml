@@ -780,7 +780,8 @@ components:
           - {id: GECRDB, title: Inventario, data_key: inventario, $$hashKey: 'object:189989'}
           - {id: THUHQA, title: Cantidad, data_key: cantidad, $$hashKey: 'object:189990',
             width: '100'}
-          - {id: SHAIAC, title: Acción, data_key: accion, $$hashKey: 'object:189991'}
+          - {id: SHAIAC, title: Acción, data_key: accion, $$hashKey: 'object:189991',
+            width: '350'}
           - {id: QAVODX, title: Disposición, data_key: disposicion, $$hashKey: 'object:189995',
             width: '150'}
           - {id: UDLRFN, title: '', data_key: '', $$hashKey: 'object:94429', width: '50'}
