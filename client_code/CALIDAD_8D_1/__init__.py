@@ -92,7 +92,17 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     )
     return respuesta
 
-    
+  def pintar_renglon_en_repeating_panel(self, repeating_panel, renglon_de_interes, bandera_pintar, card_entrada):
+    visibilidad_links_editar_eliminar = not bandera
+    fondo = "theme:Yellow" if bandera_pintar else None
+    for renglon in self.repeating_panel.get_components():
+      componentes = renglon.get_components()
+      componentes[0].visible = visibilidad_links_editar_eliminar
+      componentes[1].visible = visibilidad_links_editar_eliminar
+      if componentes[2].text == renglon_de_interes:
+        renglon.background = fondo
+      card_entrada.background = fondo
+  
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 1---------
   #-------------------------** INICIO **------------------------------------
   def text_box_integrante_change(self, **event_args):
@@ -148,9 +158,10 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         self.actualizar_lista_responsables()
 
   def editar_integrante_click(self, referencias, **event_args):
+    bandera_continuar = True
     integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
     if integrante_es_responsable:
-      confirmacion = confirm(
+      bandera_continuar = confirm(
         content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición del integrante?",
         title = "CONFIRMACIÓN REQUERIDA",
         buttons = [
@@ -159,8 +170,8 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         ],
         large = True
       )
-      if confirmacion:
-        
+    if bandera_continuar:
+      self.pintar_renglon_en_repeating_panel(self.repeating_panel_equipo_de_trabajo,referencias[0], True, self.card_aniadir_integrante)
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 1 ------------
   #-------------------------** INICIO **------------------------------------
@@ -172,8 +183,8 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.button_guardar_cambios_integrante.enabled = self.button_agregar_integrante_equipo_de_trabajo.enabled
     
   def evaluar_integrante_como_responsable_de_accion_de_contencion(self, integrante):
-    responsables_acciones_de_contencion = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
-    return True if integrante in responsables_acciones_de_contencion else False
+    lista_integrantes_con_actividades_asignadas = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
+    return True if integrante in lista_integrantes_con_actividades_asignadas else False
       
 
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 3A -------
