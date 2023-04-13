@@ -15,4 +15,5 @@ components:
     italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
   name: link_editar_renglon
   layout_properties: {column: LBVPIF}
+  event_bindings: {click: link_editar_renglon_click}
 is_package: true

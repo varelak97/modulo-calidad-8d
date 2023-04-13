@@ -5,7 +5,8 @@ import string
 
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
   abecedario = string.ascii_letters + 'ñÑ '
-  ban_mal_integrante = False
+  ban_mal_integrante = False #¿REVISAR SI ESTO SÍ SE USA?...
+  color_resaltado = "theme:Yellow"
   
   def __init__(self, numero_empleado, operacion, **properties):
     self.init_components(**properties)
@@ -92,17 +93,26 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     )
     return respuesta
 
-  def pintar_renglon_en_repeating_panel(self, repeating_panel, renglon_de_interes, bandera_pintar, card_entrada):
-    visibilidad_links_editar_eliminar = not bandera
-    fondo = "theme:Yellow" if bandera_pintar else None
-    for renglon in self.repeating_panel.get_components():
+  def pintar_renglon_en_repeating_panel(self, repeating_panel, renglon_de_interes, bandera_pintar, card_entrada, label_encabezado):
+    renglones = repeating_panel.get_components()
+    for renglon in renglones:
       componentes = renglon.get_components()
-      componentes[0].visible = visibilidad_links_editar_eliminar
-      componentes[1].visible = visibilidad_links_editar_eliminar
-      if componentes[2].text == renglon_de_interes:
-        renglon.background = fondo
-      card_entrada.background = fondo
-  
+      componentes[0].visible = not bandera_pintar
+      componentes[1].visible = not bandera_pintar
+      renglon.background = None
+
+    if bandera_pintar:
+      renglones[renglon_de_interes - 1].background = self.color_resaltado
+      card_entrada.background = self.color_resaltado
+      palabra_anterior = 'AÑADIR'
+      palabra_nueva = 'MODIFICAR'
+    else:
+      card_entrada.background = None
+      palabra_anterior = 'MODIFICAR'
+      palabra_nueva = 'AÑADIR'
+    label_encabezado.text = str(label_encabezado.text).replace(palabra_anterior, palabra_nueva)
+      
+    
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 1---------
   #-------------------------** INICIO **------------------------------------
   def text_box_integrante_change(self, **event_args):
@@ -162,7 +172,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
     if integrante_es_responsable:
       bandera_continuar = confirm(
-        content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición del integrante?",
+        content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?",
         title = "CONFIRMACIÓN REQUERIDA",
         buttons = [
           ("SÍ", True),
@@ -171,7 +181,35 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         large = True
       )
     if bandera_continuar:
-      self.pintar_renglon_en_repeating_panel(self.repeating_panel_equipo_de_trabajo,referencias[0], True, self.card_aniadir_integrante)
+      self.pintar_renglon_en_repeating_panel(self.repeating_panel_equipo_de_trabajo,referencias[0], True, self.card_aniadir_integrante, self.label_encabezado_formulario_integrante)
+      item = self.repeating_panel_equipo_de_trabajo.items[referencias[0] - 1]
+      self.text_box_integrante.text = item['nombre_integrante']
+      self.drop_down_departamento.selected_value = item['departamento']
+      self.button_agregar_integrante_equipo_de_trabajo.visible = False
+      self.column_panel_guardar_cambios_integrante.visible = True
+      self.evaluar_boton_aniadir_integrante()
+
+  def button_guardar_cambios_integrante_click(self, **event_args):
+    renglon_de_interes = None
+    renglones = self.repeating_panel_equipo_de_trabajo.get_components()
+    for renglon in renglones:
+      if renglon.background == self.color_resaltado:
+        renglon_de_interes = renglon
+        break
+    i = renglon_de_interes.get_components()[2].text #[0] = link_eliminar; [1] = link_editar; [2] = "label"_primer_columna
+    items = self.repeating_panel_equipo_de_trabajo.items
+    items[i - 1]['nombre_integrante'] = self.text_box_integrante.text
+    items[i - 1]['departamento'] = self.drop_down_departamento.selected_value
+    self.repeating_panel_equipo_de_trabajo.items = items
+    self.button_cancelar_cambios_integrante_click()
+    
+  def button_cancelar_cambios_integrante_click(self, **event_args):
+    self.pintar_renglon_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, None, False, self.card_aniadir_integrante, self.label_encabezado_formulario_integrante)
+    self.column_panel_guardar_cambios_integrante.visible = False
+    self.text_box_integrante.text = ""
+    self.drop_down_departamento.selected_value = None
+    self.evaluar_boton_aniadir_integrante()
+    self.button_agregar_integrante_equipo_de_trabajo.visible = True
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 1 ------------
   #-------------------------** INICIO **------------------------------------
@@ -330,6 +368,12 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.button_agregar_inventario.enabled = True
     else:
       self.button_agregar_inventario.enabled = False
+
+  
+
+
+  
+
 
   
 

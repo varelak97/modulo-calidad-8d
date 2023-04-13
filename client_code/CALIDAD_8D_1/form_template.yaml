@@ -259,7 +259,7 @@ components:
             visible: true, text: AÑADIR INTEGRANTE, font_size: null, font: '', spacing_above: small,
             icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
             bold: true, underline: false, icon: ''}
-          name: label_aniadir_integrante
+          name: label_encabezado_formulario_integrante
           layout_properties:
             col_widths: {}
             grid_position: SGNTYS,JANWGH
@@ -340,7 +340,7 @@ components:
           layout_properties: {slot: footer, grid_position: 'JMXDDP,ENJKSD'}
           event_bindings: {click: button_agregar_integrante_equipo_de_trabajo_click}
         - type: ColumnPanel
-          properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+          properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
             wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
             spacing_below: small, background: ''}
           name: column_panel_guardar_cambios_integrante
@@ -353,13 +353,15 @@ components:
               italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
             name: button_guardar_cambios_integrante
             layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+            event_bindings: {click: button_guardar_cambios_integrante_click}
           - type: Button
             properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
               foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
               spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-              background: '', bold: false, underline: false, icon: 'fa:times'}
+              background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
             name: button_cancelar_cambios_integrante
             layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
+            event_bindings: {click: button_cancelar_cambios_integrante_click}
     - type: FlowPanel
       properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
         foreground: '', visible: true, spacing_above: small, spacing_below: small,
