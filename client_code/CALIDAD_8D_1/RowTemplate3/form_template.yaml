@@ -7,6 +7,7 @@ components:
     background: '', bold: false, underline: false, icon: 'fa:times'}
   name: link_eliminar_renglon
   layout_properties: {column: XFOAMS}
+  event_bindings: {click: link_eliminar_renglon_click}
 - type: Link
   properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
     visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,
@@ -14,4 +15,5 @@ components:
     background: '', bold: false, underline: false, icon: 'fa:pencil'}
   name: link_editar_renglon
   layout_properties: {column: UDLRFN}
+  event_bindings: {click: link_editar_renglon_click}
 is_package: true

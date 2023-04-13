@@ -31,7 +31,7 @@ components:
     properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
       wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
       spacing_below: small, background: ''}
-    name: column_panel_info_base_1
+    name: column_panel_info_base
     layout_properties:
       col_widths: {}
       grid_position: VWKFXX,GUQCVT
@@ -284,6 +284,16 @@ components:
             name: text_box_integrante
             layout_properties: {grid_position: 'NTYBGJ,IGOZFJ', width: 374}
             event_bindings: {change: text_box_integrante_change, lost_focus: text_box_integrante_lost_focus}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Red',
+              visible: false, text: 'El nombre no puede contener acentos, símbolos
+                o valores numéricos.', font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_nombre_invalido
+            layout_properties:
+              col_widths: {}
+              grid_position: HNCXCJ,DEGIBN
         - type: ColumnPanel
           properties: {col_widths: '{}'}
           name: column_panel_departamento
@@ -321,16 +331,6 @@ components:
             name: drop_down_departamento
             layout_properties: {grid_position: 'XOCCRX,DZGJIN'}
             event_bindings: {change: drop_down_departamento_change}
-        - type: Label
-          properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Red',
-            visible: false, text: 'El nombre no puede contener acentos, símbolos o
-              valores numéricos.', font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
-            bold: false, underline: false, icon: ''}
-          name: label_nombre_invalido
-          layout_properties:
-            col_widths: {}
-            grid_position: AQZZPJ,KEFMGK
         - type: Button
           properties: {role: primary-color, align: center, tooltip: '', border: '',
             enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
@@ -665,6 +665,31 @@ components:
         name: button_agregar_accion_de_contencion
         layout_properties: {slot: footer, grid_position: 'NQCTSJ,SBRIJP'}
         event_bindings: {click: button_agregar_accion_de_contencion_click}
+      - type: ColumnPanel
+        properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+          spacing_below: small, background: ''}
+        name: column_panel_guardar_cambios_actividad
+        layout_properties:
+          col_widths: {}
+          grid_position: ISXCMP,MLPYQF
+        components:
+        - type: Button
+          properties: {role: primary-color, align: center, tooltip: '', border: '',
+            enabled: true, foreground: '', visible: true, text: GUARDAR, font_size: null,
+            font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
+          name: button_guardar_cambios_actividad
+          layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+          event_bindings: {click: button_guardar_cambios_integrante_click}
+        - type: Button
+          properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+            foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
+            spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+            background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
+          name: button_cancelar_cambios_actividad
+          layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
+          event_bindings: {click: button_cancelar_cambios_integrante_click}
     - type: ColumnPanel
       properties: {role: card, col_widths: '{}'}
       name: card_data_grid_paso_3_acciones_de_contencion
@@ -773,7 +798,7 @@ components:
           grid_position: JAYFWK,YEXBXA
       - type: ColumnPanel
         properties: {col_widths: '{}'}
-        name: column_panel_1
+        name: column_panel_inventario
         layout_properties: {grid_position: 'ZZHZHM,NCYJYI'}
         components:
         - type: Label
@@ -803,7 +828,7 @@ components:
             event_bindings: {change: text_box_inventario_change, lost_focus: text_box_inventario_lost_focus}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
-        name: column_panel_1_copy
+        name: column_panel_inventario_cantidad
         layout_properties:
           col_widths: {}
           grid_position: ZSMWZB,XCHPZI
@@ -835,7 +860,7 @@ components:
               change: text_box_inventario_cantidad_change}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
-        name: column_panel_1_copy_2
+        name: column_panel_accion
         layout_properties:
           col_widths: {}
           grid_position: BWFVKX,JFTRGF
@@ -859,7 +884,7 @@ components:
           event_bindings: {lost_focus: text_area_accion_lost_focus, change: text_area_accion_change}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
-        name: column_panel_1_copy_3
+        name: column_panel_disposicion
         layout_properties:
           col_widths: {}
           grid_position: BPJJMZ,BXAEYH
@@ -898,6 +923,31 @@ components:
         name: button_agregar_inventario
         layout_properties: {slot: footer, grid_position: 'UYJFGG,XDLWMQ'}
         event_bindings: {click: button_agregar_inventario_click}
+      - type: ColumnPanel
+        properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+          spacing_below: small, background: ''}
+        name: column_panel_guardar_cambios_inventario
+        layout_properties:
+          col_widths: {}
+          grid_position: GZKXNS,RQYQUZ
+        components:
+        - type: Button
+          properties: {role: primary-color, align: center, tooltip: '', border: '',
+            enabled: true, foreground: '', visible: true, text: GUARDAR, font_size: null,
+            font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
+          name: button_guardar_cambios_inventario
+          layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+          event_bindings: {click: button_guardar_cambios_integrante_click}
+        - type: Button
+          properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+            foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
+            spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+            background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
+          name: button_cancelar_cambios_inventario
+          layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
+          event_bindings: {click: button_cancelar_cambios_integrante_click}
     - type: ColumnPanel
       properties: {role: card, col_widths: '{}'}
       name: card_data_grid_paso_3_inventarios
@@ -932,13 +982,15 @@ components:
         properties:
           role: null
           columns:
+          - {id: HTXWQP, title: Pt, data_key: partida, $$hashKey: 'object:66046',
+            width: '50'}
           - {id: GECRDB, title: Inventario, data_key: inventario, $$hashKey: 'object:189989'}
           - {id: THUHQA, title: Cantidad, data_key: cantidad, $$hashKey: 'object:189990',
-            width: '100'}
+            width: '80'}
           - {id: SHAIAC, title: Acción, data_key: accion, $$hashKey: 'object:189991',
             width: ''}
           - {id: QAVODX, title: Disposición, data_key: disposicion, $$hashKey: 'object:189995',
-            width: '150'}
+            width: '100'}
           - {id: UDLRFN, title: '', data_key: '', $$hashKey: 'object:94429', width: '50'}
           - {id: XFOAMS, title: '', data_key: '', $$hashKey: 'object:189997', width: '50'}
           auto_header: true
