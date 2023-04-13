@@ -10,6 +10,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
   def __init__(self, numero_empleado, operacion, **properties):
     self.init_components(**properties)
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
+    self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
     self.set_event_handler('x-editar_actividad_click', self.editar_actividad_click)
     
@@ -134,7 +135,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       responsables_acciones_de_contencion = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
     if referencias[1] in responsables_acciones_de_contencion:
       alert(
-        content="El integrante de equipo que deseas eliminar ya tiene asignada actividad(es) de contención (ver sección \"PASO 3\").\n\nPara poder eliminar este integrante, primero asigna su(s) actividad(es) a alguien más.",
+        content=f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\".\nPara poder eliminar este integrante, primero asigna su(s) actividad(es) a alguien más.",
         title="ACCIÓN DENEGADA",
         large=True
       )
@@ -146,6 +147,13 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
         self.actualizar_lista_responsables()
 
+  def editar_integrante_click(self, referencias, **event_args):
+    integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
+    if integrante_es_responsable:
+      confirmacion = confirm(
+        content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Si modificas su nombre, 
+      )
+
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 1 ------------
   #-------------------------** INICIO **------------------------------------
   def evaluar_boton_aniadir_integrante(self):
@@ -154,6 +162,11 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     else:
       self.button_agregar_integrante_equipo_de_trabajo.enabled = False
     self.button_guardar_cambios_integrante.enabled = self.button_agregar_integrante_equipo_de_trabajo.enabled
+    
+  def evaluar_integrante_como_responsable_de_accion_de_contencion(self, integrante):
+    responsables_acciones_de_contencion = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
+    return True if integrante in responsables_acciones_de_contencion else False
+      
 
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 3A -------
   #-------------------------** INICIO **------------------------------------
