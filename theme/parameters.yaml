@@ -179,3 +179,4 @@ color_scheme:
   - {name: Black, color: '#000000'}
   - {name: Red, color: '#FF0000'}
   - {name: Green, color: '#388E3C'}
+  - {name: Yellow, color: '#FFFF00'}
