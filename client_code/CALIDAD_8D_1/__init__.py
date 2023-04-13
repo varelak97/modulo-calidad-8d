@@ -151,8 +151,16 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
     if integrante_es_responsable:
       confirmacion = confirm(
-        content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Si modificas su nombre, 
+        content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición del integrante?",
+        title = "CONFIRMACIÓN REQUERIDA",
+        buttons = [
+          ("SÍ", True),
+          ("NO", False)
+        ],
+        large = True
       )
+      if confirmacion:
+        
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 1 ------------
   #-------------------------** INICIO **------------------------------------
