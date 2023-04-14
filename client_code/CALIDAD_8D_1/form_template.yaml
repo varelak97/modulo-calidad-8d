@@ -162,11 +162,12 @@ components:
         layout_properties: {grid_position: 'RLORZI,ZXYWGJ'}
       - type: DatePicker
         properties: {role: null, align: center, max_date: '', pick_time: false, tooltip: '',
-          placeholder: '', border: '', enabled: true, foreground: '', visible: true,
+          placeholder: Último paso, border: '', enabled: true, foreground: '', visible: true,
           font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
           date: '', min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
         name: date_picker_fecha_cierre
         layout_properties: {grid_position: 'CPYIEE,IIHNMC'}
+        event_bindings: {change: date_picker_fecha_cierre_change}
     - type: ColumnPanel
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -251,7 +252,7 @@ components:
       components:
       - type: ColumnPanel
         properties: {role: card, col_widths: '{"RCFNLT":40}'}
-        name: card_aniadir_integrante
+        name: card_encabezado_formulario_integrante
         layout_properties: {grid_position: 'WIGUTZ,SKMYPL', width: 594}
         components:
         - type: Label
@@ -537,7 +538,7 @@ components:
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
         spacing_below: small, background: ''}
-      name: card_agregar_actividad
+      name: card_encabezado_formulario_actividad
       layout_properties: {width: 666, grid_position: 'HAVJGV,OQNFDN', full_width_row: true}
       components:
       - type: Label
@@ -545,7 +546,7 @@ components:
           visible: true, text: AÑADIR ACCIÓN, font_size: null, font: '', spacing_above: small,
           icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
           bold: true, underline: false, icon: ''}
-        name: label_aniadir_actividad
+        name: label_encabezado_formulario_actividad
         layout_properties: {grid_position: 'DHVSRE,BQSTFR'}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
@@ -633,7 +634,7 @@ components:
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_fecha_planeada_copy
-        layout_properties: {width: 145, grid_position: 'HEYJVD,XFHJBT'}
+        layout_properties: {width: 145, grid_position: 'GANJTH,LJYNWK'}
         components:
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -681,7 +682,7 @@ components:
             italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
           name: button_guardar_cambios_actividad
           layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
-          event_bindings: {click: button_guardar_cambios_integrante_click}
+          event_bindings: {click: button_guardar_cambios_actividad_click}
         - type: Button
           properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
             foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
@@ -689,7 +690,7 @@ components:
             background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
           name: button_cancelar_cambios_actividad
           layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
-          event_bindings: {click: button_cancelar_cambios_integrante_click}
+          event_bindings: {click: button_cancelar_cambios_actividad_click}
     - type: ColumnPanel
       properties: {role: card, col_widths: '{}'}
       name: card_data_grid_paso_3_acciones_de_contencion
@@ -783,8 +784,8 @@ components:
       name: spacer_4
       layout_properties: {grid_position: 'GFULHD,WHQZBT', full_width_row: true}
     - type: ColumnPanel
-      properties: {role: card, col_widths: '{"NCYJYI":15}'}
-      name: card_agregar_inventario
+      properties: {role: card, col_widths: '{}'}
+      name: card_formulario_inventario
       layout_properties: {grid_position: 'GFULHD,RUAZQA', full_width_row: true}
       components:
       - type: Label
@@ -792,14 +793,14 @@ components:
           visible: true, text: AÑADIR INVENTARIO, font_size: null, font: '', spacing_above: small,
           icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
           bold: true, underline: false, icon: ''}
-        name: label_aniadir_inventario
+        name: label_encabezado_formulario_inventario
         layout_properties:
           col_widths: {}
           grid_position: JAYFWK,YEXBXA
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_inventario
-        layout_properties: {grid_position: 'ZZHZHM,NCYJYI'}
+        layout_properties: {grid_position: 'ZSMWZB,NYTJTH'}
         components:
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -808,24 +809,16 @@ components:
             bold: true, underline: false, icon: ''}
           name: label_inventario
           layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
-        - type: FlowPanel
-          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
-            foreground: '', visible: true, spacing_above: small, spacing_below: small,
-            background: ''}
-          name: flow_panel_inventario
-          layout_properties: {grid_position: 'ITQNNN,XYGOHB'}
-          components:
-          - type: TextBox
-            properties: {role: null, align: center, hide_text: false, tooltip: '',
-              placeholder: Escribe aquí..., border: '', enabled: true, foreground: '',
-              visible: true, text: '', font_size: null, font: '', spacing_above: none,
-              type: text, spacing_below: small, italic: false, background: '', bold: false,
-              underline: false}
-            name: text_box_inventario
-            layout_properties:
-              col_widths: {}
-              grid_position: ARREVZ,CLOAVH
-            event_bindings: {change: text_box_inventario_change, lost_focus: text_box_inventario_lost_focus}
+        - type: TextBox
+          properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Escribe aquí...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
+            background: '', bold: false, underline: false}
+          name: text_box_inventario
+          layout_properties:
+            col_widths: {}
+            grid_position: KZKUKU,MUOZIV
+          event_bindings: {change: text_box_inventario_change, lost_focus: text_box_inventario_lost_focus}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_inventario_cantidad
@@ -840,24 +833,16 @@ components:
             bold: true, underline: false, icon: ''}
           name: label_inventario_cantidad
           layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
-        - type: FlowPanel
-          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
-            foreground: '', visible: true, spacing_above: small, spacing_below: small,
-            background: ''}
-          name: flow_panel_inventario_cantidad
-          layout_properties: {grid_position: 'NNGWNX,YWZZFH'}
-          components:
-          - type: TextBox
-            properties: {role: null, align: center, hide_text: false, tooltip: '',
-              placeholder: '####', border: '', enabled: true, foreground: '', visible: true,
-              text: '', font_size: null, font: '', spacing_above: none, type: number,
-              spacing_below: small, italic: false, background: '', bold: false, underline: false}
-            name: text_box_inventario_cantidad
-            layout_properties:
-              col_widths: {}
-              grid_position: IHKQBR,ERKRBB
-            event_bindings: {lost_focus: text_box_inventario_cantidad_lost_focus,
-              change: text_box_inventario_cantidad_change}
+        - type: TextBox
+          properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: '####',
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            font: '', spacing_above: none, type: number, spacing_below: small, italic: false,
+            background: '', bold: false, underline: false}
+          name: text_box_inventario_cantidad
+          layout_properties:
+            col_widths: {}
+            grid_position: HYQSVP,PKQVYI
+          event_bindings: {lost_focus: text_box_inventario_cantidad_lost_focus, change: text_box_inventario_cantidad_change}
       - type: ColumnPanel
         properties: {col_widths: '{}'}
         name: column_panel_accion
@@ -887,7 +872,7 @@ components:
         name: column_panel_disposicion
         layout_properties:
           col_widths: {}
-          grid_position: BPJJMZ,BXAEYH
+          grid_position: BWFVKX,VZBBME
         components:
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
@@ -896,25 +881,17 @@ components:
             bold: true, underline: false, icon: ''}
           name: label_inventario_disposicion
           layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
-        - type: FlowPanel
-          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
-            foreground: '', visible: true, spacing_above: small, spacing_below: small,
-            background: ''}
-          name: flow_panel_disposicion
-          layout_properties: {grid_position: 'YOAHOP,REHQVT'}
-          components:
-          - type: TextBox
-            properties: {role: null, align: center, hide_text: false, tooltip: '',
-              placeholder: Escribe aquí..., border: '', enabled: true, foreground: '',
-              visible: true, text: '', font_size: null, font: '', spacing_above: none,
-              type: text, spacing_below: small, italic: false, background: '', bold: false,
-              underline: false}
-            name: text_box_inventario_disposicion
-            layout_properties:
-              col_widths: {}
-              grid_position: IHUXQW,ZPKOSL
-            event_bindings: {lost_focus: text_box_inventario_disposicion_lost_focus,
-              change: text_box_inventario_disposicion_change}
+        - type: TextBox
+          properties: {role: null, align: center, hide_text: false, tooltip: '', placeholder: Escribe aquí...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+            font: '', spacing_above: none, type: text, spacing_below: small, italic: false,
+            background: '', bold: false, underline: false}
+          name: text_box_inventario_disposicion
+          layout_properties:
+            col_widths: {}
+            grid_position: WFPYQF,XJYNMD
+          event_bindings: {lost_focus: text_box_inventario_disposicion_lost_focus,
+            change: text_box_inventario_disposicion_change}
       - type: Button
         properties: {role: primary-color, align: center, tooltip: '', border: '',
           enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
@@ -939,7 +916,7 @@ components:
             italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
           name: button_guardar_cambios_inventario
           layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
-          event_bindings: {click: button_guardar_cambios_integrante_click}
+          event_bindings: {click: button_guardar_cambios_inventario_click}
         - type: Button
           properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
             foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
@@ -947,7 +924,7 @@ components:
             background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
           name: button_cancelar_cambios_inventario
           layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
-          event_bindings: {click: button_cancelar_cambios_integrante_click}
+          event_bindings: {click: button_cancelar_cambios_inventario_click}
     - type: ColumnPanel
       properties: {role: card, col_widths: '{}'}
       name: card_data_grid_paso_3_inventarios

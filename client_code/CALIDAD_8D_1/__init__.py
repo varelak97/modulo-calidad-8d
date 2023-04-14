@@ -5,7 +5,7 @@ import string
 
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
   abecedario = string.ascii_letters + 'ñÑ '
-  ban_mal_integrante = False #¿REVISAR SI ESTO SÍ SE USA?...
+  ban_mal_integrante = False
   color_resaltado = "theme:Yellow"
   
   def __init__(self, numero_empleado, operacion, **properties):
@@ -15,7 +15,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
     self.set_event_handler('x-editar_actividad_click', self.editar_actividad_click)
     self.set_event_handler('x-eliminar_inventario_click', self.eliminar_inventario_click)
-    #self.set_event_handler('x-editar_inventario_click', self.editar_inventario_click)
+    self.set_event_handler('x-editar_inventario_click', self.editar_inventario_click)
     
     areas = [area.strip().upper() for area in str(self.label_ref_areas.text).split(',')]
     self.drop_down_departamento.items = areas
@@ -47,7 +47,11 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         {"actividad": "Actividad de prueba =?¡", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-20', "fecha_alcanzada": "Pendiente"}
       ]
 
-      items_inventarios = []
+      items_inventarios = [
+        {"inventario": "Producto en Proceso", "cantidad": 500, "accion": "Se rescató de irse a la basura", "disposicion": "SCRAP"},
+        {"inventario": "Producto Terminado", "cantidad": 1200, "accion": "El Gera los tenía esxcondidos.", "disposicion": "N/A"},
+        {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "SCRAP"}
+      ]
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
     self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
@@ -77,13 +81,6 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     if ban_mayusculas:
       componente.text = str(componente.text).upper()
 
-  def eliminar_renglon_repeating_panel(self, mensaje_confirmacion, repeating_panel, partida, label_cantidad_registros):
-    confirmacion = self.solicitar_confirmacion(mensaje_confirmacion)
-    if confirmacion:
-      items_iniciales = list(repeating_panel.items)
-      items = list(filter(lambda d:d['partida'] != partida, items_iniciales)) #¿Validar por puro nombre o también por depto?
-      self.actualizar_repeating_panel(repeating_panel, items, label_cantidad_registros)
-
   def solicitar_confirmacion(self, mensaje):
     respuesta = confirm(
       content = mensaje,
@@ -101,17 +98,24 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     repeating_panel.items = items
     label.text = len(items)
 
+  def eliminar_renglon_repeating_panel(self, mensaje_confirmacion, repeating_panel, partida, label_cantidad_registros):
+    confirmacion = self.solicitar_confirmacion(mensaje_confirmacion)
+    if confirmacion:
+      items_iniciales = list(repeating_panel.items)
+      items = list(filter(lambda d:d['partida'] != partida, items_iniciales)) #¿Validar por puro nombre o también por depto?
+      self.actualizar_repeating_panel(repeating_panel, items, label_cantidad_registros)
+
   def editar_renglon_repeating_panel(self, repeating_panel, partida, card_formulario, label_encabezado_formulario, componentes_formulario, button_agregar, column_panel_guardar_cambios):
     indice_renglon_de_interes = partida - 1
     self.pintar_renglon_en_repeating_panel(repeating_panel, indice_renglon_de_interes, True, card_formulario, label_encabezado_formulario)
     item = repeating_panel.items[indice_renglon_de_interes]
     for i in range(len(componentes_formulario)):
-      if type(componentes_formulario[i]) in (TextBox, TextArea):
-        componentes_formulario[i][0].text = componentes_formulario[i][1]
-      elif type(componentes_formulario[i]) is DropDown:
-        componentes_formulario[i][0].selected_value = componentes_formulario[i][1]
-      elif type(componentes_formulario[i]) is DatePicker:
-        componentes_formulario[i][0].date = componentes_formulario[i][1]
+      if type(componentes_formulario[i][0]) in (TextBox, TextArea):
+        componentes_formulario[i][0].text = item[componentes_formulario[i][1]]
+      elif type(componentes_formulario[i][0]) is DropDown:
+        componentes_formulario[i][0].selected_value = item[componentes_formulario[i][1]]
+      elif type(componentes_formulario[i][0]) is DatePicker:
+        componentes_formulario[i][0].date = None if item[componentes_formulario[i][1]] == "Pendiente" else item[componentes_formulario[i][1]]
     button_agregar.visible = False
     column_panel_guardar_cambios.visible = True
   
@@ -164,7 +168,12 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         componente.date = None
     button_agregar.visible = True
     
-    
+  #---FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DE LA INFO BASE---------
+  #-------------------------** INICIO **------------------------------------
+  def date_picker_fecha_cierre_change(self, **event_args):
+    self.date_picker_fecha_cierre.date = self.date_picker_fecha_cierre.date
+  
+  
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 1---------
   #-------------------------** INICIO **------------------------------------
   def text_box_integrante_change(self, **event_args):
@@ -218,44 +227,18 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         partida = referencias[0],
         label_cantidad_registros = self.label_cantidad_integrantes
       )
-      """
-      confirmacion = self.solicitar_confirmacion(f"¿Confirmas que deseas eliminar a {referencias[1]} de la lista de integrantes?")
-      if confirmacion:
-        items_iniciales = list(self.repeating_panel_equipo_de_trabajo.items)
-        items = list(filter(lambda d:d['partida'] != referencias[0], items_iniciales)) #¿Validar por puro nombre o también por depto?
-        self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
-      """  
       self.actualizar_lista_responsables()
 
   def editar_integrante_click(self, referencias, **event_args):
     confirmacion = True
     integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
     if integrante_es_responsable:
-      """
-      confirmacion = confirm(
-        content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?",
-        title = "CONFIRMACIÓN REQUERIDA",
-        buttons = [
-          ("SÍ", True),
-          ("NO", False)
-        ],
-        large = True
-      )
-      """
       confirmacion = self.solicitar_confirmacion(f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?")
     if confirmacion:
-      """
-      self.pintar_renglon_en_repeating_panel(self.repeating_panel_equipo_de_trabajo,referencias[0] - 1, True, self.card_aniadir_integrante, self.label_encabezado_formulario_integrante)
-      item = self.repeating_panel_equipo_de_trabajo.items[referencias[0] - 1]
-      self.text_box_integrante.text = item['nombre_integrante']
-      self.drop_down_departamento.selected_value = item['departamento']
-      self.button_agregar_integrante_equipo_de_trabajo.visible = False
-      self.column_panel_guardar_cambios_integrante.visible = True
-      """
       self.editar_renglon_repeating_panel(
         repeating_panel = self.repeating_panel_equipo_de_trabajo,
         partida = referencias[0],
-        card_formulario = self.card_aniadir_integrante,
+        card_formulario = self.card_encabezado_formulario_integrante,
         label_encabezado_formulario = self.label_encabezado_formulario_integrante,
         componentes_formulario = [
           [self.text_box_integrante, "nombre_integrante"],
@@ -264,7 +247,6 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         button_agregar = self.button_agregar_integrante_equipo_de_trabajo,
         column_panel_guardar_cambios = self.column_panel_guardar_cambios_integrante
       )
-      
     self.evaluar_boton_aniadir_integrante()
 
   def button_guardar_cambios_integrante_click(self, **event_args):
@@ -284,13 +266,13 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
   def button_cancelar_cambios_integrante_click(self, **event_args):
     self.cancelar_modificacion_en_repeating_panel(
       self.repeating_panel_equipo_de_trabajo,
-      self.card_aniadir_integrante,
+      self.card_encabezado_formulario_integrante,
       self.label_encabezado_formulario_integrante,
       [
         self.text_box_integrante,
         self.drop_down_departamento
       ],
-      self.button_guardar_cambios_integrante,
+      self.button_agregar_integrante_equipo_de_trabajo,
       self.column_panel_guardar_cambios_integrante
     )
     self.evaluar_boton_aniadir_integrante()
@@ -321,6 +303,11 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.evaluar_boton_aniadir_actividad()
 
   def date_picker_fecha_planeada_change(self, **event_args):
+    self.date_picker_fecha_planeada.date = self.date_picker_fecha_planeada.date
+    self.evaluar_boton_aniadir_actividad()
+
+  def date_picker_fecha_alcanzada_change(self, **event_args):
+    self.date_picker_fecha_alcanzada.date = self.date_picker_fecha_alcanzada.date
     self.evaluar_boton_aniadir_actividad()
 
   def button_agregar_accion_de_contencion_click(self, **event_args):
@@ -342,13 +329,6 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.text_area_actividad.focus()
 
   def eliminar_actividad_click(self, referencia, **event_args):
-    """
-    confirmacion = self.solicitar_confirmacion(f"¿Confirmas que deseas eliminar la actividad {referencia} de la lista de acciones de contención?")
-    if confirmacion:
-      items_iniciales = list(self.repeating_panel_acciones_de_contencion.items)
-      items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
-      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
-    """
     self.eliminar_renglon_repeating_panel(
         mensaje_confirmacion = f"¿Confirmas que deseas eliminar la actividad {referencia} de la lista de acciones de contención?",
         repeating_panel = self.repeating_panel_acciones_de_contencion,
@@ -357,48 +337,47 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       )
   
   def editar_actividad_click(self, referencia, **event_args):
-    """
-    items = list(self.repeating_panel_acciones_de_contencion.items)
-    text_area_temporal = TextArea(text = items[referencia - 1]['actividad'],auto_expand=True, spacing_above='none')
-    drop_down_temporal = DropDown(align='center',spacing_above='none')
-    drop_down_temporal.placeholder = self.drop_down_responsable.placeholder
-    drop_down_temporal.items = self.drop_down_responsable.items
-    drop_down_temporal.selected_value = items[referencia - 1]['responsable']
-    date_picker_1_temporal = DatePicker(date=items[referencia - 1]['fecha_planeada'], format='%d-%m-%Y', align='center', spacing_above='none')
-    date_picker_2_temporal = DatePicker(format='%d-%m-%Y', align='center', spacing_above='none', placeholder="(Opcional)")
-    date_picker_2_temporal.date = items[referencia - 1]['fecha_alcanzada'] if items[referencia - 1]['fecha_alcanzada'] != 'Pendiente' else ''
-    column_panel_temporal = ColumnPanel(width=260)
-    column_panel_temporal.add_component(Label(text=self.label_actividad.text, bold=True, align="center", spacing_below='none'))
-    column_panel_temporal.add_component(text_area_temporal)
-    column_panel_temporal.add_component(Spacer(height=10))
-    column_panel_temporal.add_component(Label(text=self.label_responsable.text, bold=True, align="center", spacing_below='none'))
-    column_panel_temporal.add_component(drop_down_temporal)
-    column_panel_temporal.add_component(Spacer(height=10))
-    column_panel_temporal.add_component(Label(text=self.label_fecha_planeada.text, bold=True, align="center", spacing_below='none'))
-    column_panel_temporal.add_component(date_picker_1_temporal)
-    column_panel_temporal.add_component(Spacer(height=10))
-    column_panel_temporal.add_component(Label(text=self.label_fecha_alcanzada.text, bold=True, align="center", spacing_below='none'))
-    column_panel_temporal.add_component(date_picker_2_temporal)
-    respuesta = alert(
-      content = column_panel_temporal,
-      title = "ACTUALIZAR DATOS",
-      buttons = [
-        ("GUARDAR", True),
-        ("CANCELAR", False)
+    self.editar_renglon_repeating_panel(
+      repeating_panel = self.repeating_panel_acciones_de_contencion,
+      partida = referencia,
+      card_formulario = self.card_encabezado_formulario_actividad,
+      label_encabezado_formulario = self.label_encabezado_formulario_actividad,
+      componentes_formulario = [
+        [self.text_area_actividad, "actividad"],
+        [self.drop_down_responsable, "responsable"],
+        [self.date_picker_fecha_planeada, "fecha_planeada"],
+        [self.date_picker_fecha_alcanzada, "fecha_alcanzada"]
       ],
-      dismissible = False
-      #large = True
+      button_agregar = self.button_agregar_accion_de_contencion,
+      column_panel_guardar_cambios = self.column_panel_guardar_cambios_actividad
     )
-    if respuesta:
-      while "  " in text_area_temporal.text:
-        text_area_temporal.text = str(text_area_temporal.text).replace('  ',' ')
-      items[referencia - 1]["actividad"] = str(text_area_temporal.text).strip()
-      items[referencia - 1]["responsable"] = drop_down_temporal.selected_value
-      items[referencia - 1]["fecha_planeada"] = f"{date_picker_1_temporal.date}"
-      items[referencia - 1]["fecha_alcanzada"] = "Pendiente" if date_picker_2_temporal.date in ('',None) else f"{date_picker_2_temporal.date}" 
-      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
-    """
-    pass
+    self.evaluar_boton_aniadir_actividad()
+
+  def button_guardar_cambios_actividad_click(self, **event_args):
+    dict_datos_nuevos = {
+      "actividad": self.text_area_actividad.text,
+      "responsable": self.drop_down_responsable.selected_value,
+      "fecha_planeada": self.date_picker_fecha_planeada.date,
+      "fecha_alcanzada": self.date_picker_fecha_alcanzada.date if self.date_picker_fecha_alcanzada.date != None else "Pendiente"
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_de_contencion, dict_datos_nuevos)
+    self.button_cancelar_cambios_actividad_click()
+
+  def button_cancelar_cambios_actividad_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_acciones_de_contencion,
+      self.card_encabezado_formulario_actividad,
+      self.label_encabezado_formulario_actividad,
+      [
+        self.text_area_actividad,
+        self.drop_down_responsable,
+        self.date_picker_fecha_planeada,
+        self.date_picker_fecha_alcanzada
+      ],
+      self.button_agregar_accion_de_contencion,
+      self.column_panel_guardar_cambios_actividad
+    )
+    self.evaluar_boton_aniadir_actividad()
    
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3A ------------
   #-------------------------** INICIO **------------------------------------
@@ -420,7 +399,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
   def text_box_inventario_cantidad_lost_focus(self, **event_args):
     if self.text_box_inventario_cantidad.text != None:
       self.text_box_inventario_cantidad.text = int(self.text_box_inventario_cantidad.text)
-      if self.text_box_inventario_cantidad.text == 0:
+      if self.text_box_inventario_cantidad.text <= 0:
         self.text_box_inventario_cantidad.text = None
     self.evaluar_boton_aniadir_inventario()
 
@@ -454,21 +433,57 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       componente.text = ""
     self.evaluar_boton_aniadir_inventario()
     self.text_box_inventario.focus()
-
+  
   def eliminar_inventario_click(self, referencia, **event_args):
-    """
-    confirmacion = self.solicitar_confirmacion(f"¿Confirmas que deseas eliminar la actividad {referencia} de la lista de acciones de contención?")
-    if confirmacion:
-      items_iniciales = list(self.repeating_panel_acciones_de_contencion.items)
-      items = list(filter(lambda d:d['partida'] != referencia, items_iniciales)) #¿Validar por puro nombre o también por depto?
-      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
-    """
     self.eliminar_renglon_repeating_panel(
         mensaje_confirmacion = f"¿Confirmas que deseas eliminar el registro {referencia} de la lista de inventarios?",
         repeating_panel = self.repeating_panel_inventarios,
         partida = referencia,
         label_cantidad_registros = self.label_cantidad_inventarios
       )
+
+  def editar_inventario_click(self, referencia, **event_args):
+    self.editar_renglon_repeating_panel(
+      repeating_panel = self.repeating_panel_inventarios,
+      partida = referencia,
+      card_formulario = self.card_formulario_inventario,
+      label_encabezado_formulario = self.label_encabezado_formulario_inventario,
+      componentes_formulario = [
+        [self.text_box_inventario, "inventario"],
+        [self.text_box_inventario_cantidad, "cantidad"],
+        [self.text_area_accion, "accion"],
+        [self.text_box_inventario_disposicion, "disposicion"]
+      ],
+      button_agregar = self.button_agregar_inventario,
+      column_panel_guardar_cambios = self.column_panel_guardar_cambios_inventario
+    )
+    self.evaluar_boton_aniadir_inventario()
+  
+  def button_guardar_cambios_inventario_click(self, **event_args):
+    dict_datos_nuevos = {
+      "inventario": self.text_box_inventario.text,
+      "cantidad": self.text_box_inventario_cantidad.text,
+      "accion": self.text_area_accion.text,
+      "disposicion": self.text_box_inventario_disposicion.text
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_inventarios, dict_datos_nuevos)
+    self.button_cancelar_cambios_inventario_click()
+
+  def button_cancelar_cambios_inventario_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_inventarios,
+      self.card_formulario_inventario,
+      self.label_encabezado_formulario_inventario,
+      [
+        self.text_box_inventario,
+        self.text_box_inventario_cantidad,
+        self.text_area_accion,
+        self.text_box_inventario_disposicion
+      ],
+      self.button_agregar_inventario,
+      self.column_panel_guardar_cambios_inventario
+    )
+    self.evaluar_boton_aniadir_inventario()
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3B ------------
   #-------------------------** INICIO **------------------------------------
@@ -477,14 +492,5 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.button_agregar_inventario.enabled = True
     else:
       self.button_agregar_inventario.enabled = False
-
-  
-
-
-  
-
-
-  
-
-
-
+    self.button_guardar_cambios_inventario.enabled = self.button_agregar_inventario.enabled
+    
