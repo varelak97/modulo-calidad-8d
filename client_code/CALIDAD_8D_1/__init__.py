@@ -102,18 +102,18 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     label.text = len(items)
 
   def editar_renglon_repeating_panel(self, repeating_panel, partida, card_formulario, label_encabezado_formulario, componentes_formulario, button_agregar, column_panel_guardar_cambios):
-    self.pintar_renglon_en_repeating_panel(repeating_panel,partida, True, card_formulario, label_encabezado_formulario)
-    item = repeating_panel.items[partida - 1]
-
+    indice_renglon_de_interes = partida - 1
+    self.pintar_renglon_en_repeating_panel(repeating_panel, indice_renglon_de_interes, True, card_formulario, label_encabezado_formulario)
+    item = repeating_panel.items[indice_renglon_de_interes]
     for i in range(len(componentes_formulario)):
       if type(componentes_formulario[i]) in (TextBox, TextArea):
         componentes_formulario[i][0].text = componentes_formulario[i][1]
       elif type(componentes_formulario[i]) is DropDown:
         componentes_formulario[i][0].selected_value = componentes_formulario[i][1]
       elif type(componentes_formulario[i]) is DatePicker:
-        componentes_formulario[i][0].date = componentes_formulario[i][1] #¡AQUÍ ME QUEDÉ!
-    self.button_agregar.visible = False
-    self.column_panel_guardar_cambios.visible = True
+        componentes_formulario[i][0].date = componentes_formulario[i][1]
+    button_agregar.visible = False
+    column_panel_guardar_cambios.visible = True
   
   def pintar_renglon_en_repeating_panel(self, repeating_panel, renglon_de_interes, bandera_pintar, card_entrada, label_encabezado):
     renglones = repeating_panel.get_components()
@@ -124,7 +124,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       renglon.background = None
 
     if bandera_pintar:
-      renglones[renglon_de_interes - 1].background = self.color_resaltado
+      renglones[renglon_de_interes].background = self.color_resaltado
       card_entrada.background = self.color_resaltado
       palabra_anterior = 'AÑADIR'
       palabra_nueva = 'MODIFICAR'
@@ -228,10 +228,11 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.actualizar_lista_responsables()
 
   def editar_integrante_click(self, referencias, **event_args):
-    bandera_continuar = True
+    confirmacion = True
     integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
     if integrante_es_responsable:
-      bandera_continuar = confirm(
+      """
+      confirmacion = confirm(
         content = f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?",
         title = "CONFIRMACIÓN REQUERIDA",
         buttons = [
@@ -240,24 +241,41 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         ],
         large = True
       )
-    if bandera_continuar:
-      self.pintar_renglon_en_repeating_panel(self.repeating_panel_equipo_de_trabajo,referencias[0], True, self.card_aniadir_integrante, self.label_encabezado_formulario_integrante)
+      """
+      confirmacion = self.solicitar_confirmacion(f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?")
+    if confirmacion:
+      """
+      self.pintar_renglon_en_repeating_panel(self.repeating_panel_equipo_de_trabajo,referencias[0] - 1, True, self.card_aniadir_integrante, self.label_encabezado_formulario_integrante)
       item = self.repeating_panel_equipo_de_trabajo.items[referencias[0] - 1]
       self.text_box_integrante.text = item['nombre_integrante']
       self.drop_down_departamento.selected_value = item['departamento']
       self.button_agregar_integrante_equipo_de_trabajo.visible = False
       self.column_panel_guardar_cambios_integrante.visible = True
-      self.evaluar_boton_aniadir_integrante()
+      """
+      self.editar_renglon_repeating_panel(
+        repeating_panel = self.repeating_panel_equipo_de_trabajo,
+        partida = referencias[0],
+        card_formulario = self.card_aniadir_integrante,
+        label_encabezado_formulario = self.label_encabezado_formulario_integrante,
+        componentes_formulario = [
+          [self.text_box_integrante, "nombre_integrante"],
+          [self.drop_down_departamento, "departamento"]
+        ],
+        button_agregar = self.button_agregar_integrante_equipo_de_trabajo,
+        column_panel_guardar_cambios = self.column_panel_guardar_cambios_integrante
+      )
+      
+    self.evaluar_boton_aniadir_integrante()
 
   def button_guardar_cambios_integrante_click(self, **event_args):
     dict_datos_nuevos = {
       "nombre_integrante": self.text_box_integrante.text,
       "departamento": self.drop_down_departamento.selected_value
     }
-    respuesta = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos)
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos)
     items = list(self.repeating_panel_acciones_de_contencion.items)
     for item in items:
-      if item['responsable'] == respuesta['nombre_integrante']:
+      if item['responsable'] == dict_datos_anteriores['nombre_integrante']:
         item['responsable'] = self.text_box_integrante.text
     self.actualizar_lista_responsables()
     self.repeating_panel_acciones_de_contencion.items = items
