@@ -12,7 +12,7 @@ startup_form: null
 db_schema:
   alertas_calidad_registros:
     title: Alertas_Calidad_Registros
-    client: none
+    client: full
     server: full
     columns:
     - name: id_registro_alerta
@@ -107,7 +107,7 @@ db_schema:
       type: bool
   calidad_8d_base:
     title: CALIDAD_8D_Base
-    client: none
+    client: full
     server: full
     columns:
     - name: id_alerta
@@ -145,7 +145,7 @@ db_schema:
       type: string
   calidad_8d_registros_etapa01:
     title: CALIDAD_8D_Registros_Etapa01
-    client: none
+    client: full
     server: full
     columns:
     - name: id_reporte_8d
@@ -170,5 +170,5 @@ db_schema:
       admin_ui: {width: 200}
       type: string
     - name: marca_de_tiempo
-      admin_ui: {width: 200}
-      type: string
+      admin_ui: {order: 7, width: 200}
+      type: datetime

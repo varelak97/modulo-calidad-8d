@@ -24,8 +24,9 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.set_event_handler('x-eliminar_inventario_click', self.eliminar_inventario_click)
     self.set_event_handler('x-editar_inventario_click', self.editar_inventario_click)
 
+    datos_en_formulario = False
     if id_alerta == None:
-      self.id_reporte_8d = 0
+      self.ultimo_registro_8d = None
       respuesta = confirm(
         content = "Se detectó que estás en modo de prueba. ¿Deseas que el formulario se cargue con valores ficticios de muestra o en blanco (sin registros)?",
         title = "MODO DE PRUEBA",
@@ -35,8 +36,9 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         ]
       )
       if respuesta:
+        datos_en_formulario = True
         self.label_ref_folio.text = "RQ-010323-023"
-        self.label_ref_numero_de_parte.text = "RQ-010323-023"
+        self.label_ref_numero_de_parte.text = "2034719_G3"
         self.label_ref_cantidad.text = 500
         self.date_picker_fecha_apertura.date = datetime.now()
         self.date_picker_fecha_cierre.date = None
@@ -62,46 +64,29 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
           {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "N/A"}
         ]
     else:
+      datos_en_formulario = True
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
-      self.id_reporte_8d = self.ultimo_registro_8d['id_reporte_8d']
-      
-      registro_alerta = app_tables.alertas_calidad_registros.get(id_alerta=id_alerta, registro_principal=True)
-      self.label_ref_folio.text = "RQ-010323-023"
-      self.label_ref_numero_de_parte.text = "RQ-010323-023"
-      self.label_ref_cantidad.text = 500
-      self.date_picker_fecha_apertura.date = datetime.now()
-      self.date_picker_fecha_cierre.date = None
-      self.label_ref_descripcion_producto.text = "TECLADO INVENTADO 3X3 PRUEBAS"
-      self.label_ref_areas.text = "Diseño, Impresión, Calidad, Suaje, Almacén MP, Almacén PT, Atn. a Cliente, Pick & Place"
+      registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
+      self.label_ref_folio.text = registro_alerta['folio']
+      self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
+      self.label_ref_cantidad.text = registro_alerta['cantidad']
+      self.date_picker_fecha_apertura.date = self.ultimo_registro_8d['fecha_apertura']
+      self.date_picker_fecha_cierre.date = self.ultimo_registro_8d['fecha_cierre']
+      self.label_ref_descripcion_producto.text = registro_alerta['descripcion_producto']
+      areas_involucradas = ""
+      for area in registro_alerta['procesos_involucrados']:
+        areas_involucradas += area +", "
+      self.label_ref_areas.text = areas_involucradas[0:-2]
       self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
-      items_equipo_de_trabajo = [
-        {"nombre_integrante":"FERNANDO DANIEL CORTES MENA", "departamento":self.drop_down_departamento.items[0]},
-        {"nombre_integrante":"ALFREDO VARELA CELESTINO", "departamento":self.drop_down_departamento.items[1]},
-        {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
-      ]
-      items_acciones_de_contencion = [
-        {"actividad": "Actividad de prueba ABC", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-15', "fecha_alcanzada": "Pendiente"},
-        {"actividad": "Actividad de prueba 123", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-16', "fecha_alcanzada": "Pendiente"},
-        {"actividad": "Actividad de prueba !$%", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-17', "fecha_alcanzada": "Pendiente"},
-        {"actividad": "Actividad de prueba XYZ", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-18', "fecha_alcanzada": "Pendiente"},
-        {"actividad": "Actividad de prueba 890", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-19', "fecha_alcanzada": "Pendiente"},
-        {"actividad": "Actividad de prueba =?¡", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-20', "fecha_alcanzada": "Pendiente"}
-      ]
-      items_inventarios = [
-        {"inventario": "Producto en Proceso", "cantidad": 500, "accion": "Se rescató de irse a la basura", "disposicion": "SCRAP"},
-        {"inventario": "Producto Terminado", "cantidad": 1200, "accion": "El Gera los tenía esxcondidos.", "disposicion": "RETRABAJO"},
-        {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "N/A"}
-      ]
-
-    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
-    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
-    self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
-    
-    #La siguiente línea debe descomentarse una vez terminadas las pruebas:
-    #self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, [], self.label_cantidad_integrantes)
-    #self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, [], self.label_cantidad_actividades)
-    #APLICAR LA LÍNEA ANTERIOR PERO PARA LOS OTROS REPEATING PANELS. HAY QUE AGREGAR LABEL QUE INDICA LA CANTIDAD DE RENGLONES
-    self.actualizar_lista_responsables()
+      registro_8d_etapa01 = app_tables.calidad_8d_registros_etapa01.get(id_reporte_8d=self.ultimo_registro_8d['id_reporte_8d'],registro_principal=True)
+      items_equipo_de_trabajo = [] if registro_8d_etapa01['equipo_de_trabajo'] == None else registro_8d_etapa01['equipo_de_trabajo']
+      items_acciones_de_contencion = [] if registro_8d_etapa01['acciones_de_contencion'] == None else registro_8d_etapa01['acciones_de_contencion']
+      items_inventarios = [] if registro_8d_etapa01['inventarios'] == None else registro_8d_etapa01['inventarios']
+    if datos_en_formulario:
+      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
+      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
+      self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
+      self.actualizar_lista_responsables()
 
 
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
