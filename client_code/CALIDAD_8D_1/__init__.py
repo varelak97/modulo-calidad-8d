@@ -8,6 +8,7 @@ from datetime import datetime
 
 
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
+  usuario_erp = None
   abecedario = string.ascii_letters + 'ñÑ '
   ban_mal_integrante = False
   color_resaltado = "theme:Yellow"
@@ -17,6 +18,8 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
   
   def __init__(self, numero_empleado, id_alerta, **properties):
     self.init_components(**properties)
+    self.usuario_erp = numero_empleado
+    
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
     self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
@@ -521,25 +524,46 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.button_guardar_cambios_inventario.enabled = self.button_agregar_inventario.enabled
 
   def button_8D_1_guardar_progreso_click(self, **event_args):
-    equipo_de_trabajo = [item for item in list(self.repeating_panel_equipo_de_trabajo.items)]
-    for item in equipo_de_trabajo:
-      del item['partida']   
+    lista_actual_equipo_de_trabajo = remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
+    lista_actual_acciones_de_contencion = remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
+    lista_actual_inventarios = remover_llave_partida(list(self.repeating_panel_inventarios.items))
     cambios_realizados = ""
-    if list(self.repeating_panel_equipo_de_trabajo.items)
+    if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
+      cambios_realizados += "•Equipo de trabajo.\n"
+    if lista_actual_acciones_de_contencion != self.registro_8d_etapa01['acciones_de_contencion']:
+      cambios_realizados += "•Acciones de contención.\n"
+    if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
+      cambios_realizados += "•Inventarios.\n"
+    if len(cambios_realizados) > 0:
+      cambios_realizados = "Actualización en:" + cambios_realizados
+    else:
+      cambios_realizados = "Sin cambios."
     nuevo_registro = app_tables.calidad_8d_registros.add_row(
-      id_reporte_8d = ultimo_registro['id_reporte_8d'],
+      id_reporte_8d = self.registro_8d_etapa01['id_reporte_8d'],
       registro_principal = True,
-      equipo_de_trabajo = datos_en_repeating_panel(list(self.repeating_panel_equipo_de_trabajo.items)),
-      acciones_de_contencion = datos_en_repeating_panel(list(self.repeating_panel_acciones_de_contencion.items)),
-      inventarios = datos_en_repeating_panel(list(self.repeating_panel_inventarios.items)),
-      #cambios_realizados = pendiente por añadir
-      
+      equipo_de_trabajo = remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items)),
+      acciones_de_contencion = remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items)),
+      inventarios = remover_llave_partida(list(self.repeating_panel_inventarios.items)),
+      cambios_realizados = cambios_realizados,
+      usuario_que_registra = self.usuario_erp,
+      marca_de_tiempo = datetime.now()
     )
+    self.registro_8d_etapa01['registro_principal'] = False
+    Notification("Se han guardado correctamente los cambios aplicados a este registro 8D.",title="ALMACENAMIENTO EXITOSO", style="success").show()
+    
   
-  def datos_en_repeating_panel(self, items):
-    if items != None and len(items) > 0:
+  def remover_llave_partida(self, items):
+    if items != [] and items != None: 
       for i in range(len(items)):
         del items[i]['partida']
       return items
     else:
       return None
+
+  def comparar_lista_anterior_vs_nueva(self, lista_dicts_anterior, lista_discts_nueva):
+    pass
+
+  def agregar_llaves_auxiliares(self, lista_dicts):
+    lista_dicts=self.remover_llave_partida(lista_dicts)
+    for item in lista_dicts:
+      for llave, valor in 
