@@ -82,9 +82,9 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       self.label_ref_areas.text = areas_involucradas[0:-2]
       self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
       self.registro_8d_etapa01 = app_tables.calidad_8d_registros_etapa01.get(id_reporte_8d=self.ultimo_registro_8d['id_reporte_8d'],registro_principal=True)
-      items_equipo_de_trabajo = [] if registro_8d_etapa01['equipo_de_trabajo'] == None else registro_8d_etapa01['equipo_de_trabajo']
-      items_acciones_de_contencion = [] if registro_8d_etapa01['acciones_de_contencion'] == None else registro_8d_etapa01['acciones_de_contencion']
-      items_inventarios = [] if registro_8d_etapa01['inventarios'] == None else registro_8d_etapa01['inventarios']
+      items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
+      items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
+      items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
     if datos_en_formulario:
       self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
       self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
@@ -524,9 +524,9 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.button_guardar_cambios_inventario.enabled = self.button_agregar_inventario.enabled
 
   def button_8D_1_guardar_progreso_click(self, **event_args):
-    lista_actual_equipo_de_trabajo = remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
-    lista_actual_acciones_de_contencion = remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
-    lista_actual_inventarios = remover_llave_partida(list(self.repeating_panel_inventarios.items))
+    lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
+    lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
+    lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
       cambios_realizados += "•Equipo de trabajo.\n"
@@ -535,15 +535,15 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
       cambios_realizados += "•Inventarios.\n"
     if len(cambios_realizados) > 0:
-      cambios_realizados = "Actualización en:" + cambios_realizados
+      cambios_realizados = "Actualización en:" + cambios_realizados[0:-2]
     else:
       cambios_realizados = "Sin cambios."
-    nuevo_registro = app_tables.calidad_8d_registros.add_row(
+    nuevo_registro = app_tables.calidad_8d_registros_etapa01.add_row(
       id_reporte_8d = self.registro_8d_etapa01['id_reporte_8d'],
       registro_principal = True,
-      equipo_de_trabajo = remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items)),
-      acciones_de_contencion = remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items)),
-      inventarios = remover_llave_partida(list(self.repeating_panel_inventarios.items)),
+      equipo_de_trabajo = lista_actual_equipo_de_trabajo,
+      acciones_de_contencion = lista_actual_acciones_de_contencion,
+      inventarios = lista_actual_inventarios,
       cambios_realizados = cambios_realizados,
       usuario_que_registra = self.usuario_erp,
       marca_de_tiempo = datetime.now()
@@ -559,11 +559,3 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       return items
     else:
       return None
-
-  def comparar_lista_anterior_vs_nueva(self, lista_dicts_anterior, lista_discts_nueva):
-    pass
-
-  def agregar_llaves_auxiliares(self, lista_dicts):
-    lista_dicts=self.remover_llave_partida(lista_dicts)
-    for item in lista_dicts:
-      for llave, valor in 
