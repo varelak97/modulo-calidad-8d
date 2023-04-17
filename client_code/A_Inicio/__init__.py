@@ -13,5 +13,5 @@ class A_Inicio(A_InicioTemplate):
     # Any code you write here will run before the form opens.
 
   def form_show(self, **event_args):
-    open_form('CALIDAD_8D_1', None, None)
+    open_form('CALIDAD_8D_1', 6) #el segundo parámetro corresponde al id_alerta
 

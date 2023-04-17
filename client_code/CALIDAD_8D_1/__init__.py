@@ -12,7 +12,10 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
   ban_mal_integrante = False
   color_resaltado = "theme:Yellow"
   
-  def __init__(self, numero_empleado, operacion, **properties):
+  ultimo_registro_8d = None
+  id_reporte_8d = None
+  
+  def __init__(self, numero_empleado, id_alerta, **properties):
     self.init_components(**properties)
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
     self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
@@ -20,28 +23,62 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     self.set_event_handler('x-editar_actividad_click', self.editar_actividad_click)
     self.set_event_handler('x-eliminar_inventario_click', self.eliminar_inventario_click)
     self.set_event_handler('x-editar_inventario_click', self.editar_inventario_click)
-    
-    areas = [area.strip().upper() for area in str(self.label_ref_areas.text).split(',')]
-    self.drop_down_departamento.items = areas
-    
-    #La siguiente línea es de prueba:
-    operacion = "Generación 8D"
 
-    if operacion == "Generación 8D":
-      #Aquí va la consulta y asignacion de la info base cuando se genera:
-      #registro_existente = app_tables.alertas_calidad.get(folio=un_folio, registro_principal=True)
-      #self.label_ref_folio.text = registro_existente['folio']
-      #self.label_ref_lote.text = registro_existente['lote']
-      #self.label_ref_numero_de_parte.text = registro_existente['numero_de_parte']
-      #...y así con los demás campos.
-
-      #La siguiente línea debe ser eliminada una vez terminada las pruebas:
+    if id_alerta == None:
+      self.id_reporte_8d = 0
+      respuesta = confirm(
+        content = "Se detectó que estás en modo de prueba. ¿Deseas que el formulario se cargue con valores ficticios de muestra o en blanco (sin registros)?",
+        title = "MODO DE PRUEBA",
+        buttons = [
+          ("Cargar valores muestra", True), #Con esta opción es posible guardar registros en las data tables aun siendo modo de pruebas
+          ("Dejar los campos en blanco", False) #Con esta opción cualquier intento de guardar datos en tabla detonará una falla... A menos que programe una restricción, ¿no?
+        ]
+      )
+      if respuesta:
+        self.label_ref_folio.text = "RQ-010323-023"
+        self.label_ref_numero_de_parte.text = "RQ-010323-023"
+        self.label_ref_cantidad.text = 500
+        self.date_picker_fecha_apertura.date = datetime.now()
+        self.date_picker_fecha_cierre.date = None
+        self.label_ref_descripcion_producto.text = "TECLADO INVENTADO 3X3 PRUEBAS"
+        self.label_ref_areas.text = "Diseño, Impresión, Calidad, Suaje, Almacén MP, Almacén PT, Atn. a Cliente, Pick & Place"
+        self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
+        items_equipo_de_trabajo = [
+          {"nombre_integrante":"FERNANDO DANIEL CORTES MENA", "departamento":self.drop_down_departamento.items[0]},
+          {"nombre_integrante":"ALFREDO VARELA CELESTINO", "departamento":self.drop_down_departamento.items[1]},
+          {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
+        ]
+        items_acciones_de_contencion = [
+          {"actividad": "Actividad de prueba ABC", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-15', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba 123", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-16', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba !$%", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-17', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba XYZ", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-18', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba 890", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-19', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba =?¡", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-20', "fecha_alcanzada": "Pendiente"}
+        ]
+        items_inventarios = [
+          {"inventario": "Producto en Proceso", "cantidad": 500, "accion": "Se rescató de irse a la basura", "disposicion": "SCRAP"},
+          {"inventario": "Producto Terminado", "cantidad": 1200, "accion": "El Gera los tenía esxcondidos.", "disposicion": "RETRABAJO"},
+          {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "N/A"}
+        ]
+    else:
+      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
+      self.id_reporte_8d = self.ultimo_registro_8d['id_reporte_8d']
+      
+      registro_alerta = app_tables.alertas_calidad_registros.get(id_alerta=id_alerta, registro_principal=True)
+      self.label_ref_folio.text = "RQ-010323-023"
+      self.label_ref_numero_de_parte.text = "RQ-010323-023"
+      self.label_ref_cantidad.text = 500
+      self.date_picker_fecha_apertura.date = datetime.now()
+      self.date_picker_fecha_cierre.date = None
+      self.label_ref_descripcion_producto.text = "TECLADO INVENTADO 3X3 PRUEBAS"
+      self.label_ref_areas.text = "Diseño, Impresión, Calidad, Suaje, Almacén MP, Almacén PT, Atn. a Cliente, Pick & Place"
+      self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
       items_equipo_de_trabajo = [
         {"nombre_integrante":"FERNANDO DANIEL CORTES MENA", "departamento":self.drop_down_departamento.items[0]},
         {"nombre_integrante":"ALFREDO VARELA CELESTINO", "departamento":self.drop_down_departamento.items[1]},
         {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
       ]
-
       items_acciones_de_contencion = [
         {"actividad": "Actividad de prueba ABC", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-15', "fecha_alcanzada": "Pendiente"},
         {"actividad": "Actividad de prueba 123", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-16', "fecha_alcanzada": "Pendiente"},
@@ -50,12 +87,12 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
         {"actividad": "Actividad de prueba 890", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-19', "fecha_alcanzada": "Pendiente"},
         {"actividad": "Actividad de prueba =?¡", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-20', "fecha_alcanzada": "Pendiente"}
       ]
-
       items_inventarios = [
         {"inventario": "Producto en Proceso", "cantidad": 500, "accion": "Se rescató de irse a la basura", "disposicion": "SCRAP"},
-        {"inventario": "Producto Terminado", "cantidad": 1200, "accion": "El Gera los tenía esxcondidos.", "disposicion": "N/A"},
-        {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "SCRAP"}
+        {"inventario": "Producto Terminado", "cantidad": 1200, "accion": "El Gera los tenía esxcondidos.", "disposicion": "RETRABAJO"},
+        {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "N/A"}
       ]
+
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
     self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)

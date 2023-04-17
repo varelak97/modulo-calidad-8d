@@ -44,7 +44,7 @@ components:
         visible: false, text: '', font_size: null, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: ''}
-      name: label_nombre_registro
+      name: label_id_reporte_8d
       layout_properties: {grid_position: 'OHEMFP,NXLOFO'}
     - type: ColumnPanel
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,

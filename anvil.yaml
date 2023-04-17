@@ -1,6 +1,4 @@
-dependencies:
-- app_id: LH4ELIYJYPCIBOVS
-  version: {dev: false}
+dependencies: []
 services:
 - source: /runtime/services/tables.yml
   client_config: {}
@@ -12,64 +10,165 @@ name: Modulo_Calidad_8D
 runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
 startup_form: null
 db_schema:
-  calidad_8d_registros:
+  alertas_calidad_registros:
+    title: Alertas_Calidad_Registros
     client: none
     server: full
     columns:
-    - name: id_reporte_8d
-      admin_ui: {order: 0, width: 200}
+    - name: id_registro_alerta
+      admin_ui: {width: 200}
       type: number
-    - name: equipo_de_trabajo
-      admin_ui: {order: 4, width: 200}
+    - name: folio
+      admin_ui: {width: 200}
+      type: string
+    - name: fecha_hora_creacion
+      admin_ui: {width: 200}
+      type: datetime
+    - name: nombre_registro
+      admin_ui: {width: 200}
+      type: string
+    - name: fecha_alerta
+      admin_ui: {width: 200}
+      type: date
+    - name: usuario
+      admin_ui: {width: 200}
+      type: string
+    - name: clasificacion_alerta
+      admin_ui: {width: 200}
+      type: string
+    - name: tipo_alerta
+      admin_ui: {width: 200}
+      type: string
+    - name: area_que_reporta
+      admin_ui: {width: 200}
+      type: string
+    - name: area_que_reporta_otra
+      admin_ui: {width: 200}
+      type: string
+    - name: cantidad
+      admin_ui: {width: 200}
+      type: number
+    - name: lote
+      admin_ui: {width: 200}
+      type: string
+    - name: cliente
+      admin_ui: {width: 200}
+      type: string
+    - name: referencia_cliente
+      admin_ui: {width: 200}
+      type: string
+    - name: numero_de_parte
+      admin_ui: {width: 200}
+      type: string
+    - name: descripcion_producto
+      admin_ui: {width: 200}
+      type: string
+    - name: descripcion_problema
+      admin_ui: {width: 200}
+      type: string
+    - name: procesos_involucrados
+      admin_ui: {width: 200}
       type: simpleObject
-    - name: acciones_de_contencion
-      admin_ui: {order: 5, width: 200}
-      type: simpleObject
-    - name: inventarios
-      admin_ui: {order: 6, width: 200}
-      type: simpleObject
-    - name: usuario_que_registra
-      admin_ui: {order: 16, width: 200}
+    - name: condicion_especificada_1
+      admin_ui: {width: 200}
+      type: string
+    - name: condicion_especificada_2
+      admin_ui: {width: 200}
+      type: string
+    - name: condicion_rechazada_1
+      admin_ui: {width: 200}
+      type: string
+    - name: condicion_rechazada_2
+      admin_ui: {width: 200}
+      type: string
+    - name: comentarios
+      admin_ui: {width: 200}
+      type: string
+    - name: confirmacion_google_scripts
+      admin_ui: {width: 200}
+      type: bool
+    - name: google_url_id
+      admin_ui: {width: 200}
       type: string
     - name: registro_principal
-      admin_ui: {order: 17, width: 200}
+      admin_ui: {width: 200}
       type: bool
-    - name: marca_de_tiempo
-      admin_ui: {order: 19, width: 200}
-      type: string
     - name: cambios_realizados
-      admin_ui: {order: 20, width: 200}
+      admin_ui: {width: 200}
       type: string
-    title: CALIDAD_8D_Registros
+    - name: vobo_siguiente_paso
+      admin_ui: {width: 200}
+      type: bool
+    - name: status_reporte_sopa
+      admin_ui: {width: 200}
+      type: bool
+    - name: status_form_8d
+      admin_ui: {width: 200}
+      type: bool
   calidad_8d_base:
+    title: CALIDAD_8D_Base
     client: none
     server: full
     columns:
     - name: id_alerta
-      admin_ui: {order: 0, width: 200}
+      admin_ui: {width: 200}
       type: number
     - name: id_reporte_8d
-      admin_ui: {order: 1, width: 200}
+      admin_ui: {width: 200}
       type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
     - name: fecha_apertura
-      admin_ui: {order: 2, width: 200}
+      admin_ui: {width: 200}
       type: date
     - name: fecha_cierre
-      admin_ui: {order: 3, width: 200}
+      admin_ui: {width: 200}
       type: date
     - name: etapa_1_terminada
-      admin_ui: {order: 4, width: 200}
+      admin_ui: {width: 200}
       type: bool
     - name: etapa_2_terminada
-      admin_ui: {order: 5, width: 200}
+      admin_ui: {width: 200}
       type: bool
     - name: etapa_3_terminada
-      admin_ui: {order: 6, width: 200}
-      type: bool
-    - name: registro_principal
-      admin_ui: {order: 7, width: 200}
+      admin_ui: {width: 200}
       type: bool
     - name: cambios_realizados
-      admin_ui: {order: 8, width: 200}
+      admin_ui: {width: 200}
       type: string
-    title: CALIDAD_8D_Base
+    - name: marca_de_tiempo
+      admin_ui: {order: 9, width: 200}
+      type: datetime
+    - name: usuario_que_registra
+      admin_ui: {order: 10, width: 200}
+      type: string
+  calidad_8d_registros_etapa01:
+    title: CALIDAD_8D_Registros_Etapa01
+    client: none
+    server: full
+    columns:
+    - name: id_reporte_8d
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: equipo_de_trabajo
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: acciones_de_contencion
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: inventarios
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: cambios_realizados
+      admin_ui: {width: 200}
+      type: string
+    - name: usuario_que_registra
+      admin_ui: {width: 200}
+      type: string
+    - name: marca_de_tiempo
+      admin_ui: {width: 200}
+      type: string
