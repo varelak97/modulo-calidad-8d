@@ -1,10 +1,75 @@
-allow_embedding: false
-package_name: Modulo_Calidad_8D
-startup: {type: form, module: A_Inicio}
-name: Modulo_Calidad_8D
-startup_form: null
-runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
+dependencies:
+- app_id: LH4ELIYJYPCIBOVS
+  version: {dev: false}
 services:
 - source: /runtime/services/tables.yml
   client_config: {}
   server_config: {}
+startup: {type: form, module: A_Inicio}
+package_name: Modulo_Calidad_8D
+allow_embedding: false
+name: Modulo_Calidad_8D
+runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
+startup_form: null
+db_schema:
+  calidad_8d_registros:
+    client: none
+    server: full
+    columns:
+    - name: id_reporte_8d
+      admin_ui: {order: 0, width: 200}
+      type: number
+    - name: equipo_de_trabajo
+      admin_ui: {order: 4, width: 200}
+      type: simpleObject
+    - name: acciones_de_contencion
+      admin_ui: {order: 5, width: 200}
+      type: simpleObject
+    - name: inventarios
+      admin_ui: {order: 6, width: 200}
+      type: simpleObject
+    - name: usuario_que_registra
+      admin_ui: {order: 16, width: 200}
+      type: string
+    - name: registro_principal
+      admin_ui: {order: 17, width: 200}
+      type: bool
+    - name: marca_de_tiempo
+      admin_ui: {order: 19, width: 200}
+      type: string
+    - name: cambios_realizados
+      admin_ui: {order: 20, width: 200}
+      type: string
+    title: CALIDAD_8D_Registros
+  calidad_8d_base:
+    client: none
+    server: full
+    columns:
+    - name: id_alerta
+      admin_ui: {order: 0, width: 200}
+      type: number
+    - name: id_reporte_8d
+      admin_ui: {order: 1, width: 200}
+      type: number
+    - name: fecha_apertura
+      admin_ui: {order: 2, width: 200}
+      type: date
+    - name: fecha_cierre
+      admin_ui: {order: 3, width: 200}
+      type: date
+    - name: etapa_1_terminada
+      admin_ui: {order: 4, width: 200}
+      type: bool
+    - name: etapa_2_terminada
+      admin_ui: {order: 5, width: 200}
+      type: bool
+    - name: etapa_3_terminada
+      admin_ui: {order: 6, width: 200}
+      type: bool
+    - name: registro_principal
+      admin_ui: {order: 7, width: 200}
+      type: bool
+    - name: cambios_realizados
+      admin_ui: {order: 8, width: 200}
+      type: string
+    title: CALIDAD_8D_Base

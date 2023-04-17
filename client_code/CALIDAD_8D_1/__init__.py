@@ -1,6 +1,10 @@
 from ._anvil_designer import CALIDAD_8D_1Template
 from anvil import *
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
 import string
+from datetime import datetime
 
 
 class CALIDAD_8D_1(CALIDAD_8D_1Template):
@@ -493,4 +497,30 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
     else:
       self.button_agregar_inventario.enabled = False
     self.button_guardar_cambios_inventario.enabled = self.button_agregar_inventario.enabled
+
+  def button_8D_1_guardar_progreso_click(self, **event_args):
+    ultimo_registro = app_tables.calidad_8d_registros.get(nombre_registro=self.label_nombre_registro.text, registro_principal=True)
+    ahora = f"{datetime.now()}"
+    equipo_de_trabajo = [item for item in list(self.repeating_panel_equipo_de_trabajo.items)]
+    for item in equipo_de_trabajo:
+      del item['partida']
     
+    nuevo_registro = app_tables.calidad_8d_registros.add_row(
+      id_reporte_8d = ultimo_registro['id_reporte_8d'],
+      nombre_registro = ahora[0:19].replace('-',"").replace(':','').replace(' ',''),
+      registro_principal = True,
+      id_alerta_original = ultimo_registro['id_alerta_original'],
+      fecha_apertura = ultimo_registro['fecha_apertura'],
+      fecha_cierre = self.date_picker_fecha_cierre.date,
+      equipo_de_trabajo = datos_en_repeating_panel(list(self.repeating_panel_equipo_de_trabajo.items)),
+      acciones_de_contencion = datos_en_repeating_panel(list(self.repeating_panel_acciones_de_contencion.items)),
+      inventarios = datos_en_repeating_panel(list(self.repeating_panel_inventarios.items)),
+    )
+
+  def datos_en_repeating_panel(self, items):
+    if items != None and len(items) > 0:
+      for i in range(len(items)):
+        del items[i]['partida']
+      return items
+    else:
+      return None

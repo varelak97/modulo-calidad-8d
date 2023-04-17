@@ -1,5 +1,8 @@
 from ._anvil_designer import A_InicioTemplate
 from anvil import *
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
 from ..CALIDAD_8D_1 import CALIDAD_8D_1
 
 class A_Inicio(A_InicioTemplate):
