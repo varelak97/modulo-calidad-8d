@@ -162,7 +162,7 @@ components:
         layout_properties: {grid_position: 'RLORZI,ZXYWGJ'}
       - type: DatePicker
         properties: {role: null, align: center, max_date: '', pick_time: false, tooltip: '',
-          placeholder: Último paso, border: '', enabled: true, foreground: '', visible: true,
+          placeholder: Último paso, border: '', enabled: false, foreground: '', visible: true,
           font_size: null, font: '', spacing_above: none, spacing_below: small, italic: false,
           date: '', min_date: '', background: '', bold: false, underline: false, format: '%d-%m-%Y'}
         name: date_picker_fecha_cierre
