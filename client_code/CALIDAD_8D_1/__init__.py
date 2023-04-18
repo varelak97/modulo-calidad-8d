@@ -545,7 +545,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       acciones_de_contencion = lista_actual_acciones_de_contencion,
       inventarios = lista_actual_inventarios,
       cambios_realizados = cambios_realizados,
-      usuario_que_registra = self.usuario_erp,
+      usuario_que_registra = str(self.usuario_erp),
       marca_de_tiempo = datetime.now()
     )
     self.registro_8d_etapa01['registro_principal'] = False
