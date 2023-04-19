@@ -96,15 +96,41 @@ db_schema:
     - name: cambios_realizados
       admin_ui: {width: 200}
       type: string
-    - name: vobo_siguiente_paso
-      admin_ui: {width: 200}
-      type: bool
     - name: status_reporte_sopa
       admin_ui: {width: 200}
       type: bool
     - name: status_form_8d
       admin_ui: {width: 200}
       type: bool
+  calidad_8d_registros_etapa01:
+    title: CALIDAD_8D_Registros_Etapa01
+    client: full
+    server: full
+    columns:
+    - name: id_reporte_8d
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: equipo_de_trabajo
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: acciones_de_contencion
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: inventarios
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: cambios_realizados
+      admin_ui: {width: 200}
+      type: string
+    - name: usuario_que_registra
+      admin_ui: {width: 200}
+      type: string
+    - name: marca_de_tiempo
+      admin_ui: {width: 200}
+      type: datetime
   calidad_8d_base:
     title: CALIDAD_8D_Base
     client: full
@@ -137,38 +163,9 @@ db_schema:
     - name: cambios_realizados
       admin_ui: {width: 200}
       type: string
-    - name: marca_de_tiempo
-      admin_ui: {order: 9, width: 200}
-      type: datetime
-    - name: usuario_que_registra
-      admin_ui: {order: 10, width: 200}
-      type: string
-  calidad_8d_registros_etapa01:
-    title: CALIDAD_8D_Registros_Etapa01
-    client: full
-    server: full
-    columns:
-    - name: id_reporte_8d
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: equipo_de_trabajo
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: acciones_de_contencion
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: inventarios
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: cambios_realizados
-      admin_ui: {width: 200}
-      type: string
     - name: usuario_que_registra
       admin_ui: {width: 200}
       type: string
     - name: marca_de_tiempo
-      admin_ui: {order: 7, width: 200}
+      admin_ui: {width: 200}
       type: datetime
