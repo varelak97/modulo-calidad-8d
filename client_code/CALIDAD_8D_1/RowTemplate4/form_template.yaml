@@ -1,3 +1,92 @@
 container: {type: DataRowPanel}
-components: []
+components:
+- type: DataRowPanel
+  properties: {}
+  name: data_row_panel_1
+  layout_properties: {column: null}
+  components:
+  - type: Label
+    properties: {}
+    name: label_partida_2
+    layout_properties: {column: NSVFJW}
+  - type: TextArea
+    properties: {}
+    name: text_area_porque_4
+    layout_properties: {column: JPECKI}
+  - type: TextArea
+    properties: {}
+    name: text_area_porque_3
+    layout_properties: {column: UPEXXD}
+  - type: TextArea
+    properties: {}
+    name: text_area_porque_2
+    layout_properties: {column: OYSPGE}
+  - type: TextArea
+    properties: {}
+    name: text_area_porque_1
+    layout_properties: {column: FEPBNL}
+  - type: TextArea
+    properties: {}
+    name: text_area_1
+    layout_properties: {column: KSCNRR}
+- type: Label
+  properties: {}
+  name: label_partida
+  layout_properties: {column: NSVFJW}
+- type: Label
+  properties: {}
+  name: label_porque_4
+  layout_properties: {column: JPECKI}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_1'']'}
+- type: Label
+  properties: {}
+  name: label_porque_3
+  layout_properties: {column: UPEXXD}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_3'']'}
+- type: Label
+  properties: {}
+  name: label_porque_2
+  layout_properties: {column: OYSPGE}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_2'']'}
+- type: Label
+  properties: {}
+  name: label_porque_1
+  layout_properties: {column: FEPBNL}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_1'']'}
+- type: Label
+  properties: {}
+  name: label_sintoma
+  layout_properties: {column: KSCNRR}
+- type: Label
+  properties: {}
+  name: label_porque_5
+  layout_properties: {column: YJZOUH}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_1'']'}
+- type: Label
+  properties: {}
+  name: label_actividades
+  layout_properties: {column: BAIVHE}
+- type: Label
+  properties: {}
+  name: label_resultado
+  layout_properties: {column: EXQXUI}
+- type: FlowPanel
+  properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+    foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+  name: flow_panel_1
+  layout_properties: {column: LSXKJL}
+  components:
+  - type: Link
+    properties: {}
+    name: link_editar_registro
+    layout_properties: {}
+  - type: Link
+    properties: {}
+    name: link_eliminar_registro
+    layout_properties: {}
 is_package: true

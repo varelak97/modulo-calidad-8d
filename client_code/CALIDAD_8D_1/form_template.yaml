@@ -1868,10 +1868,10 @@ components:
         components:
         - type: DataGrid
           properties:
-            role: wide
+            role: null
             columns:
             - {id: NSVFJW, title: Pt., data_key: partida, $$hashKey: 'object:4263',
-              width: '50'}
+              width: ''}
             - {id: KSCNRR, title: Síntoma, data_key: sintoma, $$hashKey: 'object:71578'}
             - {id: FEPBNL, title: '¿Por qué 1?', data_key: porque_1, $$hashKey: 'object:71579'}
             - {id: OYSPGE, title: '¿Por qué 2?', data_key: porque_2, $$hashKey: 'object:71580'}
@@ -1881,6 +1881,7 @@ components:
             - {id: BAIVHE, title: Actividades Realizadas para identificar la causa raíz,
               data_key: actividades, $$hashKey: 'object:71642'}
             - {id: EXQXUI, title: Resultado, data_key: resultado, $$hashKey: 'object:71644'}
+            - {id: LSXKJL, title: '', data_key: '', $$hashKey: 'object:78938'}
             auto_header: true
             tooltip: ''
             border: ''
