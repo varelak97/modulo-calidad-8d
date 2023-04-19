@@ -244,17 +244,71 @@ components:
           event_bindings: {lost_focus: text_area_filtro_folios_lost_focus}
       - type: ColumnPanel
         properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"KYYUIG":45}',
+          spacing_below: small, background: ''}
+        name: card_filtro_integrantes_de_equipo
+        layout_properties:
+          col_widths: {}
+          grid_position: LRJGGH,SMNJXJ
+          full_width_row: true
+        components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: 'Integrante(s):', font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_filtro_integrantes_de_equipo
+          layout_properties: {grid_position: 'DMTSQD,KYYUIG'}
+        - type: TextArea
+          properties: {role: null, align: left, height: '', tooltip: '', placeholder: Un integrante por renglón...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 14,
+            auto_expand: false, font: '', spacing_above: small, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false}
+          name: text_area_filtro_integrantes_de_equipo
+          layout_properties: {grid_position: 'DLGUFQ,TRQAYC'}
+          event_bindings: {lost_focus: text_area_filtro_clientes_lost_focus}
+      - type: ColumnPanel
+        properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"KYYUIG":45}',
+          spacing_below: small, background: ''}
+        name: card_filtro_acciones_contencion
+        layout_properties:
+          col_widths: {}
+          grid_position: LRJGGH,KMMBGG
+          full_width_row: true
+        components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: 'Acción(es) de Contención:', font_size: null, font: '',
+            spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+            background: '', bold: true, underline: false, icon: ''}
+          name: label_filtro_integrantes_de_equipo_copy
+          layout_properties: {grid_position: 'DMTSQD,KYYUIG'}
+        - type: TextArea
+          properties: {role: null, align: left, height: '', tooltip: '', placeholder: Una acción (o palabra clave) por renglón...,
+            border: '', enabled: true, foreground: '', visible: true, text: '', font_size: 14,
+            auto_expand: false, font: '', spacing_above: small, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false}
+          name: text_area_filtro_integrantes_de_equipo_copy
+          layout_properties: {grid_position: 'DLGUFQ,TRQAYC'}
+          event_bindings: {lost_focus: text_area_filtro_clientes_lost_focus}
+      - type: Label
+        properties: {}
+        name: label_1
+        layout_properties: {grid_position: 'LRJGGH,OXENWW'}
+      - type: ColumnPanel
+        properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
           wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
           spacing_below: small, background: ''}
-        name: card_filtro_fechas
+        name: card_filtro_fechas_apertura
         layout_properties: {grid_position: 'ULOYWG,KQHIAM XSIUXS,QKSCBN', full_width_row: true}
         components:
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-            visible: true, text: 'Fecha(s):', font_size: null, font: '', spacing_above: small,
+            visible: true, text: 'Fecha Apertura:', font_size: null, font: '', spacing_above: small,
             icon_align: left, spacing_below: small, italic: false, background: '',
             bold: true, underline: false, icon: ''}
-          name: label_filtro_fechas
+          name: label_filtro_fecha_apertura
           layout_properties:
             col_widths: {}
             grid_position: WVKGRA,OATJIH
@@ -278,54 +332,68 @@ components:
             bold: false
             underline: false
             include_placeholder: true
-          name: drop_down_filtro_opciones_fechas
+          name: drop_down_filtro_opciones_fechas_apertura
           layout_properties: {grid_position: 'LZTRXJ,IXMNMZ'}
           event_bindings: {change: drop_down_filtro_opciones_fechas_change}
-        - type: Label
-          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-            visible: false, text: 'Fecha Inicial:', font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
-            bold: false, underline: false, icon: ''}
-          name: label_filtro_fecha_inicial
-          layout_properties: {grid_position: 'VHGZSD,ZKTSZQ'}
-        - type: DatePicker
-          properties: {role: null, align: center, max_date: now, pick_time: false,
-            tooltip: '', placeholder: dd-mm-aaaa, border: '', enabled: true, foreground: '',
-            visible: false, font_size: 14, font: '', spacing_above: none, spacing_below: small,
-            italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
-            format: '%d-%m-%Y'}
-          name: date_picker_filtro_fecha_inicial
-          layout_properties:
-            col_widths: {}
-            grid_position: VHGZSD,XNHLTO
-          event_bindings: {change: date_picker_filtro_fecha_inicial_change}
-        - type: Label
-          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-            visible: false, text: 'Fecha Final:', font_size: null, font: '', spacing_above: small,
-            icon_align: left, spacing_below: small, italic: false, background: '',
-            bold: false, underline: false, icon: ''}
-          name: label_filtro_fecha_final
-          layout_properties:
-            col_widths: {}
-            grid_position: SKWTFZ,UZKYCN
-        - type: DatePicker
-          properties: {role: null, align: center, max_date: now, pick_time: false,
-            tooltip: '', placeholder: dd-mm-aaaa, border: '', enabled: true, foreground: '',
-            visible: false, font_size: 14, font: '', spacing_above: none, spacing_below: small,
-            italic: false, date: '', min_date: '', background: '', bold: false, underline: false,
-            format: '%d-%m-%Y'}
-          name: date_picker_filtro_fecha_final
-          layout_properties:
-            col_widths: {}
-            grid_position: SKWTFZ,AUPETF
-          event_bindings: {change: date_picker_filtro_fecha_final_change}
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_fecha_apertura_inicial
+          layout_properties: {grid_position: 'HGUUWB,RXXMAG'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: false, text: Fecha Inicial, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_filtro_fecha_apertura_inicial
+            layout_properties: {grid_position: 'VHGZSD,ZKTSZQ'}
+          - type: DatePicker
+            properties: {role: null, align: center, max_date: now, pick_time: false,
+              tooltip: '', placeholder: dd-mm-aaaa, border: '', enabled: true, foreground: '',
+              visible: false, font_size: 14, font: '', spacing_above: none, spacing_below: small,
+              italic: false, date: '', min_date: '', background: '', bold: false,
+              underline: false, format: '%d-%m-%Y'}
+            name: date_picker_filtro_fecha_apertura_inicial
+            layout_properties:
+              col_widths: {}
+              grid_position: VHGZSD,XNHLTO
+            event_bindings: {change: date_picker_filtro_fecha_inicial_change}
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_fecha_apertura_final
+          layout_properties: {grid_position: 'RQJUQE,ZMTTHG'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: false, text: Fecha Final, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_filtro_fecha_apertura_final
+            layout_properties:
+              col_widths: {}
+              grid_position: SKWTFZ,UZKYCN
+          - type: DatePicker
+            properties: {role: null, align: center, max_date: now, pick_time: false,
+              tooltip: '', placeholder: dd-mm-aaaa, border: '', enabled: true, foreground: '',
+              visible: false, font_size: 14, font: '', spacing_above: none, spacing_below: small,
+              italic: false, date: '', min_date: '', background: '', bold: false,
+              underline: false, format: '%d-%m-%Y'}
+            name: date_picker_filtro_fecha_apertura_final
+            layout_properties:
+              col_widths: {}
+              grid_position: SKWTFZ,AUPETF
+            event_bindings: {change: date_picker_filtro_fecha_final_change}
         - type: Label
           properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Red',
             visible: false, text: La fecha inicial no puede ser posterior a la fecha final.,
             font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
             italic: true, background: 'theme:Yellow', bold: false, underline: false,
             icon: ''}
-          name: label_filtro_fechas_invalidas
+          name: label_filtro_fechas_apertura_invalidas
           layout_properties: {grid_position: 'QYVDNU,AAORWO'}
       - type: ColumnPanel
         properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
@@ -397,6 +465,108 @@ components:
           layout_properties:
             col_widths: {}
             grid_position: XRKLDK,JPUKUP
+      - type: ColumnPanel
+        properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+          spacing_below: small, background: ''}
+        name: card_filtro_fechas_cierre
+        layout_properties:
+          col_widths: {}
+          grid_position: ULOYWG,GCIFLW
+          full_width_row: true
+        components:
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: 'Fecha Apertura:', font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_filtro_fechas_cierre
+          layout_properties:
+            col_widths: {}
+            grid_position: WVKGRA,OATJIH
+        - type: DropDown
+          properties:
+            role: null
+            align: center
+            tooltip: ''
+            placeholder: -- Elige una opción --
+            border: ''
+            enabled: true
+            foreground: ''
+            items: [Fecha específica, Entre dos fechas]
+            visible: true
+            font_size: 14
+            font: ''
+            spacing_above: small
+            spacing_below: small
+            italic: false
+            background: ''
+            bold: false
+            underline: false
+            include_placeholder: true
+          name: drop_down_filtro_opciones_fechas_cierre
+          layout_properties: {grid_position: 'LZTRXJ,IXMNMZ'}
+          event_bindings: {change: drop_down_filtro_opciones_fechas_change}
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_fecha_cierre_inicial
+          layout_properties: {grid_position: 'HGUUWB,RXXMAG'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: false, text: Fecha Inicial, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_filtro_fecha_cierre_inicial
+            layout_properties: {grid_position: 'VHGZSD,ZKTSZQ'}
+          - type: DatePicker
+            properties: {role: null, align: center, max_date: now, pick_time: false,
+              tooltip: '', placeholder: dd-mm-aaaa, border: '', enabled: true, foreground: '',
+              visible: false, font_size: 14, font: '', spacing_above: none, spacing_below: small,
+              italic: false, date: '', min_date: '', background: '', bold: false,
+              underline: false, format: '%d-%m-%Y'}
+            name: date_picker_filtro_fecha_cierre_inicial
+            layout_properties:
+              col_widths: {}
+              grid_position: VHGZSD,XNHLTO
+            event_bindings: {change: date_picker_filtro_fecha_inicial_change}
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_fecha_apertura_final_copy
+          layout_properties: {grid_position: 'RQJUQE,ZMTTHG'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: false, text: Fecha Final, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_filtro_fecha_cierre_final
+            layout_properties:
+              col_widths: {}
+              grid_position: SKWTFZ,UZKYCN
+          - type: DatePicker
+            properties: {role: null, align: center, max_date: now, pick_time: false,
+              tooltip: '', placeholder: dd-mm-aaaa, border: '', enabled: true, foreground: '',
+              visible: false, font_size: 14, font: '', spacing_above: none, spacing_below: small,
+              italic: false, date: '', min_date: '', background: '', bold: false,
+              underline: false, format: '%d-%m-%Y'}
+            name: date_picker_filtro_fecha_cierre_final
+            layout_properties:
+              col_widths: {}
+              grid_position: SKWTFZ,AUPETF
+            event_bindings: {change: date_picker_filtro_fecha_final_change}
+        - type: Label
+          properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Red',
+            visible: false, text: La fecha inicial no puede ser posterior a la fecha final.,
+            font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: true, background: 'theme:Yellow', bold: false, underline: false,
+            icon: ''}
+          name: label_filtro_fechas_cierre_invalidas
+          layout_properties: {grid_position: 'QYVDNU,AAORWO'}
       - type: ColumnPanel
         properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
           wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
