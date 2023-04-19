@@ -25,4 +25,4 @@ class RowTemplate1(RowTemplate1Template):
       evento = 'x-eliminar_integrante_click'
     elif accion == "editar_renglon":
       evento = 'x-editar_integrante_click'
-    self.parent.parent.parent.parent.parent.parent.parent.raise_event(evento, referencias=[componentes[2].text, componentes[3].text])
+    self.parent.parent.parent.parent.parent.parent.parent.parent.parent.raise_event(evento, referencias=[componentes[2].text, componentes[3].text])

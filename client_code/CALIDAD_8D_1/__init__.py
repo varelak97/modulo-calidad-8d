@@ -85,6 +85,7 @@ class CALIDAD_8D_1(CALIDAD_8D_1Template):
       items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
       items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
       items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
+      items_causa_raiz = []
     if datos_en_formulario:
       self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
       self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)

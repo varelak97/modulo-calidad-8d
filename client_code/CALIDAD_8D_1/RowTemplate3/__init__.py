@@ -21,4 +21,4 @@ class RowTemplate3(RowTemplate3Template):
       evento = 'x-eliminar_inventario_click'
     elif accion == "editar_renglon":
       evento = 'x-editar_inventario_click'
-    self.parent.parent.parent.parent.parent.parent.raise_event(evento, referencia=componentes[2].text)
+    self.parent.parent.parent.parent.parent.parent.parent.parent.raise_event(evento, referencia=componentes[2].text)

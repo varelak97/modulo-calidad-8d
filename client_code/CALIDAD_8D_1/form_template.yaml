@@ -1866,22 +1866,56 @@ components:
         name: card_data_grid_causa_raiz
         layout_properties: {grid_position: 'PTWNVT,HDYULT', full_width_row: true}
         components:
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: 'theme:White', visible: true, spacing_above: small, spacing_below: small,
+            background: 'theme:Green'}
+          name: flow_panel_inventarios_copy
+          layout_properties:
+            col_widths: {}
+            grid_position: SPDHIG,CMBNOF
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: 'SÍNTOMAS REGISTRADOS:', font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+              background: '', bold: true, underline: false, icon: ''}
+            name: label_sintomas
+            layout_properties:
+              col_widths: {}
+              grid_position: STONAB,VFQIRF
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: '##', font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_cantidad_sintomas
+            layout_properties:
+              col_widths: {}
+              grid_position: CEHDQF,UGFSDZ
         - type: DataGrid
           properties:
             role: null
             columns:
             - {id: NSVFJW, title: Pt., data_key: partida, $$hashKey: 'object:4263',
+              width: '50'}
+            - {id: KSCNRR, title: Síntoma, data_key: sintoma, $$hashKey: 'object:71578',
               width: ''}
-            - {id: KSCNRR, title: Síntoma, data_key: sintoma, $$hashKey: 'object:71578'}
-            - {id: FEPBNL, title: '¿Por qué 1?', data_key: porque_1, $$hashKey: 'object:71579'}
-            - {id: OYSPGE, title: '¿Por qué 2?', data_key: porque_2, $$hashKey: 'object:71580'}
-            - {id: UPEXXD, title: '¿Por qué 3?', data_key: porque_3, $$hashKey: 'object:71636'}
-            - {id: JPECKI, title: '¿Por qué 4?', data_key: porque_4, $$hashKey: 'object:71638'}
-            - {id: YJZOUH, title: '¿Por qué 5?', data_key: porque_5, $$hashKey: 'object:71640'}
+            - {id: FEPBNL, title: '¿Por qué 1?', data_key: porque_1, $$hashKey: 'object:71579',
+              width: ''}
+            - {id: OYSPGE, title: '¿Por qué 2?', data_key: porque_2, $$hashKey: 'object:71580',
+              width: ''}
+            - {id: UPEXXD, title: '¿Por qué 3?', data_key: porque_3, $$hashKey: 'object:71636',
+              width: ''}
+            - {id: JPECKI, title: '¿Por qué 4?', data_key: porque_4, $$hashKey: 'object:71638',
+              width: ''}
+            - {id: YJZOUH, title: '¿Por qué 5?', data_key: porque_5, $$hashKey: 'object:71640',
+              width: ''}
             - {id: BAIVHE, title: Actividades Realizadas para identificar la causa raíz,
-              data_key: actividades, $$hashKey: 'object:71642'}
-            - {id: EXQXUI, title: Resultado, data_key: resultado, $$hashKey: 'object:71644'}
-            - {id: LSXKJL, title: '', data_key: '', $$hashKey: 'object:78938'}
+              data_key: actividades, $$hashKey: 'object:71642', width: ''}
+            - {id: EXQXUI, title: Resultado, data_key: resultado, $$hashKey: 'object:71644',
+              width: ''}
+            - {id: LSXKJL, title: '', data_key: '', $$hashKey: 'object:78938', width: ''}
             auto_header: true
             tooltip: ''
             border: ''
@@ -1894,7 +1928,7 @@ components:
             spacing_below: small
             background: ''
           name: data_grid_causa_raiz
-          layout_properties: {grid_position: 'XJDWLK,NTRSJS', full_width_row: true}
+          layout_properties: {grid_position: 'XJDWLK,KZZOJZ', full_width_row: true}
           components:
           - type: RepeatingPanel
             properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D_1.RowTemplate4}
