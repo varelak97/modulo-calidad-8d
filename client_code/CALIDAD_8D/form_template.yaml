@@ -688,6 +688,7 @@ components:
                   underline: false, format: '%d-%m-%Y'}
                 name: date_picker_fecha_alcanzada
                 layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+                event_bindings: {change: date_picker_fecha_alcanzada_change}
           - type: Button
             properties: {role: primary-color, align: center, tooltip: '', border: '',
               enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
@@ -1329,6 +1330,7 @@ components:
                 underline: false, format: '%d-%m-%Y'}
               name: date_picker_fecha_alcanzada_accion_correctiva
               layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+              event_bindings: {change: date_picker_fecha_alcanzada_accion_correctiva_change}
         - type: Button
           properties: {role: primary-color, align: center, tooltip: '', border: '',
             enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
@@ -1353,7 +1355,7 @@ components:
               italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
             name: button_guardar_cambios_accion_correctiva
             layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
-            event_bindings: {click: button_guardar_cambios_actividad_click}
+            event_bindings: {click: button_guardar_cambios_accion_correctiva_click}
           - type: Button
             properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
               foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
@@ -1361,7 +1363,7 @@ components:
               background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
             name: button_cancelar_cambios_accion_correctiva
             layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
-            event_bindings: {click: button_cancelar_cambios_actividad_click}
+            event_bindings: {click: button_cancelar_cambios_accion_correctiva_click}
       - type: ColumnPanel
         properties: {role: card, col_widths: '{}'}
         name: card_data_grid_paso_5
@@ -1402,6 +1404,7 @@ components:
             - {id: YXXTNC, title: Pt, data_key: partida, $$hashKey: 'object:231156',
               width: '50'}
             - {id: DVPBEA, title: Acción, data_key: accion, $$hashKey: 'object:231157'}
+            - {id: CAVMYL, title: Responsable, data_key: responsable, $$hashKey: 'object:261172'}
             - {id: HMAXUR, title: Fecha Planeada, data_key: fecha_planeada, $$hashKey: 'object:231158'}
             - {id: UJKXHC, title: Fecha Alcanzada, data_key: fecha_alcanzada, $$hashKey: 'object:231225'}
             - {id: JWFZXW, title: '', data_key: '', $$hashKey: 'object:231227', width: '50'}
@@ -1417,7 +1420,7 @@ components:
             spacing_above: small
             spacing_below: small
             background: ''
-          name: data_grid_2
+          name: data_grid_acciones_correctivas
           layout_properties: {grid_position: 'CMDABE,GLBDBG'}
           components:
           - type: RepeatingPanel

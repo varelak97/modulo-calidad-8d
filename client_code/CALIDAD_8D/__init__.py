@@ -95,11 +95,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           {"partida": 2, "sintoma": "Síntoma AB", "porque_1": "Porque no", "porque_2": "Porque puede ser", "porque_3": "Por si llega a pasar", "porque_4": "Bueno, pues, ya así.", "porque_5": "","acciones": "Ninguna Acción","resultado": "La culpa es de López Obrador"},
           {"partida": 3, "sintoma": "Síntoma 2C", "porque_1": "Por si acaso", "porque_2": "Porque es probable", "porque_3": "", "porque_4": "", "porque_5": "","acciones": "Abril la crema.\nHecharle a los tacos.","resultado": "Taquitos dorados deli, deli."}
         ]
+      items_acciones_correctivas = [
+        {"accion": "Limpiar el área de trabajo.", "responsable": "Federeico","fecha_planeada": "2023-04-20","fecha_alcanzada": "Pendiente"},
+        {"accion": "Despejar el almacén quitando las cosas viejas.", "responsable": "El Gera","fecha_planeada": "2023-04-18","fecha_alcanzada": "Pendiente"}
+      ]
     if datos_en_formulario:
       self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
       self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
       self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
       self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
+      self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
       
       self.actualizar_lista_responsables()
     self.repeating_panel_aniadir_causa_raiz.items = [None]
@@ -114,6 +119,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     else:
       self.drop_down_responsable.placeholder = "-- ELEGIR RESPONSABLE --"
       self.drop_down_responsable.items = sorted([item['nombre_integrante'] for item in list(self.repeating_panel_equipo_de_trabajo.items)])
+    self.drop_down_responsable_accion_correctiva.items = self.drop_down_responsable.items
 
 
   def depurar_entrada_de_texto(self, componente, ban_mayusculas):
@@ -669,7 +675,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def button_cancelar_cambios_accion_correctiva_click(self, **event_args):
     self.cancelar_modificacion_en_repeating_panel(
       self.repeating_panel_acciones_correctivas,
-      self.card_encabezado_formulario_accion_correctiva,
+      self.card_encabezado_formulario_acciones_correctivas,
       self.label_encabezado_formulario_acciones_correctivas,
       [
         self.text_area_accion_correctiva,
