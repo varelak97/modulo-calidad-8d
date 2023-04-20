@@ -443,7 +443,7 @@ components:
                 tooltip: ''
                 border: ''
                 foreground: ''
-                rows_per_page: 10
+                rows_per_page: 5
                 visible: true
                 wrap_on: never
                 show_page_controls: true
@@ -572,7 +572,7 @@ components:
           components:
           - type: Label
             properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
-              visible: true, text: AÑADIR ACCIÓN, font_size: null, font: '', spacing_above: small,
+              visible: true, text: AÑADIR ACTIVIDAD, font_size: null, font: '', spacing_above: small,
               icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
               bold: true, underline: false, icon: ''}
             name: label_encabezado_formulario_actividad
@@ -663,7 +663,7 @@ components:
                 event_bindings: {change: date_picker_fecha_planeada_change}
           - type: ColumnPanel
             properties: {col_widths: '{}'}
-            name: column_panel_fecha_planeada_copy
+            name: column_panel_fecha_alcanzada
             layout_properties: {width: 145, grid_position: 'GANJTH,LJYNWK'}
             components:
             - type: Label
@@ -773,7 +773,7 @@ components:
               tooltip: ''
               border: ''
               foreground: ''
-              rows_per_page: 10
+              rows_per_page: 5
               visible: true
               wrap_on: never
               show_page_controls: true
@@ -1012,7 +1012,7 @@ components:
               tooltip: ''
               border: ''
               foreground: ''
-              rows_per_page: 10
+              rows_per_page: 5
               visible: true
               wrap_on: never
               show_page_controls: true
@@ -1030,32 +1030,9 @@ components:
           properties: {height: 32}
           name: spacer_5
           layout_properties: {grid_position: 'GFULHD,NOXGBZ', full_width_row: true}
-      - type: FlowPanel
-        properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
-          foreground: '', visible: true, spacing_above: small, spacing_below: small,
-          background: ''}
-        name: flow_panel_botones_8D_1_
-        layout_properties: {grid_position: 'GFYXLI,IGQVFW'}
-        components:
-        - type: Button
-          properties: {role: primary-color, align: center, tooltip: '', border: '',
-            enabled: true, foreground: '', visible: true, text: Guardar Progreso,
-            font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
-            italic: false, background: '', bold: false, underline: false, icon: 'fa:floppy-o'}
-          name: button_8D_1_guardar_progreso
-          layout_properties: {}
-          event_bindings: {click: button_8D_1_guardar_progreso_click}
-        - type: Button
-          properties: {role: secondary-color, align: center, tooltip: '', border: '',
-            enabled: true, foreground: 'theme:White', visible: true, text: IR a ETAPA 2,
-            font_size: null, font: '', spacing_above: small, icon_align: right, spacing_below: small,
-            italic: false, background: 'theme:Green', bold: true, underline: false,
-            icon: 'fa:arrow-circle-right'}
-          name: button_8D_1_validar
-          layout_properties: {}
     - type: ColumnPanel
       properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"HDYULT":56}',
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"HDYULT":56,"ZQRUPZ":2,"VNDMDM":18,"GVVOKT":38,"ODOHDT":2}',
         spacing_below: small, background: ''}
       name: column_panel_formulario_8d_2
       layout_properties: {grid_position: 'CAANNR,YIGHNV', full_width_row: true}
@@ -1141,13 +1118,346 @@ components:
           name: data_grid_causa_raiz
           layout_properties: {grid_position: 'XJDWLK,KZZOJZ', full_width_row: true}
           components:
+          - type: DataGrid
+            properties:
+              role: null
+              columns:
+              - {id: XMPETM, title: '', data_key: '', $$hashKey: 'object:105068',
+                width: '50'}
+              - {id: OQOYVO, title: Síntoma, data_key: sintoma, $$hashKey: 'object:105069'}
+              - {id: XWIWDK, title: '¿Por qué 1?', data_key: porque_1, $$hashKey: 'object:105070'}
+              - {id: BVRCDN, title: '¿Por qué 2?', data_key: porque_2, $$hashKey: 'object:105115'}
+              - {id: MQDKHG, title: '¿Por qué 3?', data_key: porque_3, $$hashKey: 'object:105117'}
+              - {id: KIKMWQ, title: '¿Por qué 4?', data_key: porque_4, $$hashKey: 'object:105119'}
+              - {id: JDPANE, title: '¿Por qué 5?', data_key: porque_5, $$hashKey: 'object:105121'}
+              - {id: MDQZFI, title: Actividades, data_key: actividades, $$hashKey: 'object:105123'}
+              - {id: AVYWVE, title: Resultado, data_key: resultado, $$hashKey: 'object:105125'}
+              - {id: TQFNNS, title: '', data_key: '', $$hashKey: 'object:105127',
+                width: '75'}
+              auto_header: false
+              tooltip: ''
+              border: ''
+              foreground: ''
+              rows_per_page: 1
+              visible: true
+              wrap_on: never
+              show_page_controls: false
+              spacing_above: small
+              spacing_below: small
+              background: ''
+            name: data_grid_1
+            layout_properties: {}
+            components:
+            - type: RepeatingPanel
+              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate5}
+              name: repeating_panel_aniadir_causa_raiz
+              layout_properties: {}
           - type: RepeatingPanel
             properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate4}
             name: repeating_panel_causa_raiz
             layout_properties: {}
+      - type: ColumnPanel
+        properties: {role: card, col_widths: '{}'}
+        name: card_causa_raiz
+        layout_properties: {grid_position: 'PKFCJO,BWUNUJ'}
+        components:
+        - type: Label
+          properties: {role: headline, align: center, tooltip: '', border: '', foreground: '',
+            visible: true, text: 'CAUSA RAÍZ:', font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: '',
+            bold: true, underline: false, icon: ''}
+          name: label_causa_raiz
+          layout_properties: {grid_position: 'QNDJLU,GLRHRQ'}
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_causa_raiz
+          layout_properties: {grid_position: 'UFILGY,LRUCYT'}
+          components:
+          - type: TextArea
+            properties: {role: null, align: left, height: '150', tooltip: '', placeholder: '',
+              border: '', enabled: true, foreground: '', visible: true, text: '',
+              font_size: null, auto_expand: true, font: '', spacing_above: small,
+              spacing_below: small, italic: false, background: '', bold: false, underline: false}
+            name: text_area_causa_raiz
+            layout_properties: {grid_position: 'NSGOIP,QSTXXB', width: 685.861}
+      - type: Label
+        properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+          visible: true, text: 'PASO 5:
+
+            ACCIONES CORRECTIVAS', font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+          bold: true, underline: false, icon: ''}
+        name: label_paso_5
+        layout_properties:
+          col_widths: {}
+          grid_position: HCJCGH,MNLIKQ
+          full_width_row: true
+      - type: Spacer
+        properties: {visible: true, spacing_above: small, spacing_below: small, height: 32,
+          tooltip: ''}
+        name: spacer_4_copy
+        layout_properties:
+          col_widths: {}
+          grid_position: AZLAGI,ZQRUPZ
+          full_width_row: true
+      - type: ColumnPanel
+        properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+          spacing_below: small, background: ''}
+        name: card_encabezado_formulario_acciones_correctivas
+        layout_properties:
+          col_widths: {}
+          grid_position: AZLAGI,VNDMDM
+          full_width_row: true
+        components:
+        - type: Label
+          properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+            visible: true, text: AÑADIR ACCIÓN, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+            bold: true, underline: false, icon: ''}
+          name: label_encabezado_formulario_acciones_correctivas
+          layout_properties: {grid_position: 'DHVSRE,BQSTFR'}
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_accion_correctiva
+          layout_properties: {width: 272, grid_position: 'XWJSIF,MUAICA'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: ACCIÓN CORRECTIVA, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_accion_correctiva
+            layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
+          - type: TextArea
+            properties: {role: null, align: center, height: '60', tooltip: '', placeholder: Detalla aquí la actividad...,
+              border: '', enabled: true, foreground: '', visible: true, text: '',
+              font_size: null, auto_expand: true, font: '', spacing_above: none, spacing_below: small,
+              italic: false, background: '', bold: false, underline: false}
+            name: text_area_accion_correctiva
+            layout_properties: {width: 402, grid_position: 'IGEJQW,CJRIMF'}
+            event_bindings: {lost_focus: text_area_accion_correctiva_lost_focus, change: text_area_accion_correctiva_change}
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_responsable_accion_correctiva
+          layout_properties: {width: 237, grid_position: 'PZYOKS,ANAWOV'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: RESPONSABLE, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_responsable_accion_correctiva
+            layout_properties: {grid_position: 'JZLWRQ,JLEVEL'}
+          - type: DropDown
+            properties:
+              role: null
+              align: center
+              tooltip: ''
+              placeholder: -- ELEGIR --
+              border: ''
+              enabled: true
+              foreground: ''
+              items: []
+              visible: true
+              font_size: null
+              font: ''
+              spacing_above: none
+              spacing_below: small
+              italic: false
+              background: ''
+              bold: false
+              underline: false
+              include_placeholder: true
+            name: drop_down_responsable_accion_correctiva
+            layout_properties: {grid_position: 'BMMDBL,KLEJBX'}
+            event_bindings: {change: drop_down_responsable_accion_correctiva_change}
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_fecha_planeada_accion_correctiva
+          layout_properties: {width: 145, grid_position: 'GANJTH,NHIDZB'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: FECHA PLANEADA, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_fecha_planeada_accion_correctiva
+            layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+          - type: FlowPanel
+            properties: {role: null, spacing: medium, align: center, tooltip: '',
+              border: '', foreground: '', visible: true, spacing_above: small, spacing_below: small,
+              background: ''}
+            name: flow_panel_fecha_planeada_copy
+            layout_properties: {grid_position: 'PAEFHU,WVZFHA'}
+            components:
+            - type: DatePicker
+              properties: {role: null, align: center, max_date: '', pick_time: false,
+                tooltip: '', placeholder: '', border: '', enabled: true, foreground: '',
+                visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
+                italic: false, date: '', min_date: '', background: '', bold: false,
+                underline: false, format: '%d-%m-%Y'}
+              name: date_picker_fecha_planeada_accion_correctiva
+              layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+              event_bindings: {change: date_picker_fecha_planeada_accion_correctiva_change}
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_fecha_alcanzada_accion_correctiva
+          layout_properties: {width: 145, grid_position: 'GANJTH,LJYNWK'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: FECHA ALCANZADA, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_fecha_alcanzada_accion_correctiva
+            layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+          - type: FlowPanel
+            properties: {role: null, spacing: medium, align: center, tooltip: '',
+              border: '', foreground: '', visible: true, spacing_above: small, spacing_below: small,
+              background: ''}
+            name: flow_panel_fecha_alcanzada_copy
+            layout_properties: {grid_position: 'IFWXWF,HAAWUM'}
+            components:
+            - type: DatePicker
+              properties: {role: null, align: center, max_date: '', pick_time: false,
+                tooltip: '', placeholder: Opcional, border: '', enabled: true, foreground: '',
+                visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
+                italic: false, date: '', min_date: '', background: '', bold: false,
+                underline: false, format: '%d-%m-%Y'}
+              name: date_picker_fecha_alcanzada_accion_correctiva
+              layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+        - type: Button
+          properties: {role: primary-color, align: center, tooltip: '', border: '',
+            enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
+            font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
+          name: button_agregar_accion_correctiva
+          layout_properties: {slot: footer, grid_position: 'NQCTSJ,SBRIJP'}
+          event_bindings: {click: button_agregar_accion_correctiva_click}
+        - type: ColumnPanel
+          properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: column_panel_guardar_cambios_accion_correctiva
+          layout_properties:
+            col_widths: {}
+            grid_position: ISXCMP,MLPYQF
+          components:
+          - type: Button
+            properties: {role: primary-color, align: center, tooltip: '', border: '',
+              enabled: true, foreground: '', visible: true, text: GUARDAR, font_size: null,
+              font: '', spacing_above: small, icon_align: left, spacing_below: small,
+              italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
+            name: button_guardar_cambios_accion_correctiva
+            layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+            event_bindings: {click: button_guardar_cambios_actividad_click}
+          - type: Button
+            properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+              foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+              background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
+            name: button_cancelar_cambios_accion_correctiva
+            layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
+            event_bindings: {click: button_cancelar_cambios_actividad_click}
+      - type: ColumnPanel
+        properties: {role: card, col_widths: '{}'}
+        name: card_data_grid_paso_5
+        layout_properties:
+          col_widths: {}
+          grid_position: AZLAGI,GVVOKT
+          full_width_row: true
+        components:
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: 'theme:White', visible: true, spacing_above: small, spacing_below: small,
+            background: 'theme:Green'}
+          name: flow_panel_acciones_correctivas
+          layout_properties: {grid_position: 'BPWVTY,UDTFFD'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: 'ACCIONES REGISTRADAS:', font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+              background: '', bold: true, underline: false, icon: ''}
+            name: label_acciones_correctivas
+            layout_properties:
+              col_widths: {}
+              grid_position: FMBSNK,CKSNCQ
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: '##', font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_cantidad_acciones_correctivas
+            layout_properties:
+              col_widths: {}
+              grid_position: IUTPBI,PZMSWI
+        - type: DataGrid
+          properties:
+            role: null
+            columns:
+            - {id: YXXTNC, title: Pt, data_key: partida, $$hashKey: 'object:231156',
+              width: '50'}
+            - {id: DVPBEA, title: Acción, data_key: accion, $$hashKey: 'object:231157'}
+            - {id: HMAXUR, title: Fecha Planeada, data_key: fecha_planeada, $$hashKey: 'object:231158'}
+            - {id: UJKXHC, title: Fecha Alcanzada, data_key: fecha_alcanzada, $$hashKey: 'object:231225'}
+            - {id: JWFZXW, title: '', data_key: '', $$hashKey: 'object:231227', width: '50'}
+            - {id: IQJAKE, title: '', data_key: '', $$hashKey: 'object:231229', width: '50'}
+            auto_header: true
+            tooltip: ''
+            border: ''
+            foreground: ''
+            rows_per_page: 5
+            visible: true
+            wrap_on: never
+            show_page_controls: true
+            spacing_above: small
+            spacing_below: small
+            background: ''
+          name: data_grid_2
+          layout_properties: {grid_position: 'CMDABE,GLBDBG'}
+          components:
+          - type: RepeatingPanel
+            properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate6}
+            name: repeating_panel_acciones_correctivas
+            layout_properties: {}
+      - type: Spacer
+        properties: {visible: true, spacing_above: small, spacing_below: small, height: 32,
+          tooltip: ''}
+        name: spacer_4_copy_2
+        layout_properties:
+          col_widths: {}
+          grid_position: AZLAGI,ODOHDT
+          full_width_row: true
     - type: Spacer
       properties: {visible: true, spacing_above: small, spacing_below: small, height: '0',
         tooltip: ''}
       name: spacer_6
       layout_properties: {grid_position: 'VCZZJO,CYWATX', full_width_row: true}
+- type: FlowPanel
+  properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+    foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+  name: flow_panel_botones_8D_1_
+  layout_properties:
+    col_widths: {}
+    grid_position: WVIHID,HCKNBK
+  components:
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: Guardar Progreso, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: true, underline: false, icon: 'fa:floppy-o'}
+    name: button_8D_1_guardar_progreso
+    layout_properties: {}
+    event_bindings: {click: button_8D_1_guardar_progreso_click}
+  - type: Button
+    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: 'theme:White', visible: true, text: Enviar a validación, font_size: null,
+      font: '', spacing_above: small, icon_align: right, spacing_below: small, italic: false,
+      background: 'theme:Green', bold: true, underline: false, icon: 'fa:arrow-circle-right'}
+    name: button_8D_1_validar
+    layout_properties: {}
 is_package: true

@@ -26,8 +26,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_actividad_click', self.editar_actividad_click)
     self.set_event_handler('x-eliminar_inventario_click', self.eliminar_inventario_click)
     self.set_event_handler('x-editar_inventario_click', self.editar_inventario_click)
+    self.set_event_handler('x-aniadir_causa_raiz_click', self.aniadir_causa_raiz_click)
     self.set_event_handler('x-eliminar_causa_raiz_click', self.eliminar_causa_raiz_click)
     self.set_event_handler('x-editar_causa_raiz_click', self.editar_causa_raiz_click)
+    self.set_event_handler('x-eliminar_accion_correctiva_click', self.eliminar_accion_correctiva_click)
+    self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
 
     datos_en_formulario = False
     if id_alerta == None:
@@ -99,6 +102,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
       
       self.actualizar_lista_responsables()
+    self.repeating_panel_aniadir_causa_raiz.items = [None]
 
 
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
@@ -570,8 +574,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.button_guardar_cambios_inventario.enabled = self.button_agregar_inventario.enabled
 
 
-  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 4A -------
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 4 -------
   #-------------------------** INICIO **------------------------------------
+  def aniadir_causa_raiz_click(self, datos, **event_args):
+    items = list(self.repeating_panel_causa_raiz.items)
+    items.append(datos)
+    self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items, self.label_cantidad_sintomas)
+
+  
   def eliminar_causa_raiz_click(self, partida_a_eliminar, **event_args):
     items = list(self.repeating_panel_causa_raiz.items)
     del items[partida_a_eliminar - 1]
@@ -582,3 +592,100 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     items = list(self.repeating_panel_causa_raiz.items)
     items[datos_actualizados['partida'] - 1] = datos_actualizados
     self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items, self.label_cantidad_sintomas)
+
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 5 -------
+  #-------------------------** INICIO **------------------------------------
+  def text_area_accion_correctiva_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_area_actividad, False)
+
+  def text_area_accion_correctiva_change(self, **event_args):
+    self.evaluar_boton_aniadir_accion_correctiva()
+
+  def drop_down_responsable_accion_correctiva_change(self, **event_args):
+    self.evaluar_boton_aniadir_accion_correctiva()
+
+  def date_picker_fecha_planeada_accion_correctiva_change(self, **event_args):
+    self.date_picker_fecha_planeada_accion_correctiva.date = self.date_picker_fecha_planeada_accion_correctiva.date
+    self.evaluar_boton_aniadir_accion_correctiva()
+
+  def date_picker_fecha_alcanzada_accion_correctiva_change(self, **event_args):
+    self.date_picker_fecha_alcanzada_accion_correctiva.date = self.date_picker_fecha_alcanzada_accion_correctiva.date
+    self.evaluar_boton_aniadir_accion_correctiva()
+
+  def button_agregar_accion_correctiva_click(self, **event_args):
+    items = list(self.repeating_panel_acciones_correctivas.items)
+    items.append(
+      {
+        "accion": self.text_area_accion_correctiva.text,
+        "responsable": self.drop_down_responsable_accion_correctiva.selected_value,
+        "fecha_planeada": f"{self.date_picker_fecha_planeada_accion_correctiva.date}",
+        "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_accion_correctiva.date}" if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente"
+      }
+    )
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items, self.label_cantidad_acciones_correctivas)
+    self.text_area_accion_correctiva.text = ""
+    self.drop_down_responsable_accion_correctiva.selected_value = None
+    self.date_picker_fecha_planeada_accion_correctiva.date = None
+    self.date_picker_fecha_alcanzada_accion_correctiva.date = None
+    self.evaluar_boton_aniadir_accion_correctiva()
+    self.text_area_accion_correctiva.focus()
+
+  def eliminar_accion_correctiva_click(self, referencia, **event_args):
+    self.eliminar_renglon_repeating_panel(
+        mensaje_confirmacion = f"¿Confirmas que deseas eliminar la entrada {referencia} de la lista de acciones correctivas?",
+        repeating_panel = self.repeating_panel_acciones_correctivas,
+        partida = referencia,
+        label_cantidad_registros = self.label_cantidad_acciones_correctivas
+      )
+
+  def editar_accion_correctiva_click(self, referencia, **event_args):
+    self.editar_renglon_repeating_panel(
+      repeating_panel = self.repeating_panel_acciones_correctivas,
+      partida = referencia,
+      card_formulario = self.card_encabezado_formulario_acciones_correctivas,
+      label_encabezado_formulario = self.label_encabezado_formulario_acciones_correctivas,
+      componentes_formulario = [
+        [self.text_area_accion_correctiva, "accion"],
+        [self.drop_down_responsable_accion_correctiva, "responsable"],
+        [self.date_picker_fecha_planeada_accion_correctiva, "fecha_planeada"],
+        [self.date_picker_fecha_alcanzada_accion_correctiva, "fecha_alcanzada"]
+      ],
+      button_agregar = self.button_agregar_accion_correctiva,
+      column_panel_guardar_cambios = self.column_panel_guardar_cambios_accion_correctiva
+    )
+    self.evaluar_boton_aniadir_accion_correctiva()
+
+  def button_guardar_cambios_accion_correctiva_click(self, **event_args):
+    dict_datos_nuevos = {
+      "accion": self.text_area_accion_correctiva.text,
+      "responsable": self.drop_down_responsable_accion_correctiva.selected_value,
+      "fecha_planeada": self.date_picker_fecha_planeada_accion_correctiva.date,
+      "fecha_alcanzada": self.date_picker_fecha_alcanzada_accion_correctiva.date if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente"
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_correctivas, dict_datos_nuevos)
+    self.button_cancelar_cambios_accion_correctiva_click()
+
+  def button_cancelar_cambios_accion_correctiva_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_acciones_correctivas,
+      self.card_encabezado_formulario_accion_correctiva,
+      self.label_encabezado_formulario_acciones_correctivas,
+      [
+        self.text_area_accion_correctiva,
+        self.drop_down_responsable_accion_correctiva,
+        self.date_picker_fecha_planeada_accion_correctiva,
+        self.date_picker_fecha_alcanzada_accion_correctiva
+      ],
+      self.button_agregar_accion_correctiva,
+      self.column_panel_guardar_cambios_accion_correctiva
+    )
+    self.evaluar_boton_aniadir_accion_correctiva()
+
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3A ------------
+  #-------------------------** INICIO **------------------------------------
+  def evaluar_boton_aniadir_accion_correctiva(self):
+    if len(self.text_area_accion_correctiva.text) > 0 and self.drop_down_responsable_accion_correctiva.selected_value != None and self.date_picker_fecha_planeada_accion_correctiva.date != None:
+      self.button_agregar_accion_correctiva.enabled = True
+    else:
+      self.button_agregar_accion_correctiva.enabled = False
