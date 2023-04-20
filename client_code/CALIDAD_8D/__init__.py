@@ -1,0 +1,584 @@
+from ._anvil_designer import CALIDAD_8DTemplate
+from anvil import *
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
+import string
+from datetime import datetime
+
+
+class CALIDAD_8D(CALIDAD_8DTemplate):
+  usuario_erp = None
+  abecedario = string.ascii_letters + 'ñÑ '
+  ban_mal_integrante = False
+  color_resaltado = "theme:Yellow"
+
+  ultimo_registro_8d = None
+  registro_8d_etapa01 = None
+
+  def __init__(self, empleado, id_alerta, **properties):
+    self.init_components(**properties)
+    self.usuario_erp = empleado
+
+    self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
+    self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
+    self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
+    self.set_event_handler('x-editar_actividad_click', self.editar_actividad_click)
+    self.set_event_handler('x-eliminar_inventario_click', self.eliminar_inventario_click)
+    self.set_event_handler('x-editar_inventario_click', self.editar_inventario_click)
+    self.set_event_handler('x-eliminar_causa_raiz_click', self.eliminar_causa_raiz_click)
+    self.set_event_handler('x-editar_causa_raiz_click', self.editar_causa_raiz_click)
+
+    datos_en_formulario = False
+    if id_alerta == None:
+      self.ultimo_registro_8d = None
+      respuesta = confirm(
+        content = "Se detectó que estás en modo de prueba. ¿Deseas que el formulario se cargue con valores ficticios de muestra o en blanco (sin registros)?",
+        title = "MODO DE PRUEBA",
+        buttons = [
+          ("Cargar valores muestra", True), #Con esta opción es posible guardar registros en las data tables aun siendo modo de pruebas
+          ("Dejar los campos en blanco", False) #Con esta opción cualquier intento de guardar datos en tabla detonará una falla... A menos que programe una restricción, ¿no?
+        ]
+      )
+      if respuesta:
+        datos_en_formulario = True
+        self.label_ref_folio.text = "RQ-010323-023"
+        self.label_ref_numero_de_parte.text = "2034719_G3"
+        self.label_ref_cantidad.text = 500
+        self.date_picker_fecha_apertura.date = datetime.now()
+        self.date_picker_fecha_cierre.date = None
+        self.label_ref_descripcion_producto.text = "TECLADO INVENTADO 3X3 PRUEBAS"
+        self.label_ref_areas.text = "Diseño, Impresión, Calidad, Suaje, Almacén MP, Almacén PT, Atn. a Cliente, Pick & Place"
+        self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
+        items_equipo_de_trabajo = [
+          {"nombre_integrante":"FERNANDO DANIEL CORTES MENA", "departamento":self.drop_down_departamento.items[0]},
+          {"nombre_integrante":"ALFREDO VARELA CELESTINO", "departamento":self.drop_down_departamento.items[1]},
+          {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
+        ]
+        items_acciones_de_contencion = [
+          {"actividad": "Actividad de prueba ABC", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-15', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba 123", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-16', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba !$%", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-17', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba XYZ", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-18', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba 890", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-19', "fecha_alcanzada": "Pendiente"},
+          {"actividad": "Actividad de prueba =?¡", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-20', "fecha_alcanzada": "Pendiente"}
+        ]
+        items_inventarios = [
+          {"inventario": "Producto en Proceso", "cantidad": 500, "accion": "Se rescató de irse a la basura", "disposicion": "SCRAP"},
+          {"inventario": "Producto Terminado", "cantidad": 1200, "accion": "El Gera los tenía esxcondidos.", "disposicion": "RETRABAJO"},
+          {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "N/A"}
+        ]
+    else:
+      datos_en_formulario = True
+      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
+      registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
+      self.label_ref_folio.text = registro_alerta['folio']
+      self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
+      self.label_ref_cantidad.text = registro_alerta['cantidad']
+      self.date_picker_fecha_apertura.date = self.ultimo_registro_8d['fecha_apertura']
+      self.date_picker_fecha_cierre.date = self.ultimo_registro_8d['fecha_cierre']
+      self.label_ref_descripcion_producto.text = registro_alerta['descripcion_producto']
+      areas_involucradas = ""
+      for area in registro_alerta['procesos_involucrados']:
+        areas_involucradas += area +", "
+      self.label_ref_areas.text = areas_involucradas[0:-2]
+      self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
+      self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.ultimo_registro_8d['id_reporte_8d'],registro_principal=True)
+      items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
+      items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
+      items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
+      items_causa_raiz = [
+          {"partida": 1, "sintoma": "Síntoma 01", "porque_1": "Porque sí", "porque_2": "Porque no", "porque_3": "Por si acaso", "porque_4": "Bueno, no sé...", "porque_5": "Así mero.","acciones": "Acción 1\nAcción 2","resultado": "No, pues no supe."},
+          {"partida": 2, "sintoma": "Síntoma AB", "porque_1": "Porque no", "porque_2": "Porque puede ser", "porque_3": "Por si llega a pasar", "porque_4": "Bueno, pues, ya así.", "porque_5": "","acciones": "Ninguna Acción","resultado": "La culpa es de López Obrador"},
+          {"partida": 3, "sintoma": "Síntoma 2C", "porque_1": "Por si acaso", "porque_2": "Porque es probable", "porque_3": "", "porque_4": "", "porque_5": "","acciones": "Abril la crema.\nHecharle a los tacos.","resultado": "Taquitos dorados deli, deli."}
+        ]
+    if datos_en_formulario:
+      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
+      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
+      self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
+      self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
+      
+      self.actualizar_lista_responsables()
+
+
+  #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
+  #-------------------------** INICIO **------------------------------------
+  def actualizar_lista_responsables(self):
+    if self.repeating_panel_equipo_de_trabajo.items == None or len(self.repeating_panel_equipo_de_trabajo.items) == 0:
+      self.drop_down_responsable.placeholder = "-- SIN INTEGRANTES --"
+      self.drop_down_responsable.items = []
+    else:
+      self.drop_down_responsable.placeholder = "-- ELEGIR RESPONSABLE --"
+      self.drop_down_responsable.items = sorted([item['nombre_integrante'] for item in list(self.repeating_panel_equipo_de_trabajo.items)])
+
+
+  def depurar_entrada_de_texto(self, componente, ban_mayusculas):
+    while "  " in componente.text:
+      componente.text = str(componente.text).replace('  ',' ')
+    componente.text = str(componente.text).strip()
+    if ban_mayusculas:
+      componente.text = str(componente.text).upper()
+
+  def solicitar_confirmacion(self, mensaje):
+    respuesta = confirm(
+      content = mensaje,
+      title = "CONFIRMACIÓN REQUERIDA",
+      buttons = [
+        ("SÍ",True),
+        ("NO", False)
+      ]
+    )
+    return respuesta
+
+  def actualizar_repeating_panel(self, repeating_panel, items, label):
+    for i in range(len(items)):
+      items[i]["partida"] = i + 1
+    repeating_panel.items = items
+    label.text = len(items)
+
+  def remover_llave_partida(self, items):
+    if items != [] and items != None:
+      for i in range(len(items)):
+        del items[i]['partida']
+      return items
+    else:
+      return None
+
+  def eliminar_renglon_repeating_panel(self, mensaje_confirmacion, repeating_panel, partida, label_cantidad_registros):
+    confirmacion = self.solicitar_confirmacion(mensaje_confirmacion)
+    if confirmacion:
+      items_iniciales = list(repeating_panel.items)
+      items = list(filter(lambda d:d['partida'] != partida, items_iniciales)) #¿Validar por puro nombre o también por depto?
+      self.actualizar_repeating_panel(repeating_panel, items, label_cantidad_registros)
+
+  def editar_renglon_repeating_panel(self, repeating_panel, partida, card_formulario, label_encabezado_formulario, componentes_formulario, button_agregar, column_panel_guardar_cambios):
+    indice_renglon_de_interes = partida - 1
+    self.pintar_renglon_en_repeating_panel(repeating_panel, indice_renglon_de_interes, True, card_formulario, label_encabezado_formulario)
+    item = repeating_panel.items[indice_renglon_de_interes]
+    for i in range(len(componentes_formulario)):
+      if type(componentes_formulario[i][0]) in (TextBox, TextArea):
+        componentes_formulario[i][0].text = item[componentes_formulario[i][1]]
+      elif type(componentes_formulario[i][0]) is DropDown:
+        componentes_formulario[i][0].selected_value = item[componentes_formulario[i][1]]
+      elif type(componentes_formulario[i][0]) is DatePicker:
+        componentes_formulario[i][0].date = None if item[componentes_formulario[i][1]] == "Pendiente" else item[componentes_formulario[i][1]]
+    button_agregar.visible = False
+    column_panel_guardar_cambios.visible = True
+
+  def pintar_renglon_en_repeating_panel(self, repeating_panel, renglon_de_interes, bandera_pintar, card_entrada, label_encabezado):
+    renglones = repeating_panel.get_components()
+    for renglon in renglones:
+      componentes = renglon.get_components()
+      componentes[0].visible = not bandera_pintar
+      componentes[1].visible = not bandera_pintar
+      renglon.background = None
+
+    if bandera_pintar:
+      renglones[renglon_de_interes].background = self.color_resaltado
+      card_entrada.background = self.color_resaltado
+      palabra_anterior = 'AÑADIR'
+      palabra_nueva = 'MODIFICAR'
+    else:
+      card_entrada.background = None
+      palabra_anterior = 'MODIFICAR'
+      palabra_nueva = 'AÑADIR'
+    label_encabezado.text = str(label_encabezado.text).replace(palabra_anterior, palabra_nueva)
+
+  def guardar_modificacion_en_repeating_panel(self, repeating_panel, dicc_datos_nuevos):
+    renglon_de_interes = None
+    renglones = repeating_panel.get_components()
+    for renglon in renglones:
+      if renglon.background == self.color_resaltado:
+        renglon_de_interes = renglon
+        break
+    i = renglon_de_interes.get_components()[2].text #[0] = link_eliminar; [1] = link_editar; [2] = "label"_primer_columna
+    items = repeating_panel.items
+    dicc_datos_viejos = items[i - 1].copy()
+    for llave in dicc_datos_nuevos.keys():
+      items[i - 1][llave] = dicc_datos_nuevos[llave]
+    repeating_panel.items = items
+    return dicc_datos_viejos
+
+  def cancelar_modificacion_en_repeating_panel(self, repeating_panel, card_formulario, label_encabezado_formulario, componentes_del_formulario, button_agregar, column_panel_guardar_cambios):
+    self.pintar_renglon_en_repeating_panel(repeating_panel, None, False, card_formulario, label_encabezado_formulario)
+    column_panel_guardar_cambios.visible = False
+    for componente in componentes_del_formulario:
+      if type(componente) in (TextBox, TextArea):
+        try:
+          componente.text = "" #Por si es tipo text
+        except:
+          componente.text = None #Por si es tipo number
+      elif type(componente) is DropDown:
+        componente.selected_value = None
+      elif type(componente) is DatePicker:
+        componente.date = None
+    button_agregar.visible = True
+
+  #---FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DE LA INFO BASE---------
+  #-------------------------** INICIO **------------------------------------
+  def date_picker_fecha_cierre_change(self, **event_args):
+    self.date_picker_fecha_cierre.date = self.date_picker_fecha_cierre.date
+
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 1---------
+  #-------------------------** INICIO **------------------------------------
+  def text_box_integrante_change(self, **event_args):
+    self.ban_mal_integrante = False
+    self.label_nombre_invalido.visible = False
+    self.text_box_integrante.background = None
+    if len(self.text_box_integrante.text) > 0:
+      for caracter in self.text_box_integrante.text:
+        if caracter not in self.abecedario:
+          self.label_nombre_invalido.visible = True
+          self.ban_mal_integrante = True
+          self.text_box_integrante.background = 'theme:Red'
+    self.evaluar_boton_aniadir_integrante()
+
+  def text_box_integrante_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_box_integrante, True)
+
+  def drop_down_departamento_change(self, **event_args):
+    self.evaluar_boton_aniadir_integrante()
+
+  def button_agregar_integrante_equipo_de_trabajo_click(self, **event_args):
+    items = list(self.repeating_panel_equipo_de_trabajo.items)
+    items.append(
+      {
+        "nombre_integrante":self.text_box_integrante.text,
+        "departamento":self.drop_down_departamento.selected_value
+      }
+    )
+    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items, self.label_cantidad_integrantes)
+    self.drop_down_departamento.selected_value = None
+    self.text_box_integrante.text = ""
+    self.text_box_integrante_change()
+    self.actualizar_lista_responsables()
+    self.text_box_integrante.focus()
+
+  def eliminar_integrante_click(self, referencias, **event_args):
+    if self.repeating_panel_acciones_de_contencion.items == None or len(self.repeating_panel_acciones_de_contencion.items) == 0:
+      responsables_acciones_de_contencion = []
+    else:
+      responsables_acciones_de_contencion = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
+    if referencias[1] in responsables_acciones_de_contencion:
+      alert(
+        content=f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\".\nPara poder eliminar este integrante, primero asigna su(s) actividad(es) a alguien más.",
+        title="ACCIÓN DENEGADA",
+        large=True
+      )
+    else:
+      self.eliminar_renglon_repeating_panel(
+        mensaje_confirmacion = f"¿Confirmas que deseas eliminar a {referencias[1]} de la lista de integrantes?",
+        repeating_panel = self.repeating_panel_equipo_de_trabajo,
+        partida = referencias[0],
+        label_cantidad_registros = self.label_cantidad_integrantes
+      )
+      self.actualizar_lista_responsables()
+
+  def editar_integrante_click(self, referencias, **event_args):
+    confirmacion = True
+    integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
+    if integrante_es_responsable:
+      confirmacion = self.solicitar_confirmacion(f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?")
+    if confirmacion:
+      self.editar_renglon_repeating_panel(
+        repeating_panel = self.repeating_panel_equipo_de_trabajo,
+        partida = referencias[0],
+        card_formulario = self.card_encabezado_formulario_integrante,
+        label_encabezado_formulario = self.label_encabezado_formulario_integrante,
+        componentes_formulario = [
+          [self.text_box_integrante, "nombre_integrante"],
+          [self.drop_down_departamento, "departamento"]
+        ],
+        button_agregar = self.button_agregar_integrante_equipo_de_trabajo,
+        column_panel_guardar_cambios = self.column_panel_guardar_cambios_integrante
+      )
+    self.evaluar_boton_aniadir_integrante()
+
+  def button_guardar_cambios_integrante_click(self, **event_args):
+    dict_datos_nuevos = {
+      "nombre_integrante": self.text_box_integrante.text,
+      "departamento": self.drop_down_departamento.selected_value
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos)
+    items = list(self.repeating_panel_acciones_de_contencion.items)
+    for item in items:
+      if item['responsable'] == dict_datos_anteriores['nombre_integrante']:
+        item['responsable'] = self.text_box_integrante.text
+    self.actualizar_lista_responsables()
+    self.repeating_panel_acciones_de_contencion.items = items
+    self.button_cancelar_cambios_integrante_click()
+
+  def button_cancelar_cambios_integrante_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_equipo_de_trabajo,
+      self.card_encabezado_formulario_integrante,
+      self.label_encabezado_formulario_integrante,
+      [
+        self.text_box_integrante,
+        self.drop_down_departamento
+      ],
+      self.button_agregar_integrante_equipo_de_trabajo,
+      self.column_panel_guardar_cambios_integrante
+    )
+    self.evaluar_boton_aniadir_integrante()
+
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 1 ------------
+  #-------------------------** INICIO **------------------------------------
+  def evaluar_boton_aniadir_integrante(self):
+    if len(self.text_box_integrante.text) > 0 and not self.ban_mal_integrante and self.drop_down_departamento.selected_value != None:
+      self.button_agregar_integrante_equipo_de_trabajo.enabled = True
+    else:
+      self.button_agregar_integrante_equipo_de_trabajo.enabled = False
+    self.button_guardar_cambios_integrante.enabled = self.button_agregar_integrante_equipo_de_trabajo.enabled
+
+  def evaluar_integrante_como_responsable_de_accion_de_contencion(self, integrante):
+    lista_integrantes_con_actividades_asignadas = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
+    return True if integrante in lista_integrantes_con_actividades_asignadas else False
+
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 3A -------
+  #-------------------------** INICIO **------------------------------------
+  def text_area_actividad_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_area_actividad, False)
+
+  def text_area_actividad_change(self, **event_args):
+    self.evaluar_boton_aniadir_actividad()
+
+  def drop_down_responsable_change(self, **event_args):
+    self.evaluar_boton_aniadir_actividad()
+
+  def date_picker_fecha_planeada_change(self, **event_args):
+    self.date_picker_fecha_planeada.date = self.date_picker_fecha_planeada.date
+    self.evaluar_boton_aniadir_actividad()
+
+  def date_picker_fecha_alcanzada_change(self, **event_args):
+    self.date_picker_fecha_alcanzada.date = self.date_picker_fecha_alcanzada.date
+    self.evaluar_boton_aniadir_actividad()
+
+  def button_agregar_accion_de_contencion_click(self, **event_args):
+    items = list(self.repeating_panel_acciones_de_contencion.items)
+    items.append(
+      {
+        "actividad": self.text_area_actividad.text,
+        "responsable": self.drop_down_responsable.selected_value,
+        "fecha_planeada": f"{self.date_picker_fecha_planeada.date}",
+        "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada.date}" if self.date_picker_fecha_alcanzada.date != None else "Pendiente"
+      }
+    )
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
+    self.text_area_actividad.text = ""
+    self.drop_down_responsable.selected_value = None
+    self.date_picker_fecha_planeada.date = None
+    self.date_picker_fecha_alcanzada.date = None
+    self.evaluar_boton_aniadir_actividad()
+    self.text_area_actividad.focus()
+
+  def eliminar_actividad_click(self, referencia, **event_args):
+    self.eliminar_renglon_repeating_panel(
+        mensaje_confirmacion = f"¿Confirmas que deseas eliminar la actividad {referencia} de la lista de acciones de contención?",
+        repeating_panel = self.repeating_panel_acciones_de_contencion,
+        partida = referencia,
+        label_cantidad_registros = self.label_cantidad_actividades
+      )
+
+  def editar_actividad_click(self, referencia, **event_args):
+    self.editar_renglon_repeating_panel(
+      repeating_panel = self.repeating_panel_acciones_de_contencion,
+      partida = referencia,
+      card_formulario = self.card_encabezado_formulario_actividad,
+      label_encabezado_formulario = self.label_encabezado_formulario_actividad,
+      componentes_formulario = [
+        [self.text_area_actividad, "actividad"],
+        [self.drop_down_responsable, "responsable"],
+        [self.date_picker_fecha_planeada, "fecha_planeada"],
+        [self.date_picker_fecha_alcanzada, "fecha_alcanzada"]
+      ],
+      button_agregar = self.button_agregar_accion_de_contencion,
+      column_panel_guardar_cambios = self.column_panel_guardar_cambios_actividad
+    )
+    self.evaluar_boton_aniadir_actividad()
+
+  def button_guardar_cambios_actividad_click(self, **event_args):
+    dict_datos_nuevos = {
+      "actividad": self.text_area_actividad.text,
+      "responsable": self.drop_down_responsable.selected_value,
+      "fecha_planeada": self.date_picker_fecha_planeada.date,
+      "fecha_alcanzada": self.date_picker_fecha_alcanzada.date if self.date_picker_fecha_alcanzada.date != None else "Pendiente"
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_de_contencion, dict_datos_nuevos)
+    self.button_cancelar_cambios_actividad_click()
+
+  def button_cancelar_cambios_actividad_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_acciones_de_contencion,
+      self.card_encabezado_formulario_actividad,
+      self.label_encabezado_formulario_actividad,
+      [
+        self.text_area_actividad,
+        self.drop_down_responsable,
+        self.date_picker_fecha_planeada,
+        self.date_picker_fecha_alcanzada
+      ],
+      self.button_agregar_accion_de_contencion,
+      self.column_panel_guardar_cambios_actividad
+    )
+    self.evaluar_boton_aniadir_actividad()
+
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3A ------------
+  #-------------------------** INICIO **------------------------------------
+  def evaluar_boton_aniadir_actividad(self):
+    if len(self.text_area_actividad.text) > 0 and self.drop_down_responsable.selected_value != None and self.date_picker_fecha_planeada.date != None:
+      self.button_agregar_accion_de_contencion.enabled = True
+    else:
+      self.button_agregar_accion_de_contencion.enabled = False
+
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 3B -------
+  #-------------------------** INICIO **------------------------------------
+  def text_box_inventario_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_box_inventario, False)
+
+  def text_box_inventario_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_box_inventario_cantidad_lost_focus(self, **event_args):
+    if self.text_box_inventario_cantidad.text != None:
+      self.text_box_inventario_cantidad.text = int(self.text_box_inventario_cantidad.text)
+      if self.text_box_inventario_cantidad.text <= 0:
+        self.text_box_inventario_cantidad.text = None
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_box_inventario_cantidad_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_area_accion_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_area_accion, False)
+
+  def text_area_accion_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def text_box_inventario_disposicion_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_box_inventario_disposicion, False)
+
+  def text_box_inventario_disposicion_change(self, **event_args):
+    self.evaluar_boton_aniadir_inventario()
+
+  def button_agregar_inventario_click(self, **event_args):
+    items = list(self.repeating_panel_inventarios.items)
+    items.append(
+      {
+        "inventario": self.text_box_inventario.text,
+        "cantidad": self.text_box_inventario_cantidad.text,
+        "accion": self.text_area_accion.text,
+        "disposicion": self.text_box_inventario_disposicion.text
+      }
+    )
+    self.actualizar_repeating_panel(self.repeating_panel_inventarios, items, self.label_cantidad_inventarios)
+    for componente in [self.text_box_inventario, self.text_box_inventario_cantidad, self.text_area_accion, self.text_box_inventario_disposicion]:
+      componente.text = ""
+    self.evaluar_boton_aniadir_inventario()
+    self.text_box_inventario.focus()
+
+  def eliminar_inventario_click(self, referencia, **event_args):
+    self.eliminar_renglon_repeating_panel(
+        mensaje_confirmacion = f"¿Confirmas que deseas eliminar el registro {referencia} de la lista de inventarios?",
+        repeating_panel = self.repeating_panel_inventarios,
+        partida = referencia,
+        label_cantidad_registros = self.label_cantidad_inventarios
+      )
+
+  def editar_inventario_click(self, referencia, **event_args):
+    self.editar_renglon_repeating_panel(
+      repeating_panel = self.repeating_panel_inventarios,
+      partida = referencia,
+      card_formulario = self.card_formulario_inventario,
+      label_encabezado_formulario = self.label_encabezado_formulario_inventario,
+      componentes_formulario = [
+        [self.text_box_inventario, "inventario"],
+        [self.text_box_inventario_cantidad, "cantidad"],
+        [self.text_area_accion, "accion"],
+        [self.text_box_inventario_disposicion, "disposicion"]
+      ],
+      button_agregar = self.button_agregar_inventario,
+      column_panel_guardar_cambios = self.column_panel_guardar_cambios_inventario
+    )
+    self.evaluar_boton_aniadir_inventario()
+
+  def button_guardar_cambios_inventario_click(self, **event_args):
+    dict_datos_nuevos = {
+      "inventario": self.text_box_inventario.text,
+      "cantidad": self.text_box_inventario_cantidad.text,
+      "accion": self.text_area_accion.text,
+      "disposicion": self.text_box_inventario_disposicion.text
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_inventarios, dict_datos_nuevos)
+    self.button_cancelar_cambios_inventario_click()
+
+  def button_cancelar_cambios_inventario_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_inventarios,
+      self.card_formulario_inventario,
+      self.label_encabezado_formulario_inventario,
+      [
+        self.text_box_inventario,
+        self.text_box_inventario_cantidad,
+        self.text_area_accion,
+        self.text_box_inventario_disposicion
+      ],
+      self.button_agregar_inventario,
+      self.column_panel_guardar_cambios_inventario
+    )
+    self.evaluar_boton_aniadir_inventario()
+
+  def button_8D_1_guardar_progreso_click(self, **event_args):
+    lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
+    lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
+    lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
+    cambios_realizados = ""
+    if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
+      cambios_realizados += "•Equipo de trabajo.\n"
+    if lista_actual_acciones_de_contencion != self.registro_8d_etapa01['acciones_de_contencion']:
+      cambios_realizados += "•Acciones de contención.\n"
+    if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
+      cambios_realizados += "•Inventarios.\n"
+    if len(cambios_realizados) > 0:
+      cambios_realizados = "Actualización en:" + cambios_realizados[0:-2]
+    else:
+      cambios_realizados = "Sin cambios."
+    nuevo_registro = app_tables.calidad_8d_registros.add_row(
+      id_reporte_8d = self.registro_8d_etapa01['id_reporte_8d'],
+      registro_principal = True,
+      equipo_de_trabajo = lista_actual_equipo_de_trabajo,
+      acciones_de_contencion = lista_actual_acciones_de_contencion,
+      inventarios = lista_actual_inventarios,
+      cambios_realizados = cambios_realizados,
+      usuario_que_registra = str(self.usuario_erp),
+      marca_de_tiempo = datetime.now()
+    )
+    self.registro_8d_etapa01['registro_principal'] = False
+    Notification("Se han guardado correctamente los cambios aplicados a este registro 8D.",title="ALMACENAMIENTO EXITOSO", style="success").show()
+
+
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3B ------------
+  #-------------------------** INICIO **------------------------------------
+  def evaluar_boton_aniadir_inventario(self):
+    if len(self.text_box_inventario.text) > 0 and self.text_box_inventario_cantidad.text != None and len(self.text_area_accion.text) > 0 and len(self.text_box_inventario_disposicion.text) > 0:
+      self.button_agregar_inventario.enabled = True
+    else:
+      self.button_agregar_inventario.enabled = False
+    self.button_guardar_cambios_inventario.enabled = self.button_agregar_inventario.enabled
+
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 4A -------
+  #-------------------------** INICIO **------------------------------------
+  def eliminar_causa_raiz_click(self, partida_a_eliminar, **event_args):
+    items = list(self.repeating_panel_causa_raiz.items)
+    del items[partida_a_eliminar - 1]
+    self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items, self.label_cantidad_sintomas)
+    
+
+  def editar_causa_raiz_click(self, datos_actualizados, **event_args):
+    items = list(self.repeating_panel_causa_raiz.items)
+    items[datos_actualizados['partida'] - 1] = datos_actualizados
+    self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items, self.label_cantidad_sintomas)

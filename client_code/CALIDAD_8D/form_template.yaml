@@ -1,0 +1,1153 @@
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{}'}
+components:
+- type: ColumnPanel
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: 'theme:White'}
+  name: card_encabezado
+  layout_properties:
+    col_widths: {}
+    grid_position: ILHJRQ,BJACBS
+    full_width_row: true
+  components:
+  - type: Label
+    properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+      visible: true, text: 'REPORTE 8D:
+
+        ACCIONES CORRECTIVAS', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: 'theme:Green', bold: true,
+      underline: false, icon: ''}
+    name: label_reporte_acciones_correctivas
+    layout_properties: {grid_position: 'MLLXLS,VIVYJJ', full_width_row: true}
+- type: ColumnPanel
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
+  name: column_panel_formulario_8d
+  layout_properties: {grid_position: 'BNEZUI,KSANRP', full_width_row: true}
+  components:
+  - type: ColumnPanel
+    properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"OQOFDT":2,"AUIUKY":56,"BYMOHR":2}',
+      spacing_below: small, background: ''}
+    name: card_formulario
+    layout_properties: {grid_position: 'MKLPMA,YVRLEE', full_width_row: true}
+    components:
+    - type: Spacer
+      properties: {visible: true, spacing_above: small, spacing_below: small, height: 16,
+        tooltip: ''}
+      name: spacer_7
+      layout_properties: {grid_position: 'RXBUWS,OQOFDT', full_width_row: true}
+    - type: FlowPanel
+      properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+        foreground: '', visible: true, spacing_above: small, spacing_below: small,
+        background: ''}
+      name: flow_panel_info_base_1
+      layout_properties: {grid_position: 'RXBUWS,AUIUKY', full_width_row: true}
+      components:
+      - type: ColumnPanel
+        properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+          spacing_below: small, background: ''}
+        name: column_panel_info_base
+        layout_properties:
+          col_widths: {}
+          grid_position: VWKFXX,GUQCVT
+          full_width_row: false
+          expand: true
+          width: null
+        components:
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_lote
+          layout_properties: {grid_position: 'YDOSUZ,ZVBGHO', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: LOTE, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_lote
+            layout_properties: {grid_position: 'SNAAVZ,HQIYRW'}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: M189034, font_size: null, font: '', spacing_above: none,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_ref_lote
+            layout_properties: {grid_position: 'TGBNZO,ZBYXFA'}
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_folio
+          layout_properties: {grid_position: 'YDOSUZ,TUPYQV', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: FOLIO, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_folio
+            layout_properties: {grid_position: 'OKWFKH,FCQQPN'}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: RQ-010323-023, font_size: null, font: '', spacing_above: none,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_ref_folio
+            layout_properties: {grid_position: 'SUKPPZ,OCFZIC'}
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_numero_de_parte
+          layout_properties: {grid_position: 'YDOSUZ,WDNXMK', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: NO. PARTE, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_numero_de_parte
+            layout_properties: {grid_position: 'BMFOGN,UWGQOO'}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: 2034719_G3, font_size: null, font: '', spacing_above: none,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_ref_numero_de_parte
+            layout_properties: {grid_position: 'CQECFU,BLGFDB'}
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_numero_de_parte_copy
+          layout_properties:
+            col_widths: {}
+            grid_position: YDOSUZ,VXSFGH
+            full_width_row: true
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: CANTIDAD, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_cantidad
+            layout_properties: {grid_position: 'BMFOGN,UWGQOO'}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: '500', font_size: null, font: '', spacing_above: none,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: false, underline: false, icon: ''}
+            name: label_ref_cantidad
+            layout_properties: {grid_position: 'CQECFU,BLGFDB'}
+        - type: ColumnPanel
+          properties: {role: card, col_widths: '{}'}
+          name: card_fecha_apertura
+          layout_properties: {grid_position: 'YDOSUZ,ZZOLIU', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: APERTURA, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_fecha_apertura
+            layout_properties: {grid_position: 'MOIIPI,OGADTQ'}
+          - type: DatePicker
+            properties: {role: null, align: center, max_date: '', pick_time: false,
+              tooltip: '', placeholder: '', border: '', enabled: false, foreground: '',
+              visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
+              italic: false, date: now, min_date: '', background: '', bold: false,
+              underline: false, format: '%d-%m-%Y'}
+            name: date_picker_fecha_apertura
+            layout_properties: {grid_position: 'JOKIMK,PSTUCZ'}
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_fecha_cierre
+          layout_properties: {grid_position: 'YDOSUZ,BKEEZI', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: CIERRE, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_fecha_cierre
+            layout_properties: {grid_position: 'RLORZI,ZXYWGJ'}
+          - type: DatePicker
+            properties: {role: null, align: center, max_date: '', pick_time: false,
+              tooltip: '', placeholder: Último paso, border: '', enabled: false, foreground: '',
+              visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
+              italic: false, date: '', min_date: '', background: '', bold: false,
+              underline: false, format: '%d-%m-%Y'}
+            name: date_picker_fecha_cierre
+            layout_properties: {grid_position: 'CPYIEE,IIHNMC'}
+            event_bindings: {change: date_picker_fecha_cierre_change}
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_descripcion_producto
+          layout_properties: {grid_position: 'TDQPKM,HYYBPD', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: DESCRIPCIÓN PRODUCTO, font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+              background: '', bold: true, underline: false, icon: ''}
+            name: label_descripcion_producto
+            layout_properties: {grid_position: 'LFWJUI,MNEJSK'}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: TECLADO INVENTADO 3X3 PRUEBAS, font_size: null,
+              font: '', spacing_above: none, icon_align: left, spacing_below: small,
+              italic: false, background: '', bold: false, underline: false, icon: ''}
+            name: label_ref_descripcion_producto
+            layout_properties: {grid_position: 'WOWVBC,VQOFBQ'}
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_areas
+          layout_properties: {grid_position: 'TDQPKM,DTZKKS', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: ÁREA(S) INVOLUCRADA(S), font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+              background: '', bold: true, underline: false, icon: ''}
+            name: label_areas
+            layout_properties: {grid_position: 'RZIWGE,YSMTTK'}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: 'Diseño, Impresión, Calidad, Suaje, Almacén MP,
+                Almacén PT, Atn. a Cliente, Pick & Place', font_size: null, font: '',
+              spacing_above: none, icon_align: left, spacing_below: small, italic: false,
+              background: '', bold: false, underline: false, icon: ''}
+            name: label_ref_areas
+            layout_properties:
+              col_widths: {}
+              grid_position: OZHNSL,CNGMHN
+    - type: Spacer
+      properties: {visible: true, spacing_above: small, spacing_below: small, height: 16,
+        tooltip: ''}
+      name: spacer_7_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: RXBUWS,BYMOHR
+        full_width_row: true
+    - type: ColumnPanel
+      properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+        spacing_below: small, background: ''}
+      name: column_panel_formulario_8d_1
+      layout_properties: {grid_position: 'SFLQII,BWWAIY', full_width_row: true}
+      components:
+      - type: Label
+        properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+          visible: true, text: 'PASO 1:
+
+            EQUIPO DE TRABAJO', font_size: null, font: '', spacing_above: small, icon_align: left,
+          spacing_below: small, italic: false, background: 'theme:Green', bold: true,
+          underline: false, icon: ''}
+        name: label_paso_1
+        layout_properties: {grid_position: 'ICRSKW,GSHSCE', full_width_row: true}
+      - type: ColumnPanel
+        properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"CBOOQD":20,"YISQRG":40}',
+          spacing_below: small, background: ''}
+        name: card_paso_1
+        layout_properties:
+          col_widths: {}
+          grid_position: FKFOMJ,AWQVPM
+          full_width_row: false
+        components:
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_aniadir_integrante
+          layout_properties: {grid_position: 'FGWRXN,CBOOQD'}
+          components:
+          - type: ColumnPanel
+            properties: {role: card, col_widths: '{"RCFNLT":40}'}
+            name: card_encabezado_formulario_integrante
+            layout_properties: {grid_position: 'WIGUTZ,SKMYPL', width: 594}
+            components:
+            - type: Label
+              properties: {role: headline, align: center, tooltip: '', border: '',
+                foreground: 'theme:White', visible: true, text: AÑADIR INTEGRANTE,
+                font_size: null, font: '', spacing_above: small, icon_align: left,
+                spacing_below: small, italic: false, background: 'theme:Green', bold: true,
+                underline: false, icon: ''}
+              name: label_encabezado_formulario_integrante
+              layout_properties:
+                col_widths: {}
+                grid_position: SGNTYS,JANWGH
+            - type: ColumnPanel
+              properties: {col_widths: '{}'}
+              name: column_panel_integrante
+              layout_properties: {grid_position: 'BFSYWP,RCFNLT'}
+              components:
+              - type: Label
+                properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                  visible: true, text: NOMBRE DEL INTEGRANTE, font_size: null, font: '',
+                  spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+                  background: '', bold: true, underline: false, icon: ''}
+                name: label_integrante
+                layout_properties: {grid_position: 'UGAAAG,VRBABZ'}
+              - type: TextBox
+                properties: {role: null, align: center, hide_text: false, tooltip: '',
+                  placeholder: Escribe aquí el nombe del integrante..., border: '',
+                  enabled: true, foreground: '', visible: true, text: '', font_size: null,
+                  font: '', spacing_above: none, type: text, spacing_below: small,
+                  italic: false, background: '', bold: false, underline: false}
+                name: text_box_integrante
+                layout_properties: {grid_position: 'NTYBGJ,IGOZFJ', width: 374}
+                event_bindings: {change: text_box_integrante_change, lost_focus: text_box_integrante_lost_focus}
+              - type: Label
+                properties: {role: null, align: center, tooltip: '', border: '', foreground: 'theme:Red',
+                  visible: false, text: 'El nombre no puede contener acentos, símbolos
+                    o valores numéricos.', font_size: null, font: '', spacing_above: small,
+                  icon_align: left, spacing_below: small, italic: false, background: '',
+                  bold: false, underline: false, icon: ''}
+                name: label_nombre_invalido
+                layout_properties:
+                  col_widths: {}
+                  grid_position: HNCXCJ,DEGIBN
+            - type: ColumnPanel
+              properties: {col_widths: '{}'}
+              name: column_panel_departamento
+              layout_properties: {grid_position: 'AGGUFA,XTSUVO'}
+              components:
+              - type: Label
+                properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                  visible: true, text: DEPARTAMENTO, font_size: null, font: '', spacing_above: small,
+                  icon_align: left, spacing_below: none, italic: false, background: '',
+                  bold: true, underline: false, icon: ''}
+                name: label_departamento
+                layout_properties: {grid_position: 'ZWGJET,SZCORE'}
+              - type: DropDown
+                properties:
+                  role: null
+                  align: center
+                  tooltip: ''
+                  placeholder: -- ELEGIR --
+                  border: ''
+                  enabled: true
+                  foreground: ''
+                  items: [Almacén MP, Almacén PT, Atn. a Clientes, Calidad, Desmenuzado,
+                    Digital, Diseño, Embozado, Ensamble, Estabilizado, Impresión,
+                    Láser, Pick & Place, Revelado, Suaje]
+                  visible: true
+                  font_size: null
+                  font: ''
+                  spacing_above: none
+                  spacing_below: small
+                  italic: false
+                  background: ''
+                  bold: false
+                  underline: false
+                  include_placeholder: true
+                name: drop_down_departamento
+                layout_properties: {grid_position: 'XOCCRX,DZGJIN'}
+                event_bindings: {change: drop_down_departamento_change}
+            - type: Button
+              properties: {role: primary-color, align: center, tooltip: '', border: '',
+                enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
+                font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
+              name: button_agregar_integrante_equipo_de_trabajo
+              layout_properties: {slot: footer, grid_position: 'JMXDDP,ENJKSD'}
+              event_bindings: {click: button_agregar_integrante_equipo_de_trabajo_click}
+            - type: ColumnPanel
+              properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+                wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+                spacing_below: small, background: ''}
+              name: column_panel_guardar_cambios_integrante
+              layout_properties: {grid_position: 'BXMPSD,KVPCTH'}
+              components:
+              - type: Button
+                properties: {role: primary-color, align: center, tooltip: '', border: '',
+                  enabled: true, foreground: '', visible: true, text: GUARDAR, font_size: null,
+                  font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                  italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
+                name: button_guardar_cambios_integrante
+                layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+                event_bindings: {click: button_guardar_cambios_integrante_click}
+              - type: Button
+                properties: {role: raised, align: center, tooltip: '', border: '',
+                  enabled: true, foreground: '', visible: true, text: CANCELAR, font_size: null,
+                  font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                  italic: false, background: 'theme:White', bold: false, underline: false,
+                  icon: 'fa:times'}
+                name: button_cancelar_cambios_integrante
+                layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
+                event_bindings: {click: button_cancelar_cambios_integrante_click}
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_equipo_de_trabajo
+          layout_properties: {grid_position: 'FGWRXN,YISQRG'}
+          components:
+          - type: ColumnPanel
+            properties: {role: card, col_widths: '{}'}
+            name: card_data_grid_paso_1
+            layout_properties: {grid_position: 'EAEXMD,ALUOBV', width: 593.578}
+            components:
+            - type: FlowPanel
+              properties: {role: null, spacing: medium, align: center, tooltip: '',
+                border: '', foreground: 'theme:White', visible: true, spacing_above: small,
+                spacing_below: small, background: 'theme:Green'}
+              name: flow_panel_integrantes
+              layout_properties: {grid_position: 'DJJHZT,BWHYTR'}
+              components:
+              - type: Label
+                properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                  visible: true, text: 'INTEGRANTES REGISTRADOS:', font_size: null,
+                  font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                  italic: false, background: '', bold: true, underline: false, icon: ''}
+                name: label_integrantes
+                layout_properties: {grid_position: 'CBLOLJ,DGYQGR'}
+              - type: Label
+                properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                  visible: true, text: '##', font_size: null, font: '', spacing_above: small,
+                  icon_align: left, spacing_below: small, italic: false, background: '',
+                  bold: true, underline: false, icon: ''}
+                name: label_cantidad_integrantes
+                layout_properties:
+                  col_widths: {}
+                  grid_position: EZPCMK,PEXFDR
+            - type: DataGrid
+              properties:
+                role: null
+                columns:
+                - {id: ZSMSPK, title: Pt., data_key: partida, $$hashKey: 'object:15046',
+                  width: '50'}
+                - {id: NOMTZE, title: Nombre, data_key: nombre_integrante, $$hashKey: 'object:48435',
+                  width: ''}
+                - {id: QZJAHX, title: Departamento, data_key: departamento, $$hashKey: 'object:48436',
+                  width: '150'}
+                - {id: LBVPIF, title: '', data_key: '', $$hashKey: 'object:28294',
+                  width: '50'}
+                - {id: MWWVBJ, title: '', data_key: '', $$hashKey: 'object:48437',
+                  width: '50'}
+                auto_header: true
+                tooltip: ''
+                border: ''
+                foreground: ''
+                rows_per_page: 10
+                visible: true
+                wrap_on: never
+                show_page_controls: true
+                spacing_above: small
+                spacing_below: small
+                background: ''
+              name: data_grid_equipo_de_trabajo
+              layout_properties: {grid_position: 'BXYBEZ,DSDNAK'}
+              components:
+              - type: RepeatingPanel
+                properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate1}
+                name: repeating_panel_equipo_de_trabajo
+                layout_properties: {}
+      - type: Label
+        properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+          visible: true, text: 'PASO 2: DESCRIPCIÓN DE
+
+            LA NO CONFORMIDAD', font_size: null, font: '', spacing_above: small, icon_align: left,
+          spacing_below: small, italic: false, background: 'theme:Green', bold: true,
+          underline: false, icon: ''}
+        name: label_paso_2
+        layout_properties:
+          col_widths: {}
+          grid_position: MKEFJF,GUOLBI
+          full_width_row: true
+      - type: ColumnPanel
+        properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+          spacing_below: small, background: ''}
+        name: card_paso_2
+        layout_properties:
+          col_widths: {}
+          grid_position: XYHMUU,VQDPOT
+          full_width_row: false
+        components:
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_defecto
+          layout_properties: {grid_position: 'SZXZIE,TYQULY'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: DEFECTO, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_defecto
+            layout_properties: {grid_position: 'TRIRST,VQVGST'}
+          - type: TextArea
+            properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+              border: '', enabled: false, foreground: '', visible: true, text: Manchas de a montón (como perro dalmata),
+              font_size: null, auto_expand: true, font: '', spacing_above: none, spacing_below: small,
+              italic: false, background: '', bold: false, underline: false}
+            name: text_area_ref_defecto
+            layout_properties: {grid_position: 'SJWNHZ,WBWQKG'}
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_tipo_reporte
+          layout_properties: {grid_position: 'SZXZIE,HRLQFB'}
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: TIPO DE REPORTE, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: none, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_tipo_reporte
+            layout_properties: {grid_position: 'XISKOR,IROEYD'}
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: Rechazo o Queja del Cliente, font_size: null, font: '',
+              spacing_above: none, icon_align: left, spacing_below: small, italic: false,
+              background: '', bold: false, underline: false, icon: ''}
+            name: label_ref_tipo_reporte
+            layout_properties: {grid_position: 'BDBIHV,RUWWZD'}
+        - type: ColumnPanel
+          properties: {col_widths: '{}'}
+          name: column_panel_images_evidencias
+          layout_properties: {grid_position: 'ZKWANJ,ZRNWDN'}
+          components:
+          - type: Image
+            properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+              border: '', foreground: '', visible: true, display_mode: shrink_to_fit,
+              spacing_above: small, source: 'data:image/jpeg;base64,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',
+              spacing_below: small, background: '', horizontal_align: center}
+            name: image_evidencia_1
+            layout_properties: {grid_position: 'QIKJIK,TFPKAH'}
+          - type: Image
+            properties: {role: null, vertical_align: center, height: '200', tooltip: '',
+              border: '', foreground: '', visible: true, display_mode: shrink_to_fit,
+              spacing_above: small, source: 'data:image/png;base64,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',
+              spacing_below: small, background: '', horizontal_align: center}
+            name: image_evidencia_2
+            layout_properties: {grid_position: 'QIKJIK,QCFIFJ'}
+      - type: ColumnPanel
+        properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+          wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"PGGQMG":2,"OQNFDN":18,"BQIAFC":38,"ZNDPVC":2,"WHQZBT":2,"RUAZQA":18,"QAXWZC":38,"NOXGBZ":2}',
+          spacing_below: small, background: ''}
+        name: card_paso_3
+        layout_properties:
+          col_widths: {}
+          grid_position: DECDFR,SHFQXC
+          full_width_row: true
+        components:
+        - type: Label
+          properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+            visible: true, text: 'PASO 3:
+
+              ACCIONES DE CONTENCIÓN', font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+            bold: true, underline: false, icon: ''}
+          name: label_paso_3
+          layout_properties:
+            col_widths: {}
+            grid_position: KFEPRM,UJCLBC
+            full_width_row: true
+        - type: Spacer
+          properties: {visible: true, spacing_above: small, spacing_below: small,
+            height: 32, tooltip: ''}
+          name: spacer_2
+          layout_properties: {grid_position: 'HAVJGV,PGGQMG', full_width_row: true}
+        - type: ColumnPanel
+          properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+            wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+            spacing_below: small, background: ''}
+          name: card_encabezado_formulario_actividad
+          layout_properties: {width: 666, grid_position: 'HAVJGV,OQNFDN', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+              visible: true, text: AÑADIR ACCIÓN, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+              bold: true, underline: false, icon: ''}
+            name: label_encabezado_formulario_actividad
+            layout_properties: {grid_position: 'DHVSRE,BQSTFR'}
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_actividad
+            layout_properties: {width: 272, grid_position: 'XWJSIF,MUAICA'}
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: ACTIVIDAD, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_actividad
+              layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
+            - type: TextArea
+              properties: {role: null, align: center, height: '60', tooltip: '', placeholder: Detalla aquí la actividad...,
+                border: '', enabled: true, foreground: '', visible: true, text: '',
+                font_size: null, auto_expand: true, font: '', spacing_above: none,
+                spacing_below: small, italic: false, background: '', bold: false,
+                underline: false}
+              name: text_area_actividad
+              layout_properties: {width: 402, grid_position: 'IGEJQW,CJRIMF'}
+              event_bindings: {lost_focus: text_area_actividad_lost_focus, change: text_area_actividad_change}
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_responsable
+            layout_properties: {width: 237, grid_position: 'PZYOKS,ANAWOV'}
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: RESPONSABLE, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_responsable
+              layout_properties: {grid_position: 'JZLWRQ,JLEVEL'}
+            - type: DropDown
+              properties:
+                role: null
+                align: center
+                tooltip: ''
+                placeholder: -- ELEGIR --
+                border: ''
+                enabled: true
+                foreground: ''
+                items: []
+                visible: true
+                font_size: null
+                font: ''
+                spacing_above: none
+                spacing_below: small
+                italic: false
+                background: ''
+                bold: false
+                underline: false
+                include_placeholder: true
+              name: drop_down_responsable
+              layout_properties: {grid_position: 'BMMDBL,KLEJBX'}
+              event_bindings: {change: drop_down_responsable_change}
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_fecha_planeada
+            layout_properties: {width: 145, grid_position: 'GANJTH,NHIDZB'}
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: FECHA PLANEADA, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_fecha_planeada
+              layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+            - type: FlowPanel
+              properties: {role: null, spacing: medium, align: center, tooltip: '',
+                border: '', foreground: '', visible: true, spacing_above: small, spacing_below: small,
+                background: ''}
+              name: flow_panel_fecha_planeada
+              layout_properties: {grid_position: 'PAEFHU,WVZFHA'}
+              components:
+              - type: DatePicker
+                properties: {role: null, align: center, max_date: '', pick_time: false,
+                  tooltip: '', placeholder: '', border: '', enabled: true, foreground: '',
+                  visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
+                  italic: false, date: '', min_date: '', background: '', bold: false,
+                  underline: false, format: '%d-%m-%Y'}
+                name: date_picker_fecha_planeada
+                layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+                event_bindings: {change: date_picker_fecha_planeada_change}
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_fecha_planeada_copy
+            layout_properties: {width: 145, grid_position: 'GANJTH,LJYNWK'}
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: FECHA ALCANZADA, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_fecha_alcanzada
+              layout_properties: {grid_position: 'RZUZUF,ABRPUQ'}
+            - type: FlowPanel
+              properties: {role: null, spacing: medium, align: center, tooltip: '',
+                border: '', foreground: '', visible: true, spacing_above: small, spacing_below: small,
+                background: ''}
+              name: flow_panel_fecha_alcanzada
+              layout_properties: {grid_position: 'IFWXWF,HAAWUM'}
+              components:
+              - type: DatePicker
+                properties: {role: null, align: center, max_date: '', pick_time: false,
+                  tooltip: '', placeholder: Opcional, border: '', enabled: true, foreground: '',
+                  visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
+                  italic: false, date: '', min_date: '', background: '', bold: false,
+                  underline: false, format: '%d-%m-%Y'}
+                name: date_picker_fecha_alcanzada
+                layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
+          - type: Button
+            properties: {role: primary-color, align: center, tooltip: '', border: '',
+              enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
+              font: '', spacing_above: small, icon_align: left, spacing_below: small,
+              italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
+            name: button_agregar_accion_de_contencion
+            layout_properties: {slot: footer, grid_position: 'NQCTSJ,SBRIJP'}
+            event_bindings: {click: button_agregar_accion_de_contencion_click}
+          - type: ColumnPanel
+            properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+              wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+              spacing_below: small, background: ''}
+            name: column_panel_guardar_cambios_actividad
+            layout_properties:
+              col_widths: {}
+              grid_position: ISXCMP,MLPYQF
+            components:
+            - type: Button
+              properties: {role: primary-color, align: center, tooltip: '', border: '',
+                enabled: true, foreground: '', visible: true, text: GUARDAR, font_size: null,
+                font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
+              name: button_guardar_cambios_actividad
+              layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+              event_bindings: {click: button_guardar_cambios_actividad_click}
+            - type: Button
+              properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+                foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
+                spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+                background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
+              name: button_cancelar_cambios_actividad
+              layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
+              event_bindings: {click: button_cancelar_cambios_actividad_click}
+        - type: ColumnPanel
+          properties: {role: card, col_widths: '{}'}
+          name: card_data_grid_paso_3_acciones_de_contencion
+          layout_properties: {grid_position: 'HAVJGV,BQIAFC', full_width_row: true}
+          components:
+          - type: FlowPanel
+            properties: {role: null, spacing: medium, align: center, tooltip: '',
+              border: '', foreground: 'theme:White', visible: true, spacing_above: small,
+              spacing_below: small, background: 'theme:Green'}
+            name: flow_panel_actividades
+            layout_properties: {grid_position: 'BPWVTY,UDTFFD'}
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: 'ACTIVIDADES REGISTRADAS:', font_size: null,
+                font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                italic: false, background: '', bold: true, underline: false, icon: ''}
+              name: label_actividades
+              layout_properties:
+                col_widths: {}
+                grid_position: FMBSNK,CKSNCQ
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: '##', font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: small, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_cantidad_actividades
+              layout_properties:
+                col_widths: {}
+                grid_position: IUTPBI,PZMSWI
+          - type: DataGrid
+            properties:
+              role: null
+              columns:
+              - {id: RIFKSX, title: Pt, data_key: partida, $$hashKey: 'object:22179',
+                width: '50'}
+              - {id: NKFPHV, title: Actividad, data_key: actividad, $$hashKey: 'object:178953',
+                width: ''}
+              - {id: LYXPWE, title: Responsable, data_key: responsable, $$hashKey: 'object:178954',
+                width: ''}
+              - {id: YGPODS, title: Fecha Planeada, data_key: fecha_planeada, $$hashKey: 'object:178955',
+                width: '100'}
+              - {id: NXOEQM, title: Fecha Alcanzada, data_key: fecha_alcanzada, $$hashKey: 'object:179049',
+                width: '100'}
+              - {id: GLTJIV, title: '', data_key: '', $$hashKey: 'object:108232',
+                width: '50'}
+              - {id: BEWYDU, title: '', data_key: '', $$hashKey: 'object:179051',
+                width: '50'}
+              auto_header: true
+              tooltip: ''
+              border: ''
+              foreground: ''
+              rows_per_page: 10
+              visible: true
+              wrap_on: never
+              show_page_controls: true
+              spacing_above: small
+              spacing_below: small
+              background: ''
+            name: data_grid_acciones_de_contencion
+            layout_properties: {grid_position: 'LPPAYU,LDEIRM', full_width_row: false}
+            components:
+            - type: RepeatingPanel
+              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate2}
+              name: repeating_panel_acciones_de_contencion
+              layout_properties: {}
+        - type: Spacer
+          properties: {visible: true, spacing_above: small, spacing_below: small,
+            height: 32, tooltip: ''}
+          name: spacer_3
+          layout_properties:
+            col_widths: {}
+            grid_position: HAVJGV,ZNDPVC
+            full_width_row: true
+        - type: Spacer
+          properties: {visible: true, spacing_above: small, spacing_below: small,
+            height: '10', tooltip: ''}
+          name: spacer_1
+          layout_properties: {grid_position: 'YBEJTL,XIFQYF', row_background: ''}
+        - type: Label
+          properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+            visible: true, text: INVENTARIOS, font_size: null, font: '', spacing_above: small,
+            icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+            bold: true, underline: false, icon: ''}
+          name: label_paso_3_inventarios
+          layout_properties:
+            col_widths: {}
+            grid_position: FWKPCL,MSWZCW
+            full_width_row: true
+        - type: Spacer
+          properties: {visible: true, spacing_above: small, spacing_below: small,
+            height: 32, tooltip: ''}
+          name: spacer_4
+          layout_properties: {grid_position: 'GFULHD,WHQZBT', full_width_row: true}
+        - type: ColumnPanel
+          properties: {role: card, col_widths: '{}'}
+          name: card_formulario_inventario
+          layout_properties: {grid_position: 'GFULHD,RUAZQA', full_width_row: true}
+          components:
+          - type: Label
+            properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+              visible: true, text: AÑADIR INVENTARIO, font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+              bold: true, underline: false, icon: ''}
+            name: label_encabezado_formulario_inventario
+            layout_properties:
+              col_widths: {}
+              grid_position: JAYFWK,YEXBXA
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_inventario
+            layout_properties: {grid_position: 'ZSMWZB,NYTJTH'}
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: INVENTARIO, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_inventario
+              layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+            - type: TextBox
+              properties: {role: null, align: center, hide_text: false, tooltip: '',
+                placeholder: Escribe aquí..., border: '', enabled: true, foreground: '',
+                visible: true, text: '', font_size: null, font: '', spacing_above: none,
+                type: text, spacing_below: small, italic: false, background: '', bold: false,
+                underline: false}
+              name: text_box_inventario
+              layout_properties:
+                col_widths: {}
+                grid_position: KZKUKU,MUOZIV
+              event_bindings: {change: text_box_inventario_change, lost_focus: text_box_inventario_lost_focus}
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_inventario_cantidad
+            layout_properties:
+              col_widths: {}
+              grid_position: ZSMWZB,XCHPZI
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: CANTIDAD, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_inventario_cantidad
+              layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+            - type: TextBox
+              properties: {role: null, align: center, hide_text: false, tooltip: '',
+                placeholder: '####', border: '', enabled: true, foreground: '', visible: true,
+                text: '', font_size: null, font: '', spacing_above: none, type: number,
+                spacing_below: small, italic: false, background: '', bold: false,
+                underline: false}
+              name: text_box_inventario_cantidad
+              layout_properties:
+                col_widths: {}
+                grid_position: HYQSVP,PKQVYI
+              event_bindings: {lost_focus: text_box_inventario_cantidad_lost_focus,
+                change: text_box_inventario_cantidad_change}
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_accion
+            layout_properties:
+              col_widths: {}
+              grid_position: BWFVKX,JFTRGF
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: ACCIÓN, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_inventario_accion
+              layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+            - type: TextArea
+              properties: {role: null, align: center, height: '60', tooltip: '', placeholder: Especifica la acción...,
+                border: '', enabled: true, foreground: '', visible: true, text: '',
+                font_size: null, auto_expand: true, font: '', spacing_above: none,
+                spacing_below: small, italic: false, background: '', bold: false,
+                underline: false}
+              name: text_area_accion
+              layout_properties:
+                col_widths: {}
+                grid_position: ZJFWFO,IPAKSI
+              event_bindings: {lost_focus: text_area_accion_lost_focus, change: text_area_accion_change}
+          - type: ColumnPanel
+            properties: {col_widths: '{}'}
+            name: column_panel_disposicion
+            layout_properties:
+              col_widths: {}
+              grid_position: BWFVKX,VZBBME
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: DISPOSICIÓN, font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: none, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_inventario_disposicion
+              layout_properties: {grid_position: 'HRZSAH,VQTCAV'}
+            - type: TextBox
+              properties: {role: null, align: center, hide_text: false, tooltip: '',
+                placeholder: Escribe aquí..., border: '', enabled: true, foreground: '',
+                visible: true, text: '', font_size: null, font: '', spacing_above: none,
+                type: text, spacing_below: small, italic: false, background: '', bold: false,
+                underline: false}
+              name: text_box_inventario_disposicion
+              layout_properties:
+                col_widths: {}
+                grid_position: WFPYQF,XJYNMD
+              event_bindings: {lost_focus: text_box_inventario_disposicion_lost_focus,
+                change: text_box_inventario_disposicion_change}
+          - type: Button
+            properties: {role: primary-color, align: center, tooltip: '', border: '',
+              enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
+              font: '', spacing_above: small, icon_align: left, spacing_below: small,
+              italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
+            name: button_agregar_inventario
+            layout_properties: {slot: footer, grid_position: 'UYJFGG,XDLWMQ'}
+            event_bindings: {click: button_agregar_inventario_click}
+          - type: ColumnPanel
+            properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+              wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+              spacing_below: small, background: ''}
+            name: column_panel_guardar_cambios_inventario
+            layout_properties:
+              col_widths: {}
+              grid_position: GZKXNS,RQYQUZ
+            components:
+            - type: Button
+              properties: {role: primary-color, align: center, tooltip: '', border: '',
+                enabled: true, foreground: '', visible: true, text: GUARDAR, font_size: null,
+                font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
+              name: button_guardar_cambios_inventario
+              layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+              event_bindings: {click: button_guardar_cambios_inventario_click}
+            - type: Button
+              properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+                foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
+                spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+                background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
+              name: button_cancelar_cambios_inventario
+              layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
+              event_bindings: {click: button_cancelar_cambios_inventario_click}
+        - type: ColumnPanel
+          properties: {role: card, col_widths: '{}'}
+          name: card_data_grid_paso_3_inventarios
+          layout_properties: {grid_position: 'GFULHD,QAXWZC', full_width_row: true}
+          components:
+          - type: FlowPanel
+            properties: {role: null, spacing: medium, align: center, tooltip: '',
+              border: '', foreground: 'theme:White', visible: true, spacing_above: small,
+              spacing_below: small, background: 'theme:Green'}
+            name: flow_panel_inventarios
+            layout_properties: {grid_position: 'KMYKJD,OOTOTP'}
+            components:
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: 'INVENTARIOS REGISTRADOS:', font_size: null,
+                font: '', spacing_above: small, icon_align: left, spacing_below: small,
+                italic: false, background: '', bold: true, underline: false, icon: ''}
+              name: label_inventarios
+              layout_properties:
+                col_widths: {}
+                grid_position: STONAB,VFQIRF
+            - type: Label
+              properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+                visible: true, text: '##', font_size: null, font: '', spacing_above: small,
+                icon_align: left, spacing_below: small, italic: false, background: '',
+                bold: true, underline: false, icon: ''}
+              name: label_cantidad_inventarios
+              layout_properties:
+                col_widths: {}
+                grid_position: CEHDQF,UGFSDZ
+          - type: DataGrid
+            properties:
+              role: null
+              columns:
+              - {id: HTXWQP, title: Pt, data_key: partida, $$hashKey: 'object:66046',
+                width: '50'}
+              - {id: GECRDB, title: Inventario, data_key: inventario, $$hashKey: 'object:189989'}
+              - {id: THUHQA, title: Cantidad, data_key: cantidad, $$hashKey: 'object:189990',
+                width: '80'}
+              - {id: SHAIAC, title: Acción, data_key: accion, $$hashKey: 'object:189991',
+                width: ''}
+              - {id: QAVODX, title: Disposición, data_key: disposicion, $$hashKey: 'object:189995',
+                width: '100'}
+              - {id: UDLRFN, title: '', data_key: '', $$hashKey: 'object:94429', width: '50'}
+              - {id: XFOAMS, title: '', data_key: '', $$hashKey: 'object:189997',
+                width: '50'}
+              auto_header: true
+              tooltip: ''
+              border: ''
+              foreground: ''
+              rows_per_page: 10
+              visible: true
+              wrap_on: never
+              show_page_controls: true
+              spacing_above: small
+              spacing_below: small
+              background: ''
+            name: data_grid_inventarios
+            layout_properties: {grid_position: 'CKRHQS,NRIWPN', full_width_row: false}
+            components:
+            - type: RepeatingPanel
+              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate3}
+              name: repeating_panel_inventarios
+              layout_properties: {}
+        - type: Spacer
+          properties: {height: 32}
+          name: spacer_5
+          layout_properties: {grid_position: 'GFULHD,NOXGBZ', full_width_row: true}
+      - type: FlowPanel
+        properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+          foreground: '', visible: true, spacing_above: small, spacing_below: small,
+          background: ''}
+        name: flow_panel_botones_8D_1_
+        layout_properties: {grid_position: 'GFYXLI,IGQVFW'}
+        components:
+        - type: Button
+          properties: {role: primary-color, align: center, tooltip: '', border: '',
+            enabled: true, foreground: '', visible: true, text: Guardar Progreso,
+            font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+            italic: false, background: '', bold: false, underline: false, icon: 'fa:floppy-o'}
+          name: button_8D_1_guardar_progreso
+          layout_properties: {}
+          event_bindings: {click: button_8D_1_guardar_progreso_click}
+        - type: Button
+          properties: {role: secondary-color, align: center, tooltip: '', border: '',
+            enabled: true, foreground: 'theme:White', visible: true, text: IR a ETAPA 2,
+            font_size: null, font: '', spacing_above: small, icon_align: right, spacing_below: small,
+            italic: false, background: 'theme:Green', bold: true, underline: false,
+            icon: 'fa:arrow-circle-right'}
+          name: button_8D_1_validar
+          layout_properties: {}
+    - type: ColumnPanel
+      properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"HDYULT":56}',
+        spacing_below: small, background: ''}
+      name: column_panel_formulario_8d_2
+      layout_properties: {grid_position: 'CAANNR,YIGHNV', full_width_row: true}
+      components:
+      - type: Label
+        properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+          visible: true, text: 'PASO 4:
+
+            IDENTIFICACIÓN DE CAUSA RAÍZ', font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+          bold: true, underline: false, icon: ''}
+        name: label_paso_4
+        layout_properties:
+          col_widths: {}
+          grid_position: HZVROT,JYJKLD
+          full_width_row: true
+      - type: ColumnPanel
+        properties: {role: card, col_widths: '{}'}
+        name: card_data_grid_causa_raiz
+        layout_properties: {grid_position: 'PTWNVT,HDYULT', full_width_row: true}
+        components:
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: 'theme:White', visible: true, spacing_above: small, spacing_below: small,
+            background: 'theme:Green'}
+          name: flow_panel_inventarios_copy
+          layout_properties:
+            col_widths: {}
+            grid_position: KXXZKC,ODUELC
+          components:
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: 'SINTOMAS REGISTRADOS:', font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+              background: '', bold: true, underline: false, icon: ''}
+            name: label_sintomas
+            layout_properties:
+              col_widths: {}
+              grid_position: STONAB,VFQIRF
+          - type: Label
+            properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+              visible: true, text: '##', font_size: null, font: '', spacing_above: small,
+              icon_align: left, spacing_below: small, italic: false, background: '',
+              bold: true, underline: false, icon: ''}
+            name: label_cantidad_sintomas
+            layout_properties:
+              col_widths: {}
+              grid_position: CEHDQF,UGFSDZ
+        - type: DataGrid
+          properties:
+            role: null
+            columns:
+            - {id: NSVFJW, title: Pt., data_key: partida, $$hashKey: 'object:4263',
+              width: '50'}
+            - {id: KSCNRR, title: Síntoma, data_key: sintoma, $$hashKey: 'object:71578',
+              width: ''}
+            - {id: FEPBNL, title: '¿Por qué 1?', data_key: porque_1, $$hashKey: 'object:71579',
+              width: ''}
+            - {id: OYSPGE, title: '¿Por qué 2?', data_key: porque_2, $$hashKey: 'object:71580',
+              width: ''}
+            - {id: UPEXXD, title: '¿Por qué 3?', data_key: porque_3, $$hashKey: 'object:71636',
+              width: ''}
+            - {id: JPECKI, title: '¿Por qué 4?', data_key: porque_4, $$hashKey: 'object:71638',
+              width: ''}
+            - {id: YJZOUH, title: '¿Por qué 5?', data_key: porque_5, $$hashKey: 'object:71640',
+              width: ''}
+            - {id: BAIVHE, title: Actividades Realizadas para identificar la causa raíz,
+              data_key: actividades, $$hashKey: 'object:71642', width: ''}
+            - {id: EXQXUI, title: Resultado, data_key: resultado, $$hashKey: 'object:71644',
+              width: ''}
+            - {id: LSXKJL, title: '', data_key: '', $$hashKey: 'object:78938', width: '75'}
+            auto_header: true
+            tooltip: ''
+            border: ''
+            foreground: ''
+            rows_per_page: 5
+            visible: true
+            wrap_on: never
+            show_page_controls: true
+            spacing_above: small
+            spacing_below: small
+            background: ''
+          name: data_grid_causa_raiz
+          layout_properties: {grid_position: 'XJDWLK,KZZOJZ', full_width_row: true}
+          components:
+          - type: RepeatingPanel
+            properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate4}
+            name: repeating_panel_causa_raiz
+            layout_properties: {}
+    - type: Spacer
+      properties: {visible: true, spacing_above: small, spacing_below: small, height: '0',
+        tooltip: ''}
+      name: spacer_6
+      layout_properties: {grid_position: 'VCZZJO,CYWATX', full_width_row: true}
+is_package: true

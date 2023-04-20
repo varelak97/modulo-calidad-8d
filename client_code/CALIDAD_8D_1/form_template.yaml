@@ -1239,7 +1239,7 @@ components:
               layout_properties: {grid_position: 'BXYBEZ,DSDNAK'}
               components:
               - type: RepeatingPanel
-                properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D_1.RowTemplate1}
+                properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate1}
                 name: repeating_panel_equipo_de_trabajo
                 layout_properties: {}
       - type: Label
@@ -1569,7 +1569,7 @@ components:
             layout_properties: {grid_position: 'LPPAYU,LDEIRM', full_width_row: false}
             components:
             - type: RepeatingPanel
-              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D_1.RowTemplate2}
+              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate2}
               name: repeating_panel_acciones_de_contencion
               layout_properties: {}
         - type: Spacer
@@ -1808,7 +1808,7 @@ components:
             layout_properties: {grid_position: 'CKRHQS,NRIWPN', full_width_row: false}
             components:
             - type: RepeatingPanel
-              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D_1.RowTemplate3}
+              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate3}
               name: repeating_panel_inventarios
               layout_properties: {}
         - type: Spacer
@@ -1931,7 +1931,7 @@ components:
           layout_properties: {grid_position: 'XJDWLK,KZZOJZ', full_width_row: true}
           components:
           - type: RepeatingPanel
-            properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D_1.RowTemplate4}
+            properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate4}
             name: repeating_panel_causa_raiz
             layout_properties: {}
       - type: Spacer

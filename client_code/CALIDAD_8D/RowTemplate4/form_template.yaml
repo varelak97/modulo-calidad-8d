@@ -1,0 +1,207 @@
+container: {type: DataRowPanel}
+components:
+- type: DataRowPanel
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', auto_display_data: true,
+    visible: false, item: null, font_size: null, font: '', spacing_above: none, spacing_below: none,
+    italic: false, background: '', bold: false, underline: false}
+  name: data_row_panel_campos_editables
+  layout_properties: {column: null}
+  components:
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
+      spacing_below: small, italic: false, background: '', bold: false, underline: false,
+      icon: ''}
+    name: label_partida_2
+    layout_properties: {column: NSVFJW}
+    data_bindings:
+    - {property: text, code: 'self.item[''partida'']'}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_porque_4
+    layout_properties: {column: JPECKI}
+    data_bindings:
+    - {property: text, code: 'self.item[''porque_4'']', writeback: true}
+    event_bindings: {lost_focus: text_area_porque_4_lost_focus}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_porque_3
+    layout_properties: {column: UPEXXD}
+    data_bindings:
+    - {property: text, code: 'self.item[''porque_3'']', writeback: true}
+    event_bindings: {lost_focus: text_area_porque_3_lost_focus}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_porque_2
+    layout_properties: {column: OYSPGE}
+    data_bindings:
+    - {property: text, code: 'self.item[''porque_2'']', writeback: true}
+    event_bindings: {lost_focus: text_area_porque_2_lost_focus}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_porque_1
+    layout_properties: {column: FEPBNL}
+    data_bindings:
+    - {property: text, code: 'self.item[''porque_1'']', writeback: true}
+    event_bindings: {lost_focus: text_area_porque_1_lost_focus}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_sintoma
+    layout_properties: {column: KSCNRR}
+    data_bindings:
+    - {property: text, code: 'self.item[''sintoma'']', writeback: true}
+    event_bindings: {lost_focus: text_area_sintoma_lost_focus}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_porque_5
+    layout_properties: {column: YJZOUH}
+    data_bindings:
+    - {property: text, code: 'self.item[''porque_5'']', writeback: true}
+    event_bindings: {lost_focus: text_area_porque_5_lost_focus}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: Cada 'Enter' en el texto separa las actividades...,
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_actividades
+    layout_properties: {column: BAIVHE}
+    data_bindings:
+    - {property: text, code: 'self.item[''actividades'']', writeback: true}
+    event_bindings: {lost_focus: text_area_actividades_lost_focus}
+  - type: TextArea
+    properties: {role: null, align: left, height: '', tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: text_area_resultado
+    layout_properties: {column: EXQXUI}
+    data_bindings:
+    - {property: text, code: 'self.item[''resultado'']', writeback: true}
+    event_bindings: {lost_focus: text_area_resultado_lost_focus}
+  - type: FlowPanel
+    properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+      foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+    name: flow_panel_guardar
+    layout_properties: {column: LSXKJL}
+    components:
+    - type: Link
+      properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,
+        spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+        italic: false, background: '', bold: false, underline: false, icon: 'fa:floppy-o'}
+      name: link_guardar
+      layout_properties: {}
+      event_bindings: {click: link_guardar_click}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_partida
+  layout_properties: {column: NSVFJW}
+  data_bindings:
+  - {property: text, code: 'self.item[''partida'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_porque_4
+  layout_properties: {column: JPECKI}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_4'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_porque_3
+  layout_properties: {column: UPEXXD}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_3'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_porque_2
+  layout_properties: {column: OYSPGE}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_2'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_porque_1
+  layout_properties: {column: FEPBNL}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_1'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_sintoma
+  layout_properties: {column: KSCNRR}
+  data_bindings:
+  - {property: text, code: 'self.item[''sintoma'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_porque_5
+  layout_properties: {column: YJZOUH}
+  data_bindings:
+  - {property: text, code: 'self.item[''porque_5'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_actividades
+  layout_properties: {column: BAIVHE}
+  data_bindings:
+  - {property: text, code: 'self.item[''actividades'']'}
+- type: Label
+  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
+    text: '', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_resultado
+  layout_properties: {column: EXQXUI}
+  data_bindings:
+  - {property: text, code: 'self.item[''resultado'']'}
+- type: FlowPanel
+  properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+    foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+  name: flow_panel_editar_eliminar
+  layout_properties: {column: LSXKJL}
+  components:
+  - type: Link
+    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: '',
+      visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:pencil'}
+    name: link_editar_registro
+    layout_properties: {}
+    event_bindings: {click: link_editar_registro_click}
+  - type: Link
+    properties: {role: null, url: '', align: center, tooltip: '', border: '', foreground: 'theme:Red',
+      visible: true, text: '', font_size: 20, wrap_on: mobile, font: '', col_spacing: medium,
+      spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: 'fa:times'}
+    name: link_eliminar_registro
+    layout_properties: {}
+    event_bindings: {click: link_eliminar_registro_click}
+is_package: true
