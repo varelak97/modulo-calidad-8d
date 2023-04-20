@@ -152,7 +152,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         del items[i]['partida']
       return items
     else:
-      return None
+      return []
 
   def eliminar_renglon_repeating_panel(self, mensaje_confirmacion, repeating_panel, partida, label_cantidad_registros):
     confirmacion = self.solicitar_confirmacion(mensaje_confirmacion)
