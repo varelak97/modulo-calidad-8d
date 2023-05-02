@@ -16,7 +16,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
 
-  def __init__(self, empleado, datos_alerta, **properties):
+  def __init__(self, empleado, id_alerta, **properties):
     self.init_components(**properties)
     self.usuario_erp = empleado
 
@@ -33,7 +33,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
 
     datos_en_formulario = False
-    if datos_alerta == None:
+    if id_alerta == None:
       self.ultimo_registro_8d = None
       respuesta = confirm(
         content = "Se detectó que estás en modo de prueba. ¿Deseas que el formulario se cargue con valores ficticios de muestra o en blanco (sin registros)?",
@@ -73,7 +73,29 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         ]
     else:
       datos_en_formulario = True
-      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=datos_alerta['id_alerta'], registro_principal=True)
+      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
+      if self.ultimo_registro_8d == None:
+        id_reporte_8d = max(sorted([r['id_reporte_8d'] for r in list(app_tables.calidad_8d_base.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1 if len(app_tables.calidad_8d_base.search()) != 0 else 1
+        app_tables.calidad_8d_base.add_row(
+          id_alerta = id_alerta,
+          id_reporte_8d = id_reporte_8d,
+          registro_principal = True,
+          fecha_apertura = datetime.today(),
+          cambios_realizados = "Generación de Reporte 8D.",
+          usuario_que_registra = self.usuario_erp,
+          marca_de_tiempo = datetime.now()
+        )
+        registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
+        nuevo_registro_alerta = dict(registro_alerta)
+        nuevo_registro_alerta['partida'] = max(sorted([r['partida'] for r in list(app_tables.alertas_calidad_registros.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1,
+        nuevo_registro_alerta['actividad_registro'] = "Generación de reporte 8D"
+        nuevo_registro_alerta['marca_de_tiempo'] = datetime.now()
+        nuevo_registro_alerta['registro_principal'] = True
+        nuevo_registro_alerta['usuario_que_registra'] = self.usuario_erp
+        nuevo_registro_alerta['status_form_8d'] = True
+        app_tables.alertas_calidad_registros.add_row(**nuevo_registro_alerta)
+        registro_alerta.update(registro_principal=False)
+        
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
       self.label_ref_folio.text = registro_alerta['folio']
       self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
@@ -90,15 +112,19 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
       items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
       items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
-      items_causa_raiz = [
+      items_causa_raiz = []
+      """
           {"partida": 1, "sintoma": "Síntoma 01", "porque_1": "Porque sí", "porque_2": "Porque no", "porque_3": "Por si acaso", "porque_4": "Bueno, no sé...", "porque_5": "Así mero.","acciones": "Acción 1\nAcción 2","resultado": "No, pues no supe."},
           {"partida": 2, "sintoma": "Síntoma AB", "porque_1": "Porque no", "porque_2": "Porque puede ser", "porque_3": "Por si llega a pasar", "porque_4": "Bueno, pues, ya así.", "porque_5": "","acciones": "Ninguna Acción","resultado": "La culpa es de López Obrador"},
           {"partida": 3, "sintoma": "Síntoma 2C", "porque_1": "Por si acaso", "porque_2": "Porque es probable", "porque_3": "", "porque_4": "", "porque_5": "","acciones": "Abril la crema.\nHecharle a los tacos.","resultado": "Taquitos dorados deli, deli."}
         ]
-      items_acciones_correctivas = [
+      """
+      items_acciones_correctivas = []
+      """
         {"accion": "Limpiar el área de trabajo.", "responsable": "Federeico","fecha_planeada": "2023-04-20","fecha_alcanzada": "Pendiente"},
         {"accion": "Despejar el almacén quitando las cosas viejas.", "responsable": "El Gera","fecha_planeada": "2023-04-18","fecha_alcanzada": "Pendiente"}
       ]
+      """
     if datos_en_formulario:
       self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
       self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
