@@ -70,9 +70,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         ]
     else:
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
-      alerta(f"self.ultimo_registro_8d = {self.ultimo_registro_8d}")
+      alert(f"self.ultimo_registro_8d = {self.ultimo_registro_8d}")
       if self.ultimo_registro_8d == None:
+        alert("ENTRÉ AL 'if self.ultimo_registro_8d == None'")
         id_reporte_8d = max(sorted([r['id_reporte_8d'] for r in list(app_tables.calidad_8d_base.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1 if len(app_tables.calidad_8d_base.search()) != 0 else 1
+        alert(id_reporte_8d)
         app_tables.calidad_8d_base.add_row(
           id_alerta = id_alerta,
           id_reporte_8d = id_reporte_8d,
