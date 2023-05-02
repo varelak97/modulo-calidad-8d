@@ -16,7 +16,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
 
-  def __init__(self, empleado, id_alerta, **properties):
+  def __init__(self, empleado, datos_alerta, **properties):
     self.init_components(**properties)
     self.usuario_erp = empleado
 
@@ -33,7 +33,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
 
     datos_en_formulario = False
-    if id_alerta == None:
+    if datos_alerta == None:
       self.ultimo_registro_8d = None
       respuesta = confirm(
         content = "Se detectó que estás en modo de prueba. ¿Deseas que el formulario se cargue con valores ficticios de muestra o en blanco (sin registros)?",
@@ -73,7 +73,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         ]
     else:
       datos_en_formulario = True
-      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
+      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=datos_alerta['id_alerta'], registro_principal=True)
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
       self.label_ref_folio.text = registro_alerta['folio']
       self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
