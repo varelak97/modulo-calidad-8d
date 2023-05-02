@@ -19,7 +19,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def __init__(self, empleado, id_alerta, **properties):
     self.init_components(**properties)
     self.usuario_erp = empleado
-
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
     self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
@@ -31,8 +30,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_causa_raiz_click', self.editar_causa_raiz_click)
     self.set_event_handler('x-eliminar_accion_correctiva_click', self.eliminar_accion_correctiva_click)
     self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
-
-    datos_en_formulario = False
     if id_alerta == None:
       self.ultimo_registro_8d = None
       respuesta = confirm(
@@ -72,8 +69,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "N/A"}
         ]
     else:
-      datos_en_formulario = True
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
+      alerta(f"self.ultimo_registro_8d = {self.ultimo_registro_8d}")
       if self.ultimo_registro_8d == None:
         id_reporte_8d = max(sorted([r['id_reporte_8d'] for r in list(app_tables.calidad_8d_base.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1 if len(app_tables.calidad_8d_base.search()) != 0 else 1
         app_tables.calidad_8d_base.add_row(
@@ -87,8 +84,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         )
         registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
         nuevo_registro_alerta = dict(registro_alerta)
-        nuevo_registro_alerta['partida'] = max(sorted([r['partida'] for r in list(app_tables.alertas_calidad_registros.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1,
-        nuevo_registro_alerta['actividad_registro'] = "Generación de reporte 8D"
+        #nuevo_registro_alerta['partida'] = max(sorted([r['partida'] for r in list(app_tables.alertas_calidad_registros.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1,
+        nuevo_registro_alerta['cambios_realizados'] = "Generación de reporte 8D"
         nuevo_registro_alerta['marca_de_tiempo'] = datetime.now()
         nuevo_registro_alerta['registro_principal'] = True
         nuevo_registro_alerta['usuario_que_registra'] = self.usuario_erp
