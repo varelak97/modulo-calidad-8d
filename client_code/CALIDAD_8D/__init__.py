@@ -4,7 +4,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import string
-from datetime import datetime
+from datetime import datetime,date
 
 
 class CALIDAD_8D(CALIDAD_8DTemplate):
@@ -70,16 +70,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         ]
     else:
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
-      alert(f"self.ultimo_registro_8d = {self.ultimo_registro_8d}")
+      #alert(f"self.ultimo_registro_8d = {self.ultimo_registro_8d}")
       if self.ultimo_registro_8d == None:
-        alert("ENTRÉ AL 'if self.ultimo_registro_8d == None'")
-        id_reporte_8d = max(sorted([r['id_reporte_8d'] for r in list(app_tables.calidad_8d_base.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1 if len(app_tables.calidad_8d_base.search()) != 0 else 1
+        #alert("ENTRÉ AL 'if self.ultimo_registro_8d == None'")
+        id_reporte_8d = max(sorted([r['id_reporte_8d'] for r in list(app_tables.calidad_8d_base.search(registro_principal=True))], reverse=True)) + 1 if len(app_tables.calidad_8d_base.search()) != 0 else 1
         alert(id_reporte_8d)
         app_tables.calidad_8d_base.add_row(
           id_alerta = id_alerta,
           id_reporte_8d = id_reporte_8d,
           registro_principal = True,
-          fecha_apertura = datetime.today(),
+          fecha_apertura = date.today(),
           cambios_realizados = "Generación de Reporte 8D.",
           usuario_que_registra = self.usuario_erp,
           marca_de_tiempo = datetime.now()
@@ -87,8 +87,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
         nuevo_registro_alerta = dict(registro_alerta)
         #nuevo_registro_alerta['partida'] = max(sorted([r['partida'] for r in list(app_tables.alertas_calidad_registros.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1,
-        nuevo_registro_alerta['cambios_realizados'] = "Generación de reporte 8D"
-        nuevo_registro_alerta['marca_de_tiempo'] = datetime.now()
+        nuevo_registro_alerta['cambios_realizados'] = "Generación de reporte 8D."
+        nuevo_registro_alerta['fecha_hora_creacion'] = datetime.now()
         nuevo_registro_alerta['registro_principal'] = True
         nuevo_registro_alerta['usuario_que_registra'] = self.usuario_erp
         nuevo_registro_alerta['status_form_8d'] = True
