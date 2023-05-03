@@ -137,14 +137,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
       items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
       items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
-      items_causa_raiz = []
+      items_causa_raiz = [] if self.registro_8d_etapa01['analisis_5_porques'] == None else self.registro_8d_etapa01['analisis_5_porques']
       """
           {"partida": 1, "sintoma": "Síntoma 01", "porque_1": "Porque sí", "porque_2": "Porque no", "porque_3": "Por si acaso", "porque_4": "Bueno, no sé...", "porque_5": "Así mero.","acciones": "Acción 1\nAcción 2","resultado": "No, pues no supe."},
           {"partida": 2, "sintoma": "Síntoma AB", "porque_1": "Porque no", "porque_2": "Porque puede ser", "porque_3": "Por si llega a pasar", "porque_4": "Bueno, pues, ya así.", "porque_5": "","acciones": "Ninguna Acción","resultado": "La culpa es de López Obrador"},
           {"partida": 3, "sintoma": "Síntoma 2C", "porque_1": "Por si acaso", "porque_2": "Porque es probable", "porque_3": "", "porque_4": "", "porque_5": "","acciones": "Abril la crema.\nHecharle a los tacos.","resultado": "Taquitos dorados deli, deli."}
         ]
       """
-      items_acciones_correctivas = []
+      items_acciones_correctivas = [] if self.registro_8d_etapa01['acciones_correctivas'] == None else self.registro_8d_etapa01['analisis_5_porques']
       """
         {"accion": "Limpiar el área de trabajo.", "responsable": "Federeico","fecha_planeada": "2023-04-20","fecha_alcanzada": "Pendiente"},
         {"accion": "Despejar el almacén quitando las cosas viejas.", "responsable": "El Gera","fecha_planeada": "2023-04-18","fecha_alcanzada": "Pendiente"}

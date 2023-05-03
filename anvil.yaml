@@ -222,3 +222,12 @@ db_schema:
     - name: marca_de_tiempo
       admin_ui: {width: 200}
       type: datetime
+    - name: analisis_5_porques
+      admin_ui: {order: 8, width: 200}
+      type: simpleObject
+    - name: causa_raiz
+      admin_ui: {order: 7, width: 200}
+      type: string
+    - name: acciones_correctivas
+      admin_ui: {order: 9.875, width: 200}
+      type: simpleObject
