@@ -90,7 +90,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         nuevo_registro_alerta['cambios_realizados'] = "Generación de reporte 8D."
         nuevo_registro_alerta['fecha_hora_creacion'] = datetime.now()
         nuevo_registro_alerta['registro_principal'] = True
-        nuevo_registro_alerta['usuario_que_registra'] = self.usuario_erp
+        nuevo_registro_alerta['usuario'] = self.usuario_erp
         nuevo_registro_alerta['status_form_8d'] = True
         app_tables.alertas_calidad_registros.add_row(**nuevo_registro_alerta)
         registro_alerta.update(registro_principal=False)
