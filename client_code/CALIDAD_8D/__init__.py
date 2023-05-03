@@ -74,7 +74,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       if self.ultimo_registro_8d == None:
         #alert("ENTRÉ AL 'if self.ultimo_registro_8d == None'")
         id_reporte_8d = max(sorted([r['id_reporte_8d'] for r in list(app_tables.calidad_8d_base.search(registro_principal=True))], reverse=True)) + 1 if len(app_tables.calidad_8d_base.search()) != 0 else 1
-        alert(id_reporte_8d)
+        #alert(id_reporte_8d)
         app_tables.calidad_8d_base.add_row(
           id_alerta = id_alerta,
           id_reporte_8d = id_reporte_8d,
@@ -85,14 +85,17 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           marca_de_tiempo = datetime.now()
         )
         registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
-        nuevo_registro_alerta = dict(registro_alerta)
+        nuevo_registro_alerta = dict(registro_alerta).copy()
+        alert(nuevo_registro_alerta)
         #nuevo_registro_alerta['partida'] = max(sorted([r['partida'] for r in list(app_tables.alertas_calidad_registros.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1,
         nuevo_registro_alerta['cambios_realizados'] = "Generación de reporte 8D."
         nuevo_registro_alerta['fecha_hora_creacion'] = datetime.now()
         nuevo_registro_alerta['registro_principal'] = True
         nuevo_registro_alerta['usuario'] = self.usuario_erp
         nuevo_registro_alerta['status_form_8d'] = True
+        alert(nuevo_registro_alerta)
         app_tables.alertas_calidad_registros.add_row(**nuevo_registro_alerta)
+        alert("Sí pude registrar en alertas_calidad_registros.add_row()")
         registro_alerta.update(registro_principal=False)
         
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
