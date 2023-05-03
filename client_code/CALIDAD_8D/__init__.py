@@ -581,6 +581,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def button_8D_1_guardar_progreso_click(self, **event_args):
     lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
     lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
+    lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
+    alert(lista_actual_acciones_de_contencion)
     lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
@@ -616,6 +618,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.button_agregar_inventario.enabled = False
     self.button_guardar_cambios_inventario.enabled = self.button_agregar_inventario.enabled
 
+  def depuracion_fechas_para_almacenamiento_en_datatables(self, lista):
+    lista_aux = []
+    for item in lista:
+      for k,v in item.items():
+        if isinstance(v,datetime) or isinstance(v,date):
+          item[k] = f"{v}"
+      lista_aux.append(item)
+    return lista_aux
 
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 4 -------
   #-------------------------** INICIO **------------------------------------
