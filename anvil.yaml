@@ -3,6 +3,59 @@ services:
 - source: /runtime/services/tables.yml
   client_config: {}
   server_config: {}
+- source: /runtime/services/google.yml
+  client_config:
+    app_files:
+    - capabilities: {canEdit: true, canCopy: false}
+      editable: true
+      copyable: false
+      embedLink: https://drive.google.com/embeddedfolderview?id=1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      copyRequiresWriterPermission: false
+      python_name: registros_alertas
+      explicitlyTrashed: false
+      lastModifyingUser:
+        displayName: ERP ENSEL
+        kind: drive#user
+        isAuthenticatedUser: true
+        permissionId: 06466331473864975350
+        emailAddress: erp@ensel.org
+        picture: {url: 'https://lh3.googleusercontent.com/a/default-user=s64'}
+      shared: true
+      createdDate: '2023-02-03T17:32:03.966Z'
+      id: 1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      owners:
+      - displayName: ERP ENSEL
+        kind: drive#user
+        isAuthenticatedUser: true
+        permissionId: 06466331473864975350
+        emailAddress: erp@ensel.org
+        picture: {url: 'https://lh3.googleusercontent.com/a/default-user=s64'}
+      markedViewedByMeDate: '1970-01-01T00:00:00.000Z'
+      spaces: [drive]
+      parents:
+      - {selfLink: 'https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT/parents/1bqajdamzXVxV20EYUMjedpngg78rDidO',
+        id: 1bqajdamzXVxV20EYUMjedpngg78rDidO, isRoot: false, kind: drive#parentReference,
+        parentLink: 'https://www.googleapis.com/drive/v2/files/1bqajdamzXVxV20EYUMjedpngg78rDidO'}
+      labels: {viewed: true, restricted: false, starred: false, hidden: false, trashed: false}
+      iconLink: https://drive-thirdparty.googleusercontent.com/16/type/application/vnd.google-apps.folder+shared
+      selfLink: https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      lastViewedByMeDate: '2023-04-17T14:19:26.463Z'
+      userPermission: {id: me, type: user, role: owner, kind: drive#permission, selfLink: 'https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT/permissions/me',
+        etag: '"ZKJvRhE3NF_09NR0mgsWtjA70Cw"', pendingOwner: false}
+      lastModifyingUserName: ERP ENSEL
+      etag: '"MTY3NTg5NTc4MzE3Nw"'
+      kind: drive#file
+      modifiedByMeDate: '2023-02-08T22:36:23.177Z'
+      title: REGISTROS
+      version: '412'
+      appDataContents: false
+      writersCanShare: true
+      alternateLink: https://drive.google.com/drive/folders/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      mimeType: application/vnd.google-apps.folder
+      modifiedDate: '2023-02-08T22:36:23.177Z'
+      quotaBytesUsed: '0'
+      ownerNames: [ERP ENSEL]
+  server_config: {enc_delegation_refresh_token: oBbykf0UBsjZ1uUeTSuStFnD/+U3Dg4QmETBaBufo5fFbOZ49wed74fAmCePM+uL1L94EioO3tfagI8XTK6SU5Y+eH7Czflhk+oJ+vLUKEEqd2xY7a3A7BzBbmPshzq8kcepVqJdfyQIm7oHYM2L1+tUKSRkdVKtUQ2BWG7Q8XuScp9FSFf1oRPhvTxfIhFJwMbbnvg+iLM3h971fJTaipJjliUPXtg8+qXwL4QWyMg/umCmiSU/SAbO+khFi7SIsc3u0nX5yjJGPuy5JUW1Ze5gCPeM1kaZz39WvzPuJe3y3o2C7nwmRz1f1SHb}
 startup: {type: form, module: A_Inicio}
 package_name: Modulo_Calidad_8D
 allow_embedding: false

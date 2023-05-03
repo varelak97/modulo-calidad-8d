@@ -1,5 +1,7 @@
 from ._anvil_designer import CALIDAD_8DTemplate
 from anvil import *
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
 import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
@@ -30,6 +32,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_causa_raiz_click', self.editar_causa_raiz_click)
     self.set_event_handler('x-eliminar_accion_correctiva_click', self.eliminar_accion_correctiva_click)
     self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
+
+    #self.set_event_handler('x-partidas', self.actualizar_partidas)
+    
+    
     if id_alerta == None:
       self.ultimo_registro_8d = None
       respuesta = confirm(
@@ -120,6 +126,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         areas_involucradas += area +", "
       self.label_ref_areas.text = areas_involucradas[0:-2]
       self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
+
+      folder_alerta = app_files.registros_alertas.get(str(registro_alerta['id_registro_alerta'])).get(registro_alerta['nombre_registro'])
+      self.image_evidencia_1.source = folder_alerta.get(registro_alerta['condicion_rechazada_1'])
+      self.image_evidencia_2.source = folder_alerta.get(registro_alerta['condicion_rechazada_2'])
+      
       self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.ultimo_registro_8d['id_reporte_8d'],registro_principal=True)
       items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
       items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
@@ -148,7 +159,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
 
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
-  #-------------------------** INICIO **------------------------------------
+  #-------------------------** INICIO **------------------------------------ 
   def actualizar_lista_responsables(self):
     if self.repeating_panel_equipo_de_trabajo.items == None or len(self.repeating_panel_equipo_de_trabajo.items) == 0:
       self.drop_down_responsable.placeholder = "-- SIN INTEGRANTES --"
@@ -158,7 +169,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.drop_down_responsable.items = sorted([item['nombre_integrante'] for item in list(self.repeating_panel_equipo_de_trabajo.items)])
     self.drop_down_responsable_accion_correctiva.items = self.drop_down_responsable.items
 
-
+  
   def depurar_entrada_de_texto(self, componente, ban_mayusculas):
     while "  " in componente.text:
       componente.text = str(componente.text).replace('  ',' ')
@@ -188,15 +199,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       for i in range(len(items)):
         if 'partida' in items[i].keys():
           del items[i]['partida']
-      return items
-    else:
-      return []
+    return items
+    #else:
+      #return []
 
   def eliminar_renglon_repeating_panel(self, mensaje_confirmacion, repeating_panel, partida, label_cantidad_registros):
     confirmacion = self.solicitar_confirmacion(mensaje_confirmacion)
     if confirmacion:
       items_iniciales = list(repeating_panel.items)
-      #aqupi hay que ponerle partidas#
       items = list(filter(lambda d:d['partida'] != partida, items_iniciales)) #¿Validar por puro nombre o también por depto?
       self.actualizar_repeating_panel(repeating_panel, items, label_cantidad_registros)
 
@@ -316,6 +326,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         large=True
       )
     else:
+      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, self.repeating_panel_equipo_de_trabajo.items, self.label_cantidad_integrantes)
       self.eliminar_renglon_repeating_panel(
         mensaje_confirmacion = f"¿Confirmas que deseas eliminar a {referencias[1]} de la lista de integrantes?",
         repeating_panel = self.repeating_panel_equipo_de_trabajo,
@@ -425,6 +436,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.text_area_actividad.focus()
 
   def eliminar_actividad_click(self, referencia, **event_args):
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, self.repeating_panel_acciones_de_contencion.items, self.label_cantidad_actividades)
     self.eliminar_renglon_repeating_panel(
         mensaje_confirmacion = f"¿Confirmas que deseas eliminar la actividad {referencia} de la lista de acciones de contención?",
         repeating_panel = self.repeating_panel_acciones_de_contencion,
@@ -532,6 +544,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.text_box_inventario.focus()
 
   def eliminar_inventario_click(self, referencia, **event_args):
+    self.actualizar_repeating_panel(self.repeating_panel_inventarios, self.repeating_panel_inventarios.items, self.label_cantidad_inventarios)
     self.eliminar_renglon_repeating_panel(
         mensaje_confirmacion = f"¿Confirmas que deseas eliminar el registro {referencia} de la lista de inventarios?",
         repeating_panel = self.repeating_panel_inventarios,
@@ -610,6 +623,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       marca_de_tiempo = datetime.now()
     )
     self.registro_8d_etapa01['registro_principal'] = False
+    self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)
     Notification("Se han guardado correctamente los cambios aplicados a este registro 8D.",title="ALMACENAMIENTO EXITOSO", style="success").show()
 
 
