@@ -114,7 +114,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
       
-      #alert(registro_alerta)
+      self.label_ref_lote.text = registro_alerta['lote']
       self.label_ref_folio.text = registro_alerta['folio']
       self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
       self.label_ref_cantidad.text = registro_alerta['cantidad']
@@ -126,10 +126,12 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         areas_involucradas += area +", "
       self.label_ref_areas.text = areas_involucradas[0:-2]
       self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
-
+      self.text_area_ref_defecto.text = registro_alerta['descripcion_problema']
+      self.label_ref_tipo_reporte.text = registro_alerta['clasificacion_alerta'][5:]
       folder_alerta = app_files.registros_alertas.get(str(registro_alerta['id_registro_alerta'])).get(registro_alerta['nombre_registro'])
       self.image_evidencia_1.source = folder_alerta.get(registro_alerta['condicion_rechazada_1'])
-      self.image_evidencia_2.source = folder_alerta.get(registro_alerta['condicion_rechazada_2'])
+      if registro_alerta['condicion_rechazada_2'] != None:
+        self.image_evidencia_2.source = folder_alerta.get(registro_alerta['condicion_rechazada_2'])
       
       self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.ultimo_registro_8d['id_reporte_8d'],registro_principal=True)
       items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
