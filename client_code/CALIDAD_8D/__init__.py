@@ -86,19 +86,29 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         )
         registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
         nuevo_registro_alerta = dict(registro_alerta).copy()
-        alert(nuevo_registro_alerta)
+        #alert(nuevo_registro_alerta)
         #nuevo_registro_alerta['partida'] = max(sorted([r['partida'] for r in list(app_tables.alertas_calidad_registros.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1,
         nuevo_registro_alerta['cambios_realizados'] = "Generación de reporte 8D."
         nuevo_registro_alerta['fecha_hora_creacion'] = datetime.now()
         nuevo_registro_alerta['registro_principal'] = True
         nuevo_registro_alerta['usuario'] = self.usuario_erp
         nuevo_registro_alerta['status_form_8d'] = True
-        alert(nuevo_registro_alerta)
+        #alert(nuevo_registro_alerta)
         app_tables.alertas_calidad_registros.add_row(**nuevo_registro_alerta)
-        alert("Sí pude registrar en alertas_calidad_registros.add_row()")
+        #alert("Sí pude registrar en alertas_calidad_registros.add_row()")
         registro_alerta.update(registro_principal=False)
         
+        app_tables.calidad_8d_registros.add_row(
+          id_reporte_8d=id_reporte_8d,
+          registro_principal=True,
+          cambios_realizados="Generación de 8D",
+          usuario_que_registra=self.usuario_erp,
+          marca_de_tiempo=datetime.now()
+        )
+        self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
+      
+      alert(registro_alerta)
       self.label_ref_folio.text = registro_alerta['folio']
       self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
       self.label_ref_cantidad.text = registro_alerta['cantidad']
@@ -127,14 +137,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         {"accion": "Despejar el almacén quitando las cosas viejas.", "responsable": "El Gera","fecha_planeada": "2023-04-18","fecha_alcanzada": "Pendiente"}
       ]
       """
-    if datos_en_formulario:
-      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
-      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
-      self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
-      self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
-      self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
-      
-      self.actualizar_lista_responsables()
+    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
+    self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
+    self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
+    
+    self.actualizar_lista_responsables()
     self.repeating_panel_aniadir_causa_raiz.items = [None]
 
 
