@@ -450,8 +450,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     dict_datos_nuevos = {
       "actividad": self.text_area_actividad.text,
       "responsable": self.drop_down_responsable.selected_value,
-      "fecha_planeada": self.date_picker_fecha_planeada.date,
-      "fecha_alcanzada": self.date_picker_fecha_alcanzada.date if self.date_picker_fecha_alcanzada.date != None else "Pendiente"
+      "fecha_planeada": f"{self.date_picker_fecha_planeada.date}",
+      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada.date}" if self.date_picker_fecha_alcanzada.date != None else "Pendiente"
     }
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_de_contencion, dict_datos_nuevos)
     self.button_cancelar_cambios_actividad_click()
@@ -581,7 +581,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def button_8D_1_guardar_progreso_click(self, **event_args):
     lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
     lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
-    lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
+    #lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
     alert(lista_actual_acciones_de_contencion)
     lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
     cambios_realizados = ""
