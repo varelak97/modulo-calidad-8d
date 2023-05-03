@@ -108,7 +108,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
       
-      alert(registro_alerta)
+      #alert(registro_alerta)
       self.label_ref_folio.text = registro_alerta['folio']
       self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
       self.label_ref_cantidad.text = registro_alerta['cantidad']
@@ -186,7 +186,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def remover_llave_partida(self, items):
     if items != [] and items != None:
       for i in range(len(items)):
-        del items[i]['partida']
+        if 'partida' in items[i].keys():
+          del items[i]['partida']
       return items
     else:
       return []
@@ -195,6 +196,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     confirmacion = self.solicitar_confirmacion(mensaje_confirmacion)
     if confirmacion:
       items_iniciales = list(repeating_panel.items)
+      #aqupi hay que ponerle partidas#
       items = list(filter(lambda d:d['partida'] != partida, items_iniciales)) #¿Validar por puro nombre o también por depto?
       self.actualizar_repeating_panel(repeating_panel, items, label_cantidad_registros)
 
@@ -231,7 +233,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       palabra_nueva = 'AÑADIR'
     label_encabezado.text = str(label_encabezado.text).replace(palabra_anterior, palabra_nueva)
 
-  def guardar_modificacion_en_repeating_panel(self, repeating_panel, dicc_datos_nuevos):
+  def guardar_modificacion_en_repeating_panel(self, repeating_panel, dicc_datos_nuevos, label):
     renglon_de_interes = None
     renglones = repeating_panel.get_components()
     for renglon in renglones:
@@ -243,7 +245,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     dicc_datos_viejos = items[i - 1].copy()
     for llave in dicc_datos_nuevos.keys():
       items[i - 1][llave] = dicc_datos_nuevos[llave]
-    repeating_panel.items = items
+    self.actualizar_repeating_panel(repeating_panel, items, label)
     return dicc_datos_viejos
 
   def cancelar_modificacion_en_repeating_panel(self, repeating_panel, card_formulario, label_encabezado_formulario, componentes_del_formulario, button_agregar, column_panel_guardar_cambios):
@@ -347,7 +349,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "nombre_integrante": self.text_box_integrante.text,
       "departamento": self.drop_down_departamento.selected_value
     }
-    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos)
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos, self.label_cantidad_integrantes)
+    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, self.repeating_panel_equipo_de_trabajo.items, self.label_cantidad_integrantes)
     items = list(self.repeating_panel_acciones_de_contencion.items)
     for item in items:
       if item['responsable'] == dict_datos_anteriores['nombre_integrante']:
@@ -453,7 +456,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "fecha_planeada": f"{self.date_picker_fecha_planeada.date}",
       "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada.date}" if self.date_picker_fecha_alcanzada.date != None else "Pendiente"
     }
-    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_de_contencion, dict_datos_nuevos)
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_de_contencion, dict_datos_nuevos, self.label_cantidad_actividades)
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, self.repeating_panel_acciones_de_contencion.items, self.label_cantidad_actividades)
     self.button_cancelar_cambios_actividad_click()
 
   def button_cancelar_cambios_actividad_click(self, **event_args):
@@ -559,7 +563,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "accion": self.text_area_accion.text,
       "disposicion": self.text_box_inventario_disposicion.text
     }
-    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_inventarios, dict_datos_nuevos)
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_inventarios, dict_datos_nuevos, self.label_cantidad_inventarios)
     self.button_cancelar_cambios_inventario_click()
 
   def button_cancelar_cambios_inventario_click(self, **event_args):
@@ -582,7 +586,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
     lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
     #lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
-    alert(lista_actual_acciones_de_contencion)
+    #alert(lista_actual_acciones_de_contencion)
     lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
@@ -676,7 +680,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_accion_correctiva.date}" if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente"
       }
     )
-    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items, self.label_cantidad_acciones_correctivas)
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items, self.label_cantidad_actividades)
     self.text_area_accion_correctiva.text = ""
     self.drop_down_responsable_accion_correctiva.selected_value = None
     self.date_picker_fecha_planeada_accion_correctiva.date = None
@@ -713,12 +717,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     dict_datos_nuevos = {
       "accion": self.text_area_accion_correctiva.text,
       "responsable": self.drop_down_responsable_accion_correctiva.selected_value,
-      "fecha_planeada": self.date_picker_fecha_planeada_accion_correctiva.date,
-      "fecha_alcanzada": self.date_picker_fecha_alcanzada_accion_correctiva.date if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente"
+      "fecha_planeada": f"{self.date_picker_fecha_planeada_accion_correctiva.date}",
+      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_accion_correctiva.date}" if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente"
     }
-    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_correctivas, dict_datos_nuevos)
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_correctivas, dict_datos_nuevos,self.label_cantidad_acciones_correctivas)
+    
     self.button_cancelar_cambios_accion_correctiva_click()
-
+    
   def button_cancelar_cambios_accion_correctiva_click(self, **event_args):
     self.cancelar_modificacion_en_repeating_panel(
       self.repeating_panel_acciones_correctivas,
