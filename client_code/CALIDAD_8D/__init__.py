@@ -138,24 +138,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
       items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
       items_causa_raiz = [] if self.registro_8d_etapa01['analisis_5_porques'] == None else self.registro_8d_etapa01['analisis_5_porques']
-      """
-          {"partida": 1, "sintoma": "Síntoma 01", "porque_1": "Porque sí", "porque_2": "Porque no", "porque_3": "Por si acaso", "porque_4": "Bueno, no sé...", "porque_5": "Así mero.","acciones": "Acción 1\nAcción 2","resultado": "No, pues no supe."},
-          {"partida": 2, "sintoma": "Síntoma AB", "porque_1": "Porque no", "porque_2": "Porque puede ser", "porque_3": "Por si llega a pasar", "porque_4": "Bueno, pues, ya así.", "porque_5": "","acciones": "Ninguna Acción","resultado": "La culpa es de López Obrador"},
-          {"partida": 3, "sintoma": "Síntoma 2C", "porque_1": "Por si acaso", "porque_2": "Porque es probable", "porque_3": "", "porque_4": "", "porque_5": "","acciones": "Abril la crema.\nHecharle a los tacos.","resultado": "Taquitos dorados deli, deli."}
-        ]
-      """
       items_acciones_correctivas = [] if self.registro_8d_etapa01['acciones_correctivas'] == None else self.registro_8d_etapa01['analisis_5_porques']
-      """
-        {"accion": "Limpiar el área de trabajo.", "responsable": "Federeico","fecha_planeada": "2023-04-20","fecha_alcanzada": "Pendiente"},
-        {"accion": "Despejar el almacén quitando las cosas viejas.", "responsable": "El Gera","fecha_planeada": "2023-04-18","fecha_alcanzada": "Pendiente"}
-      ]
-      """
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
     self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
     self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
-    
+    self.text_area_causa_raiz.text = self.registro_8d_etapa01['causa_raiz'] if self.registro_8d_etapa01['causa_raiz'] not in ("",None) else ""
     self.actualizar_lista_responsables()
     self.repeating_panel_aniadir_causa_raiz.items = [None]
 
@@ -339,9 +328,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
   def editar_integrante_click(self, referencias, **event_args):
     confirmacion = True
-    integrante_es_responsable = self.evaluar_integrante_como_responsable_de_accion_de_contencion(referencias[1])
+    integrante_es_responsable = self.evaluar_integrante_como_responsable(referencias[1])
     if integrante_es_responsable:
-      confirmacion = self.solicitar_confirmacion(f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?")
+      confirmacion = self.solicitar_confirmacion(f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en el \"PASO 3\" y/o \"PASO 5\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?")
     if confirmacion:
       self.editar_renglon_repeating_panel(
         repeating_panel = self.repeating_panel_equipo_de_trabajo,
@@ -395,8 +384,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.button_agregar_integrante_equipo_de_trabajo.enabled = False
     self.button_guardar_cambios_integrante.enabled = self.button_agregar_integrante_equipo_de_trabajo.enabled
 
-  def evaluar_integrante_como_responsable_de_accion_de_contencion(self, integrante):
+  def evaluar_integrante_como_responsable(self, integrante):
     lista_integrantes_con_actividades_asignadas = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
+    lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_acciones_correctivas.items)])
     return True if integrante in lista_integrantes_con_actividades_asignadas else False
 
 
@@ -603,6 +593,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     #lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
     #alert(lista_actual_acciones_de_contencion)
     lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
+    lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
+    lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
+    
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
       cambios_realizados += "•Equipo de trabajo.\n"
@@ -610,6 +603,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       cambios_realizados += "•Acciones de contención.\n"
     if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
       cambios_realizados += "•Inventarios.\n"
+    if self.text_area_causa_raiz.text != self.registro_8d_etapa01['causa_raiz']:
+      cambios_realizados += "•Causa Raíz.\n"
+    if lista_actual_5_porques != self.registro_8d_etapa01['analisis_5_porques']:
+      cambios_realizados += "•Análisis 5 Porqué.\n"
+    if lista_actual_acciones_correctivas != self.registro_8d_etapa01['acciones_correctivas']:
+      cambios_realizados += "•Acciones Correctivas.\n"
+    
     if len(cambios_realizados) > 0:
       cambios_realizados = "Actualización en:" + cambios_realizados[0:-2]
     else:
@@ -620,6 +620,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       equipo_de_trabajo = lista_actual_equipo_de_trabajo,
       acciones_de_contencion = lista_actual_acciones_de_contencion,
       inventarios = lista_actual_inventarios,
+      analisis_5_porques = lista_actual_5_porques,
+      causa_raiz=self.text_area_causa_raiz.text,
+      acciones_correctivas=lista_actual_acciones_correctivas,
       cambios_realizados = cambios_realizados,
       usuario_que_registra = str(self.usuario_erp),
       marca_de_tiempo = datetime.now()
