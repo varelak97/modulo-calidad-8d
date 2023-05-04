@@ -170,7 +170,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_drop_downs_responsables = []
     else:
       placeholder_drop_downs_responsables = "-- ELEGIR RESPONSABLE --"
-      items_drop_downs_responsables = [r['nombre_integrante'] for r in list(self.repeating_panel_equipo_de_trabajo.items)]
+      items_drop_downs_responsables = sorted([r['nombre_integrante'] for r in list(self.repeating_panel_equipo_de_trabajo.items)])
       
     for drop_down in lista_drop_downs_responsables:
       drop_down.placeholder = placeholder_drop_downs_responsables
@@ -369,12 +369,19 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     }
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, self.repeating_panel_equipo_de_trabajo.items, self.label_cantidad_integrantes)
-    items = list(self.repeating_panel_acciones_de_contencion.items)
-    for item in items:
-      if item['responsable'] == dict_datos_anteriores['nombre_integrante']:
-        item['responsable'] = self.text_box_integrante.text
     self.actualizar_lista_responsables()
-    self.repeating_panel_acciones_de_contencion.items = items
+    lista_repeating_panels_responsables = [
+      self.repeating_panel_acciones_de_contencion,
+      self.repeating_panel_acciones_correctivas,
+      self.repeating_panel_eficacia_acciones,
+      self.repeating_panel_prevencion_recurrencia
+    ]
+    for repeating_panel in lista_repeating_panels_responsables:
+      items = list(repeating_panel.items)
+      for i in range(len(items)):
+        if items[i]['responsable'] == dict_datos_anteriores['nombre_integrante']:
+          items[i]['responsable'] = self.text_box_integrante.text
+      repeating_panel.items = items
     self.button_cancelar_cambios_integrante_click()
 
   def button_cancelar_cambios_integrante_click(self, **event_args):
@@ -636,7 +643,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
     
     if len(cambios_realizados) > 0:
-      cambios_realizados = "Actualización en:" + cambios_realizados[0:-2]
+      cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
     else:
       cambios_realizados = "Sin cambios."
     nuevo_registro = app_tables.calidad_8d_registros.add_row(

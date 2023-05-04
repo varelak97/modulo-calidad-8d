@@ -1962,6 +1962,89 @@ components:
           col_widths: {}
           grid_position: AZLAGI,ODOHDT
           full_width_row: true
+    - type: ColumnPanel
+      properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+        spacing_below: small, background: ''}
+      name: column_panel_formulario_8d_evidencias
+      layout_properties: {grid_position: 'TGQTEI,RSUGOB', full_width_row: true}
+      components:
+      - type: Label
+        properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
+          visible: true, text: SECCIÓN DE EVIDENCIAS, font_size: null, font: '', spacing_above: small,
+          icon_align: left, spacing_below: small, italic: false, background: 'theme:Green',
+          bold: true, underline: false, icon: ''}
+        name: label_paso_7_copy
+        layout_properties:
+          col_widths: {}
+          grid_position: DEFNFP,BMGUTX
+          full_width_row: true
+      - type: ColumnPanel
+        properties: {role: card, col_widths: '{}'}
+        name: card_1
+        layout_properties: {grid_position: 'XYTDDG,VRTBQD'}
+        components:
+        - type: FileLoader
+          properties:
+            role: primary-color
+            show_state: true
+            align: center
+            tooltip: ''
+            border: ''
+            file_types: null
+            enabled: true
+            files: []
+            foreground: ''
+            visible: true
+            text: Subir Evidencia
+            font_size: null
+            font: ''
+            spacing_above: small
+            icon_align: left
+            spacing_below: small
+            italic: false
+            file: null
+            background: ''
+            bold: false
+            underline: false
+            multiple: false
+            icon: fa:upload
+          name: file_loader_evidencias
+          layout_properties: {grid_position: 'OVQMAR,JGCZFM'}
+        - type: FlowPanel
+          properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+            foreground: '', visible: true, spacing_above: small, spacing_below: small,
+            background: ''}
+          name: flow_panel_evidencias
+          layout_properties: {grid_position: 'FWWSTY,UZBLDT'}
+          components:
+          - type: DataGrid
+            properties:
+              role: null
+              columns:
+              - {id: ANNZDE, title: Pt, data_key: partida, $$hashKey: 'object:287722',
+                width: '50'}
+              - {id: NHMDFD, title: Evidencia, data_key: evidencia, $$hashKey: 'object:287723'}
+              - {id: XBDXHZ, title: '', data_key: '', $$hashKey: 'object:287724',
+                width: '50'}
+              auto_header: true
+              tooltip: ''
+              border: ''
+              foreground: ''
+              rows_per_page: 10
+              visible: true
+              wrap_on: never
+              show_page_controls: true
+              spacing_above: small
+              spacing_below: small
+              background: ''
+            name: data_grid_evidencias
+            layout_properties: {width: 526.594}
+            components:
+            - type: RepeatingPanel
+              properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate9}
+              name: repeating_panel_evidencias
+              layout_properties: {}
 - type: FlowPanel
   properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
     foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
