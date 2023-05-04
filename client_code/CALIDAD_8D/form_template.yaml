@@ -1763,7 +1763,8 @@ components:
               italic: false, background: '', bold: false, underline: false}
             name: text_area_prevencion_recurrencia
             layout_properties: {width: 402, grid_position: 'IGEJQW,CJRIMF'}
-            event_bindings: {lost_focus: text_area_accion_correctiva_lost_focus, change: text_area_accion_correctiva_change}
+            event_bindings: {lost_focus: text_area_prevencion_recurrencia_lost_focus,
+              change: text_area_prevencion_recurrencia_change}
         - type: ColumnPanel
           properties: {col_widths: '{}'}
           name: column_panel_responsable_prevencion_recurrencia
@@ -1798,7 +1799,7 @@ components:
               include_placeholder: true
             name: drop_down_responsable_prevencion_recurrencia
             layout_properties: {grid_position: 'BMMDBL,KLEJBX'}
-            event_bindings: {change: drop_down_responsable_accion_correctiva_change}
+            event_bindings: {change: drop_down_responsable_prevencion_recurrencia_change}
         - type: ColumnPanel
           properties: {col_widths: '{}'}
           name: column_panel_fecha_planeada_prevencion_recurrencia
@@ -1826,7 +1827,7 @@ components:
                 underline: false, format: '%d-%m-%Y'}
               name: date_picker_fecha_planeada_prevencion_recurrencia
               layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
-              event_bindings: {change: date_picker_fecha_planeada_accion_correctiva_change}
+              event_bindings: {change: date_picker_fecha_planeada_prevencion_recurrencia_change}
         - type: ColumnPanel
           properties: {col_widths: '{}'}
           name: column_panel_fecha_alcanzada_prevencion_recurrencia
@@ -1854,7 +1855,7 @@ components:
                 underline: false, format: '%d-%m-%Y'}
               name: date_picker_fecha_alcanzada_prevencion_recurrencia
               layout_properties: {grid_position: 'VCVQDO,KDRLWU'}
-              event_bindings: {change: date_picker_fecha_alcanzada_accion_correctiva_change}
+              event_bindings: {change: date_picker_fecha_alcanzada_prevencion_recurrencia_change}
         - type: Button
           properties: {role: primary-color, align: center, tooltip: '', border: '',
             enabled: false, foreground: '', visible: true, text: AÑADIR, font_size: null,
@@ -1862,7 +1863,7 @@ components:
             italic: false, background: '', bold: false, underline: false, icon: 'fa:plus'}
           name: button_agregar_prevencion_recurrencia
           layout_properties: {slot: footer, grid_position: 'NQCTSJ,SBRIJP'}
-          event_bindings: {click: button_agregar_accion_correctiva_click}
+          event_bindings: {click: button_agregar_prevencion_recurrencia_click}
         - type: ColumnPanel
           properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
             wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -1879,7 +1880,7 @@ components:
               italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
             name: button_guardar_cambios_prevencion_recurrencia
             layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
-            event_bindings: {click: button_guardar_cambios_accion_correctiva_click}
+            event_bindings: {click: button_guardar_cambios_prevencion_recurrencia_click}
           - type: Button
             properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
               foreground: '', visible: true, text: CANCELAR, font_size: null, font: '',
@@ -1887,7 +1888,7 @@ components:
               background: 'theme:White', bold: false, underline: false, icon: 'fa:times'}
             name: button_cancelar_cambios_prevencion_recurrencia
             layout_properties: {grid_position: 'SJOXBE,VXAPDI'}
-            event_bindings: {click: button_cancelar_cambios_accion_correctiva_click}
+            event_bindings: {click: button_cancelar_cambios_prevencion_recurrencia_click}
       - type: ColumnPanel
         properties: {role: card, col_widths: '{}'}
         name: card_data_grid_paso_7
@@ -1951,7 +1952,7 @@ components:
           components:
           - type: RepeatingPanel
             properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate8}
-            name: repeating_panel_prevencion_recurrencias
+            name: repeating_panel_prevencion_recurrencia
             layout_properties: {}
       - type: Spacer
         properties: {visible: true, spacing_above: small, spacing_below: small, height: 32,

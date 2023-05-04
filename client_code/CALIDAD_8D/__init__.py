@@ -34,8 +34,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
     self.set_event_handler('x-eliminar_validacion_eficacia_click', self.eliminar_eficacia_acciones_click)
     self.set_event_handler('x-editar_validacion_eficacia_click', self.editar_eficacia_acciones_click)
-    #self.set_event_handler('x-eliminar_prevencion_recurrencia_click', self.eliminar_prevencion_recurrencia_click)
-    #self.set_event_handler('x-editar_prevencion_recurrencia_click', self.editar_prevencion_recurrencia_click)
+    self.set_event_handler('x-eliminar_prevencion_recurrencia_click', self.eliminar_prevencion_recurrencia_click)
+    self.set_event_handler('x-editar_prevencion_recurrencia_click', self.editar_prevencion_recurrencia_click)
     
     
     if id_alerta == None:
@@ -150,7 +150,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.text_area_causa_raiz.text = self.registro_8d_etapa01['causa_raiz'] if self.registro_8d_etapa01['causa_raiz'] not in ("",None) else ""
     self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
     self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items_validacion_eficacia, self.label_cantidad_eficacia_acciones)
-    self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencias, items_prevencion_recurrencia, self.label_cantidad_prevencion_recurrencia)
+    self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencia, items_prevencion_recurrencia, self.label_cantidad_prevencion_recurrencia)
     self.actualizar_lista_responsables()
     self.repeating_panel_aniadir_causa_raiz.items = [None]
 
@@ -404,7 +404,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     lista_integrantes_con_actividades_asignadas = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
     lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_acciones_correctivas.items)])
     lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_eficacia_acciones.items)])
-    lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_prevencion_recurrencias.items)])
+    lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_prevencion_recurrencia.items)])
     return True if integrante in lista_integrantes_con_actividades_asignadas else False
 
 
@@ -615,7 +615,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
     lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
     lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
-    lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencias.items))
+    lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencia.items))
     
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
@@ -893,3 +893,101 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     else:
       self.button_agregar_eficacia_acciones.enabled = False
     self.button_guardar_cambios_eficacia_acciones.enabled = self.button_agregar_eficacia_acciones.enabled
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 7 -------
+  #-------------------------** INICIO **------------------------------------
+  def text_area_prevencion_recurrencia_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_area_prevencion_recurrencia, False)
+
+  def text_area_prevencion_recurrencia_change(self, **event_args):
+    self.evaluar_boton_aniadir_prevencion_recurrencia()
+
+  def drop_down_responsable_prevencion_recurrencia_change(self, **event_args):
+    self.evaluar_boton_aniadir_prevencion_recurrencia()
+
+  def date_picker_fecha_planeada_prevencion_recurrencia_change(self, **event_args):
+    self.date_picker_fecha_planeada_prevencion_recurrencia.date = self.date_picker_fecha_planeada_prevencion_recurrencia.date
+    self.evaluar_boton_aniadir_prevencion_recurrencia()
+
+  def date_picker_fecha_alcanzada_prevencion_recurrencia_change(self, **event_args):
+    self.date_picker_fecha_alcanzada_prevencion_recurrencia.date = self.date_picker_fecha_alcanzada_prevencion_recurrencia.date
+    self.evaluar_boton_aniadir_prevencion_recurrencia()
+
+  def button_agregar_prevencion_recurrencia_click(self, **event_args):
+    items = list(self.repeating_panel_prevencion_recurrencia.items)
+    items.append(
+      {
+        "accion": self.text_area_prevencion_recurrencia.text,
+        "responsable": self.drop_down_responsable_prevencion_recurrencia.selected_value,
+        "fecha_planeada": f"{self.date_picker_fecha_planeada_prevencion_recurrencia.date}",
+        "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_prevencion_recurrencia.date}" if self.date_picker_fecha_alcanzada_prevencion_recurrencia.date != None else "Pendiente"
+      }
+    )
+    self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencia, items, self.label_cantidad_prevencion_recurrencia)
+    self.text_area_prevencion_recurrencia.text = ""
+    self.drop_down_responsable_prevencion_recurrencia.selected_value = None
+    self.date_picker_fecha_planeada_prevencion_recurrencia.date = None
+    self.date_picker_fecha_alcanzada_prevencion_recurrencia.date = None
+    self.evaluar_boton_aniadir_prevencion_recurrencia()
+    self.text_area_prevencion_recurrencia.focus()
+
+  def eliminar_prevencion_recurrencia_click(self, referencia, **event_args):
+    self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencia, self.repeating_panel_prevencion_recurrencia.items, self.label_cantidad_prevencion_recurrencia)
+    self.eliminar_renglon_repeating_panel(
+        mensaje_confirmacion = f"¿Confirmas que deseas eliminar la entrada {referencia} de la lista de acciones de prevención de recurrencias?",
+        repeating_panel = self.repeating_panel_prevencion_recurrencia,
+        partida = referencia,
+        label_cantidad_registros = self.label_cantidad_prevencion_recurrencia
+      )
+
+  def editar_prevencion_recurrencia_click(self, referencia, **event_args):
+    self.editar_renglon_repeating_panel(
+      repeating_panel = self.repeating_panel_prevencion_recurrencia,
+      partida = referencia,
+      card_formulario = self.card_encabezado_formulario_prevencion_recurrencia,
+      label_encabezado_formulario = self.label_encabezado_formulario_prevencion_recurrencia,
+      componentes_formulario = [
+        [self.text_area_prevencion_recurrencia, "accion"],
+        [self.drop_down_responsable_prevencion_recurrencia, "responsable"],
+        [self.date_picker_fecha_planeada_prevencion_recurrencia, "fecha_planeada"],
+        [self.date_picker_fecha_alcanzada_prevencion_recurrencia, "fecha_alcanzada"]
+      ],
+      button_agregar = self.button_agregar_prevencion_recurrencia,
+      column_panel_guardar_cambios = self.column_panel_guardar_cambios_prevencion_recurrencia
+    )
+    self.evaluar_boton_aniadir_prevencion_recurrencia()
+
+  def button_guardar_cambios_prevencion_recurrencia_click(self, **event_args):
+    dict_datos_nuevos = {
+      "accion": self.text_area_prevencion_recurrencia.text,
+      "responsable": self.drop_down_responsable_prevencion_recurrencia.selected_value,
+      "fecha_planeada": f"{self.date_picker_fecha_planeada_prevencion_recurrencia.date}",
+      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_prevencion_recurrencia.date}" if self.date_picker_fecha_alcanzada_prevencion_recurrencia.date != None else "Pendiente"
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_prevencion_recurrencia, dict_datos_nuevos,self.label_cantidad_prevencion_recurrencia)
+    self.button_cancelar_cambios_prevencion_recurrencia_click()
+    
+  def button_cancelar_cambios_prevencion_recurrencia_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_prevencion_recurrencia,
+      self.card_encabezado_formulario_prevencion_recurrencia,
+      self.label_encabezado_formulario_prevencion_recurrencia,
+      [
+        self.text_area_prevencion_recurrencia,
+        self.drop_down_responsable_prevencion_recurrencia,
+        self.date_picker_fecha_planeada_prevencion_recurrencia,
+        self.date_picker_fecha_alcanzada_prevencion_recurrencia
+      ],
+      self.button_agregar_prevencion_recurrencia,
+      self.column_panel_guardar_cambios_prevencion_recurrencia
+    )
+    self.evaluar_boton_aniadir_prevencion_recurrencia()
+
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 7 ------------
+  #-------------------------** INICIO **------------------------------------
+  def evaluar_boton_aniadir_prevencion_recurrencia(self):
+    if len(self.text_area_prevencion_recurrencia.text) > 0 and self.drop_down_responsable_prevencion_recurrencia.selected_value != None and self.date_picker_fecha_planeada_prevencion_recurrencia.date != None:
+      self.button_agregar_prevencion_recurrencia.enabled = True
+    else:
+      self.button_agregar_prevencion_recurrencia.enabled = False
+    self.button_guardar_cambios_prevencion_recurrencia.enabled = self.button_agregar_prevencion_recurrencia.enabled
