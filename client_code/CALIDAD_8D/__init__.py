@@ -32,10 +32,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_causa_raiz_click', self.editar_causa_raiz_click)
     self.set_event_handler('x-eliminar_accion_correctiva_click', self.eliminar_accion_correctiva_click)
     self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
-    self.set_event_handler('x-eliminar_validacion_eficacia_click', self.eliminar_validacion_eficacia_click)
-    self.set_event_handler('x-editar_validacion_eficacia_click', self.editar_validacion_eficacia_click)
-    self.set_event_handler('x-eliminar_prevencion_recurrencia_click', self.eliminar_prevencion_recurrencia_click)
-    self.set_event_handler('x-editar_prevencion_recurrencia_click', self.editar_prevencion_recurrencia_click)
+    self.set_event_handler('x-eliminar_validacion_eficacia_click', self.eliminar_eficacia_acciones_click)
+    self.set_event_handler('x-editar_validacion_eficacia_click', self.editar_eficacia_acciones_click)
+    #self.set_event_handler('x-eliminar_prevencion_recurrencia_click', self.eliminar_prevencion_recurrencia_click)
+    #self.set_event_handler('x-editar_prevencion_recurrencia_click', self.editar_prevencion_recurrencia_click)
     
     
     if id_alerta == None:
@@ -147,8 +147,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
     self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
     self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
-    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
     self.text_area_causa_raiz.text = self.registro_8d_etapa01['causa_raiz'] if self.registro_8d_etapa01['causa_raiz'] not in ("",None) else ""
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
+    self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items_validacion_eficacia, self.label_cantidad_eficacia_acciones)
+    self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencias, items_prevencion_recurrencia, self.label_cantidad_prevencion_recurrencia)
     self.actualizar_lista_responsables()
     self.repeating_panel_aniadir_causa_raiz.items = [None]
 
@@ -168,7 +170,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_drop_downs_responsables = []
     else:
       placeholder_drop_downs_responsables = "-- ELEGIR RESPONSABLE --"
-      items_drop_downs_responsables = []
+      items_drop_downs_responsables = [r['nombre_integrante'] for r in list(self.repeating_panel_equipo_de_trabajo.items)]
       
     for drop_down in lista_drop_downs_responsables:
       drop_down.placeholder = placeholder_drop_downs_responsables
@@ -503,7 +505,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.button_agregar_accion_de_contencion.enabled = True
     else:
       self.button_agregar_accion_de_contencion.enabled = False
-
+    self.button_guardar_cambios_actividad.enabled = self.button_agregar_accion_de_contencion.enabled
+    
 
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 3B -------
   #-------------------------** INICIO **------------------------------------
@@ -612,7 +615,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
     lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
     lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
-    lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencias.items))
+    lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencias.items))
     
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
@@ -732,6 +735,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.text_area_accion_correctiva.focus()
 
   def eliminar_accion_correctiva_click(self, referencia, **event_args):
+    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, self.repeating_panel_acciones_correctivas.items, self.label_cantidad_acciones_correctivas)
     self.eliminar_renglon_repeating_panel(
         mensaje_confirmacion = f"¿Confirmas que deseas eliminar la entrada {referencia} de la lista de acciones correctivas?",
         repeating_panel = self.repeating_panel_acciones_correctivas,
@@ -764,7 +768,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_accion_correctiva.date}" if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente"
     }
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_correctivas, dict_datos_nuevos,self.label_cantidad_acciones_correctivas)
-    
     self.button_cancelar_cambios_accion_correctiva_click()
     
   def button_cancelar_cambios_accion_correctiva_click(self, **event_args):
@@ -783,10 +786,110 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     )
     self.evaluar_boton_aniadir_accion_correctiva()
 
-  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3A ------------
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 5 ------------
   #-------------------------** INICIO **------------------------------------
   def evaluar_boton_aniadir_accion_correctiva(self):
     if len(self.text_area_accion_correctiva.text) > 0 and self.drop_down_responsable_accion_correctiva.selected_value != None and self.date_picker_fecha_planeada_accion_correctiva.date != None:
       self.button_agregar_accion_correctiva.enabled = True
     else:
       self.button_agregar_accion_correctiva.enabled = False
+    self.button_guardar_cambios_accion_correctiva.enabled = self.button_agregar_accion_correctiva.enabled
+
+
+  #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 6 -------
+  #-------------------------** INICIO **------------------------------------
+  def text_area_eficacia_acciones_lost_focus(self, **event_args):
+    self.depurar_entrada_de_texto(self.text_area_eficacia_acciones, False)
+
+  def text_area_eficacia_acciones_change(self, **event_args):
+    self.evaluar_boton_aniadir_eficacia_acciones()
+
+  def drop_down_responsable_eficacia_acciones_change(self, **event_args):
+    self.evaluar_boton_aniadir_eficacia_acciones()
+
+  def date_picker_fecha_planeada_eficacia_acciones_change(self, **event_args):
+    self.date_picker_fecha_planeada_eficacia_acciones.date = self.date_picker_fecha_planeada_eficacia_acciones.date
+    self.evaluar_boton_aniadir_eficacia_acciones()
+
+  def date_picker_fecha_alcanzada_eficacia_acciones_change(self, **event_args):
+    self.date_picker_fecha_alcanzada_eficacia_acciones.date = self.date_picker_fecha_alcanzada_eficacia_acciones.date
+    self.evaluar_boton_aniadir_eficacia_acciones()
+
+  def button_agregar_eficacia_acciones_click(self, **event_args):
+    items = list(self.repeating_panel_eficacia_acciones.items)
+    items.append(
+      {
+        "actividad": self.text_area_eficacia_acciones.text,
+        "responsable": self.drop_down_responsable_eficacia_acciones.selected_value,
+        "fecha_planeada": f"{self.date_picker_fecha_planeada_eficacia_acciones.date}",
+        "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_eficacia_acciones.date}" if self.date_picker_fecha_alcanzada_eficacia_acciones.date != None else "Pendiente"
+      }
+    )
+    self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items, self.label_cantidad_eficacia_acciones)
+    self.text_area_eficacia_acciones.text = ""
+    self.drop_down_responsable_eficacia_acciones.selected_value = None
+    self.date_picker_fecha_planeada_eficacia_acciones.date = None
+    self.date_picker_fecha_alcanzada_eficacia_acciones.date = None
+    self.evaluar_boton_aniadir_eficacia_acciones()
+    self.text_area_eficacia_acciones.focus()
+
+  def eliminar_eficacia_acciones_click(self, referencia, **event_args):
+    self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, self.repeating_panel_eficacia_acciones.items, self.label_cantidad_eficacia_acciones)
+    self.eliminar_renglon_repeating_panel(
+        mensaje_confirmacion = f"¿Confirmas que deseas eliminar la entrada {referencia} de la lista de actividades de validación de eficacia de acciones correctivas?",
+        repeating_panel = self.repeating_panel_eficacia_acciones,
+        partida = referencia,
+        label_cantidad_registros = self.label_cantidad_eficacia_acciones
+      )
+
+  def editar_eficacia_acciones_click(self, referencia, **event_args):
+    self.editar_renglon_repeating_panel(
+      repeating_panel = self.repeating_panel_eficacia_acciones,
+      partida = referencia,
+      card_formulario = self.card_encabezado_formulario_eficacia_acciones,
+      label_encabezado_formulario = self.label_encabezado_formulario_eficacia_acciones,
+      componentes_formulario = [
+        [self.text_area_eficacia_acciones, "actividad"],
+        [self.drop_down_responsable_eficacia_acciones, "responsable"],
+        [self.date_picker_fecha_planeada_eficacia_acciones, "fecha_planeada"],
+        [self.date_picker_fecha_alcanzada_eficacia_acciones, "fecha_alcanzada"]
+      ],
+      button_agregar = self.button_agregar_eficacia_acciones,
+      column_panel_guardar_cambios = self.column_panel_guardar_cambios_eficacia_acciones
+    )
+    self.evaluar_boton_aniadir_eficacia_acciones()
+
+  def button_guardar_cambios_eficacia_acciones_click(self, **event_args):
+    dict_datos_nuevos = {
+      "actividad": self.text_area_eficacia_acciones.text,
+      "responsable": self.drop_down_responsable_eficacia_acciones.selected_value,
+      "fecha_planeada": f"{self.date_picker_fecha_planeada_eficacia_acciones.date}",
+      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_eficacia_acciones.date}" if self.date_picker_fecha_alcanzada_eficacia_acciones.date != None else "Pendiente"
+    }
+    dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_eficacia_acciones, dict_datos_nuevos,self.label_cantidad_eficacia_acciones)
+    self.button_cancelar_cambios_eficacia_acciones_click()
+    
+  def button_cancelar_cambios_eficacia_acciones_click(self, **event_args):
+    self.cancelar_modificacion_en_repeating_panel(
+      self.repeating_panel_eficacia_acciones,
+      self.card_encabezado_formulario_eficacia_acciones,
+      self.label_encabezado_formulario_eficacia_acciones,
+      [
+        self.text_area_eficacia_acciones,
+        self.drop_down_responsable_eficacia_acciones,
+        self.date_picker_fecha_planeada_eficacia_acciones,
+        self.date_picker_fecha_alcanzada_eficacia_acciones
+      ],
+      self.button_agregar_eficacia_acciones,
+      self.column_panel_guardar_cambios_eficacia_acciones
+    )
+    self.evaluar_boton_aniadir_eficacia_acciones()
+
+  #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 6 ------------
+  #-------------------------** INICIO **------------------------------------
+  def evaluar_boton_aniadir_eficacia_acciones(self):
+    if len(self.text_area_eficacia_acciones.text) > 0 and self.drop_down_responsable_eficacia_acciones.selected_value != None and self.date_picker_fecha_planeada_eficacia_acciones.date != None:
+      self.button_agregar_eficacia_acciones.enabled = True
+    else:
+      self.button_agregar_eficacia_acciones.enabled = False
+    self.button_guardar_cambios_eficacia_acciones.enabled = self.button_agregar_eficacia_acciones.enabled
