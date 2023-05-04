@@ -32,8 +32,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_causa_raiz_click', self.editar_causa_raiz_click)
     self.set_event_handler('x-eliminar_accion_correctiva_click', self.eliminar_accion_correctiva_click)
     self.set_event_handler('x-editar_accion_correctiva_click', self.editar_accion_correctiva_click)
-
-    #self.set_event_handler('x-partidas', self.actualizar_partidas)
+    self.set_event_handler('x-eliminar_validacion_eficacia_click', self.eliminar_validacion_eficacia_click)
+    self.set_event_handler('x-editar_validacion_eficacia_click', self.editar_validacion_eficacia_click)
+    self.set_event_handler('x-eliminar_prevencion_recurrencia_click', self.eliminar_prevencion_recurrencia_click)
+    self.set_event_handler('x-editar_prevencion_recurrencia_click', self.editar_prevencion_recurrencia_click)
     
     
     if id_alerta == None:
@@ -138,7 +140,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
       items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
       items_causa_raiz = [] if self.registro_8d_etapa01['analisis_5_porques'] == None else self.registro_8d_etapa01['analisis_5_porques']
-      items_acciones_correctivas = [] if self.registro_8d_etapa01['acciones_correctivas'] == None else self.registro_8d_etapa01['analisis_5_porques']
+      items_acciones_correctivas = [] if self.registro_8d_etapa01['acciones_correctivas'] == None else self.registro_8d_etapa01['acciones_correctivas']
+      items_validacion_eficacia = [] if self.registro_8d_etapa01['validacion_eficacia'] == None else self.registro_8d_etapa01['validacion_eficacia']
+      items_prevencion_recurrencia = [] if self.registro_8d_etapa01['prevencion_recurrencia'] == None else self.registro_8d_etapa01['prevencion_recurrencia']
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
     self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
@@ -152,13 +156,23 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
   def actualizar_lista_responsables(self):
+    lista_drop_downs_responsables = [
+      self.drop_down_responsable,
+      self.drop_down_responsable_accion_correctiva,
+      self.drop_down_responsable_eficacia_acciones,
+      self.drop_down_responsable_prevencion_recurrencia
+    ]
+
     if self.repeating_panel_equipo_de_trabajo.items == None or len(self.repeating_panel_equipo_de_trabajo.items) == 0:
-      self.drop_down_responsable.placeholder = "-- SIN INTEGRANTES --"
-      self.drop_down_responsable.items = []
+      placeholder_drop_downs_responsables = "-- SIN INTEGRANTES --"
+      items_drop_downs_responsables = []
     else:
-      self.drop_down_responsable.placeholder = "-- ELEGIR RESPONSABLE --"
-      self.drop_down_responsable.items = sorted([item['nombre_integrante'] for item in list(self.repeating_panel_equipo_de_trabajo.items)])
-    self.drop_down_responsable_accion_correctiva.items = self.drop_down_responsable.items
+      placeholder_drop_downs_responsables = "-- ELEGIR RESPONSABLE --"
+      items_drop_downs_responsables = []
+      
+    for drop_down in lista_drop_downs_responsables:
+      drop_down.placeholder = placeholder_drop_downs_responsables
+      drop_down.items = items_drop_downs_responsables
 
   
   def depurar_entrada_de_texto(self, componente, ban_mayusculas):
@@ -312,7 +326,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       responsables_acciones_de_contencion = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
     if referencias[1] in responsables_acciones_de_contencion:
       alert(
-        content=f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en la sección del \"PASO 3\".\nPara poder eliminar este integrante, primero asigna su(s) actividad(es) a alguien más.",
+        content=f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en otras secciones de este reporte.\nPara poder eliminar este integrante, primero asigna su(s) actividad(es) a alguien más.",
         title="ACCIÓN DENEGADA",
         large=True
       )
@@ -330,7 +344,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     confirmacion = True
     integrante_es_responsable = self.evaluar_integrante_como_responsable(referencias[1])
     if integrante_es_responsable:
-      confirmacion = self.solicitar_confirmacion(f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en el \"PASO 3\" y/o \"PASO 5\". Cualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?")
+      confirmacion = self.solicitar_confirmacion(f"El integrante {referencias[1]} ya tiene actividad(es) asignada(s) en otras secciones de este reporte.\nCualquier modificación que sufra el nombre del integrante se verá reflejada en dicha sección.\n\n¿Confirmas que deseas continuar con la edición de datos?")
     if confirmacion:
       self.editar_renglon_repeating_panel(
         repeating_panel = self.repeating_panel_equipo_de_trabajo,
@@ -387,6 +401,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def evaluar_integrante_como_responsable(self, integrante):
     lista_integrantes_con_actividades_asignadas = [item['responsable'] for item in list(self.repeating_panel_acciones_de_contencion.items)]
     lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_acciones_correctivas.items)])
+    lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_eficacia_acciones.items)])
+    lista_integrantes_con_actividades_asignadas.append([item['responsable'] for item in list(self.repeating_panel_prevencion_recurrencias.items)])
     return True if integrante in lista_integrantes_con_actividades_asignadas else False
 
 
@@ -595,6 +611,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
     lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
     lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
+    lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
+    lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencias.items))
     
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
@@ -603,12 +621,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       cambios_realizados += "•Acciones de contención.\n"
     if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
       cambios_realizados += "•Inventarios.\n"
-    if self.text_area_causa_raiz.text != self.registro_8d_etapa01['causa_raiz']:
-      cambios_realizados += "•Causa Raíz.\n"
     if lista_actual_5_porques != self.registro_8d_etapa01['analisis_5_porques']:
       cambios_realizados += "•Análisis 5 Porqué.\n"
+    if self.text_area_causa_raiz.text != self.registro_8d_etapa01['causa_raiz']:
+      cambios_realizados += "•Causa Raíz.\n"
     if lista_actual_acciones_correctivas != self.registro_8d_etapa01['acciones_correctivas']:
       cambios_realizados += "•Acciones Correctivas.\n"
+    if lista_actual_validacion_eficacia != self.registro_8d_etapa01['validacion_eficacia']:
+      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
+    if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
+      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
     
     if len(cambios_realizados) > 0:
       cambios_realizados = "Actualización en:" + cambios_realizados[0:-2]
@@ -623,6 +645,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       analisis_5_porques = lista_actual_5_porques,
       causa_raiz=self.text_area_causa_raiz.text,
       acciones_correctivas=lista_actual_acciones_correctivas,
+      validacion_eficacia=lista_actual_validacion_eficacia,
+      prevencion_recurrencia=lista_actual_prevencion_recurrencia,
       cambios_realizados = cambios_realizados,
       usuario_que_registra = str(self.usuario_erp),
       marca_de_tiempo = datetime.now()

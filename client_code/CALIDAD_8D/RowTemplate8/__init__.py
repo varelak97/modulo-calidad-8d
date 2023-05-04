@@ -12,3 +12,17 @@ class RowTemplate8(RowTemplate8Template):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+  
+  def link_eliminar_renglon_click(self, **event_args):
+    self.levantar_evento_en_padre("eliminar_renglon")
+  
+  def link_editar_renglon_click(self, **event_args):
+    self.levantar_evento_en_padre("editar_renglon")
+
+  def levantar_evento_en_padre(self, accion, **event_args):
+    componentes = self.get_components()
+    if accion == "eliminar_renglon":
+      evento = 'x-eliminar_prevencion_recurrencia_click'
+    elif accion == "editar_renglon":
+      evento = 'x-editar_prevencion_recurrencia_click'
+    self.parent.parent.parent.parent.parent.parent.parent.raise_event(evento, referencia=componentes[2].text)

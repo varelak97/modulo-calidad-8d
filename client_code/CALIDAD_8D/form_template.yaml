@@ -1495,9 +1495,9 @@ components:
           components:
           - type: Label
             properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
-              visible: true, text: ACTIVIDAD, font_size: null, font: '', spacing_above: small,
-              icon_align: left, spacing_below: none, italic: false, background: '',
-              bold: true, underline: false, icon: ''}
+              visible: true, text: ACTIVIDAD DE VALIDACIÓN, font_size: null, font: '',
+              spacing_above: small, icon_align: left, spacing_below: none, italic: false,
+              background: '', bold: true, underline: false, icon: ''}
             name: label_eficacia_acciones
             layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
           - type: TextArea
@@ -1757,7 +1757,7 @@ components:
             name: label_prevencion_recurrencia
             layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
           - type: TextArea
-            properties: {role: null, align: center, height: '60', tooltip: '', placeholder: Detalla aquí la actividad...,
+            properties: {role: null, align: center, height: '60', tooltip: '', placeholder: Detalla aquí la acción...,
               border: '', enabled: true, foreground: '', visible: true, text: '',
               font_size: null, auto_expand: true, font: '', spacing_above: none, spacing_below: small,
               italic: false, background: '', bold: false, underline: false}

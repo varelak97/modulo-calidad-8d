@@ -231,3 +231,9 @@ db_schema:
     - name: acciones_correctivas
       admin_ui: {order: 9.875, width: 200}
       type: simpleObject
+    - name: prevencion_recurrencia
+      admin_ui: {order: 12.6875, width: 200}
+      type: simpleObject
+    - name: validacion_eficacia
+      admin_ui: {order: 11.28125, width: 200}
+      type: simpleObject
