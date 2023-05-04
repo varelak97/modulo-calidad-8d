@@ -11,4 +11,10 @@ class RowTemplate9(RowTemplate9Template):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    # Any code you write here will run before the form opens.
+  def link_evidencia_click(self, **event_args):
+    self.parent.parent.parent.parent.parent.parent.parent.parent.raise_event('x-click_en_evidencia', partida = self.label_partida.text)
+
+  def link_eliminar_renglon_click(self, **event_args):
+    self.parent.parent.parent.parent.parent.parent.parent.parent.raise_event('x-eliminar_evidencia', partida = self.label_partida.text)
+
+

@@ -7,6 +7,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import string
 from datetime import datetime,date
+import anvil.media
 
 
 class CALIDAD_8D(CALIDAD_8DTemplate):
@@ -14,7 +15,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   abecedario = string.ascii_letters + 'ñÑ '
   ban_mal_integrante = False
   color_resaltado = "theme:Yellow"
-
+  files_evidencias = []
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
 
@@ -36,7 +37,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_validacion_eficacia_click', self.editar_eficacia_acciones_click)
     self.set_event_handler('x-eliminar_prevencion_recurrencia_click', self.eliminar_prevencion_recurrencia_click)
     self.set_event_handler('x-editar_prevencion_recurrencia_click', self.editar_prevencion_recurrencia_click)
-    
+    self.set_event_handler('x-click_en_evidencia', self.click_en_evidencia)
+    self.set_event_handler('x-eliminar_evidencia', self.eliminar_evidencia)
     
     if id_alerta == None:
       self.ultimo_registro_8d = None
@@ -143,6 +145,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_acciones_correctivas = [] if self.registro_8d_etapa01['acciones_correctivas'] == None else self.registro_8d_etapa01['acciones_correctivas']
       items_validacion_eficacia = [] if self.registro_8d_etapa01['validacion_eficacia'] == None else self.registro_8d_etapa01['validacion_eficacia']
       items_prevencion_recurrencia = [] if self.registro_8d_etapa01['prevencion_recurrencia'] == None else self.registro_8d_etapa01['prevencion_recurrencia']
+
+      self.repeating_panel_evidencias.items = []
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
     self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
@@ -199,7 +203,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     for i in range(len(items)):
       items[i]["partida"] = i + 1
     repeating_panel.items = items
-    label.text = len(items)
+    if label != None:
+      label.text = len(items)
 
   def remover_llave_partida(self, items):
     if items != [] and items != None:
@@ -998,3 +1003,38 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     else:
       self.button_agregar_prevencion_recurrencia.enabled = False
     self.button_guardar_cambios_prevencion_recurrencia.enabled = self.button_agregar_prevencion_recurrencia.enabled
+
+  def file_loader_evidencias_change(self, file, **event_args):
+    self.file_loader_evidencias.text = "Subir Archivo"
+    if len(self.file_loader_evidencias.files) > 0:
+      self.files_evidencias.append(self.file_loader_evidencias.file)
+      """
+      nombres_archivos = ""
+      for i in range(len(self.files_evidencias)):
+        nombres_archivos += "\n" + self.files_evidencias[i].name
+      alert(nombres_archivos)
+      """
+      items = list(self.repeating_panel_evidencias.items)
+      items.append(
+        {
+          "partida":len(items) + 1,
+          "evidencia":self.files_evidencias[-1].name,
+          "fecha":str(datetime.now())[0:19]
+        }
+      )
+      self.repeating_panel_evidencias.items = items
+
+  def click_en_evidencia(self, partida, **event_args):
+    anvil.media.download(self.files_evidencias[partida - 1])
+
+  def eliminar_evidencia(self, partida, **event_args):
+    self.actualizar_repeating_panel(self.repeating_panel_evidencias, self.repeating_panel_evidencias.items, self.label_cantidad_evidencias)
+    cantidad_inicial_items = int(self.label_cantidad_evidencias.text)
+    self.eliminar_renglon_repeating_panel(
+        mensaje_confirmacion = f"¿Confirmas que deseas eliminar el archivo {self.repeating_panel_evidencias[partida-1]['evidencia']} de la lista de evidencias?",
+        repeating_panel = self.repeating_panel_evidencias,
+        partida = partida,
+        label_cantidad_registros = self.label_cantidad_evidencias
+      )
+    if len(self.repeating_panel_evidencias.items) < cantidad_inicial_items:
+      del self.files_evidencias[partida - 1]

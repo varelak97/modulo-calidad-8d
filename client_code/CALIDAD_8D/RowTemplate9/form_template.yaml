@@ -7,6 +7,7 @@ components:
     background: '', bold: false, underline: false, icon: 'fa:times'}
   name: link_eliminar_renglon
   layout_properties: {column: XBDXHZ}
+  event_bindings: {click: link_eliminar_renglon_click}
 - type: Link
   properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
     visible: true, text: '', font_size: null, wrap_on: mobile, font: '', col_spacing: medium,
@@ -16,4 +17,11 @@ components:
   layout_properties: {column: NHMDFD}
   data_bindings:
   - {property: text, code: 'self.item[''evidencia'']'}
+  event_bindings: {click: link_evidencia_click}
+- type: Label
+  properties: {}
+  name: label_partida
+  layout_properties: {column: ANNZDE}
+  data_bindings:
+  - {property: text, code: 'self.item[''partida'']'}
 is_package: true
