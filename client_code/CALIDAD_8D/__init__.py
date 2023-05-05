@@ -1016,9 +1016,15 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
       cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
     ban_cambio_evidencias = lista_actual_evidencias != self.registro_8d_etapa01['evidencias']
+    id_folder_evidencias = self.registro_8d_etapa01['id_folder_evidencias']
     if ban_cambio_evidencias:
       cambios_realizados += "•Evidencias cargadas.\n"
-      #Aquí va subir evidencias
+      id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
+      nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
+      folder_id_alerta = app_files.registros_alertas.get(id_alerta)
+      folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
+      alert(folder_registro_alerta.folders())
+      if "8D" in 
     if len(cambios_realizados) > 0:
       cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
     else:
