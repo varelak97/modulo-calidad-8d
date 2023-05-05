@@ -997,7 +997,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
     lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
     lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencia.items))
-    lista_actual_evidencias = self.remover_llave_partida(list(self.repeating-panel_evidencias.items))
+    lista_actual_evidencias = self.remover_llave_partida(list(self.repeating_panel_evidencias.items))
     cambios_realizados = ""
     if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
       cambios_realizados += "•Equipo de trabajo.\n"
@@ -1023,8 +1023,15 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
       folder_id_alerta = app_files.registros_alertas.get(id_alerta)
       folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
-      alert(folder_registro_alerta.folders())
-      if "8D" in 
+      alert(folder_registro_alerta.folders)
+      if "8D" in folder_registro_alerta.folders:
+        folder_8D = folder_registro_alerta.get("Reporte 8D")
+      else:
+        folder_8D = folder_registro_alerta.create_folder("Reporte 8D")
+      id_folder_evidencias = id_folder_evidencias + 1 if id_folder_evidencias != None else 1
+      folder_evidencias = folder_8D.create_folder(str(id_folder_evidencias))
+      for file in self.files_evidencias:
+        folder_evidencias.create_file(file.name, file)
     if len(cambios_realizados) > 0:
       cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
     else:
@@ -1040,6 +1047,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       acciones_correctivas=lista_actual_acciones_correctivas,
       validacion_eficacia=lista_actual_validacion_eficacia,
       prevencion_recurrencia=lista_actual_prevencion_recurrencia,
+      evidencias=lista_actual_evidencias,
+      id_folder_evidencias=id_folder_evidencias,
       cambios_realizados = cambios_realizados,
       usuario_que_registra = str(self.usuario_erp),
       marca_de_tiempo = datetime.now()
