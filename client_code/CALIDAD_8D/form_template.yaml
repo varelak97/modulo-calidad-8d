@@ -2075,27 +2075,50 @@ components:
               properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate9}
               name: repeating_panel_evidencias
               layout_properties: {}
-- type: FlowPanel
-  properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
-    foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
-  name: flow_panel_botones_8D_1_
-  layout_properties:
-    col_widths: {}
-    grid_position: WVIHID,HCKNBK
-  components:
-  - type: Button
-    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
-      foreground: 'theme:White', visible: true, text: Enviar a validación, font_size: null,
-      font: '', spacing_above: small, icon_align: right, spacing_below: small, italic: false,
-      background: 'theme:Green', bold: true, underline: false, icon: 'fa:arrow-circle-right'}
-    name: button_8D_1_validar
-    layout_properties: {}
-- type: Button
-  properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
-    foreground: '', visible: true, text: Guardar Progreso, font_size: null, font: '',
-    spacing_above: small, icon_align: left, spacing_below: small, italic: false, background: '',
-    bold: true, underline: false, icon: 'fa:floppy-o'}
-  name: button_8D_1_guardar_progreso
-  layout_properties: {grid_position: 'SULEXW,DVFKJQ'}
-  event_bindings: {click: button_8D_1_guardar_progreso_click}
+  - type: FlowPanel
+    properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+      foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+    name: flow_panel_botones_8D_creador
+    layout_properties:
+      col_widths: {}
+      grid_position: WXQBUF,JGYUTT
+    components:
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Guardar Progreso, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: true, underline: false, icon: 'fa:floppy-o'}
+      name: button_8D_1_guardar_progreso
+      layout_properties: {grid_position: 'HMYRDN,BCLHVS'}
+      event_bindings: {click: button_8D_1_guardar_progreso_click}
+    - type: Button
+      properties: {role: secondary-color, align: center, tooltip: '', border: '',
+        enabled: true, foreground: 'theme:White', visible: true, text: Enviar a validación,
+        font_size: null, font: '', spacing_above: small, icon_align: right, spacing_below: small,
+        italic: false, background: 'theme:Green', bold: true, underline: false, icon: 'fa:arrow-circle-right'}
+      name: button_8D_1_validar
+      layout_properties: {grid_position: 'GPKUXU,QGCCZA'}
+  - type: FlowPanel
+    properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+      foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+    name: flow_panel_botones_8D_creador_copy
+    layout_properties:
+      col_widths: {}
+      grid_position: EYEHAZ,IISXMT
+    components:
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Guardar Progreso, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: true, underline: false, icon: 'fa:floppy-o'}
+      name: button_8D_1_aceptar_reporte
+      layout_properties: {grid_position: 'HMYRDN,BCLHVS'}
+      event_bindings: {click: button_8D_1_guardar_progreso_click}
+    - type: Button
+      properties: {role: secondary-color, align: center, tooltip: '', border: '',
+        enabled: true, foreground: 'theme:White', visible: true, text: Enviar a validación,
+        font_size: null, font: '', spacing_above: small, icon_align: right, spacing_below: small,
+        italic: false, background: 'theme:Green', bold: true, underline: false, icon: 'fa:arrow-circle-right'}
+      name: button_8D_1_validar_copy
+      layout_properties: {grid_position: 'GPKUXU,QGCCZA'}
 is_package: true
