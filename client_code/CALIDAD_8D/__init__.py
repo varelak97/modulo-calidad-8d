@@ -138,6 +138,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.image_evidencia_2.source = folder_alerta.get(registro_alerta['condicion_rechazada_2'])
       
       self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.ultimo_registro_8d['id_reporte_8d'],registro_principal=True)
+      
       items_equipo_de_trabajo = [] if self.registro_8d_etapa01['equipo_de_trabajo'] == None else self.registro_8d_etapa01['equipo_de_trabajo']
       items_acciones_de_contencion = [] if self.registro_8d_etapa01['acciones_de_contencion'] == None else self.registro_8d_etapa01['acciones_de_contencion']
       items_inventarios = [] if self.registro_8d_etapa01['inventarios'] == None else self.registro_8d_etapa01['inventarios']
@@ -145,8 +146,22 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_acciones_correctivas = [] if self.registro_8d_etapa01['acciones_correctivas'] == None else self.registro_8d_etapa01['acciones_correctivas']
       items_validacion_eficacia = [] if self.registro_8d_etapa01['validacion_eficacia'] == None else self.registro_8d_etapa01['validacion_eficacia']
       items_prevencion_recurrencia = [] if self.registro_8d_etapa01['prevencion_recurrencia'] == None else self.registro_8d_etapa01['prevencion_recurrencia']
-
-      self.repeating_panel_evidencias.items = []
+      id_folder_evidencias = self.registro_8d_etapa01[str('id_folder_evidencias')]
+      items_evidencias = [] if self.registro_8d_etapa01['evidencias'] == None else self.registro_8d_etapa01['evidencias']
+      if len(items_evidencias) > 0:
+        id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
+        nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
+        folder_id_alerta = app_files.registros_alertas.get(str(id_alerta))
+        folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
+        folder_8D = folder_registro_alerta.get("Reporte 8D")
+        folder_id_evidencia = folder_8D.get(str(id_folder_evidencias))
+        files = [] if folder_id_evidencia == None else folder_id_evidencia.files
+        self.files_evidencias = []
+        for item in self.registro_8d_etapa01['evidencias']:
+          for file in files:
+            if file.name == item['evidencia']:
+              self.files_evidencias.append(file)
+              
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
     self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
@@ -155,9 +170,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
     self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items_validacion_eficacia, self.label_cantidad_eficacia_acciones)
     self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencia, items_prevencion_recurrencia, self.label_cantidad_prevencion_recurrencia)
+    self.actualizar_repeating_panel(self.repeating_panel_evidencias, items_evidencias, self.label_cantidad_evidencias)
     self.actualizar_lista_responsables()
     self.repeating_panel_aniadir_causa_raiz.items = [None]
-
+    alert(self.files_evidencias)
 
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
@@ -1024,7 +1040,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       folder_id_alerta = app_files.registros_alertas.get(id_alerta)
       folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
       alert(folder_registro_alerta.folders)
-      if "8D" in folder_registro_alerta.folders:
+      if "Reporte 8D" in folder_registro_alerta.folders:
         folder_8D = folder_registro_alerta.get("Reporte 8D")
       else:
         folder_8D = folder_registro_alerta.create_folder("Reporte 8D")
