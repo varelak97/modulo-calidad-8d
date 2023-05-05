@@ -618,59 +618,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     )
     self.evaluar_boton_aniadir_inventario()
 
-  def button_8D_1_guardar_progreso_click(self, **event_args):
-    lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
-    lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
-    #lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
-    #alert(lista_actual_acciones_de_contencion)
-    lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
-    lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
-    lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
-    lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
-    lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencia.items))
-    
-    cambios_realizados = ""
-    if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
-      cambios_realizados += "•Equipo de trabajo.\n"
-    if lista_actual_acciones_de_contencion != self.registro_8d_etapa01['acciones_de_contencion']:
-      cambios_realizados += "•Acciones de contención.\n"
-    if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
-      cambios_realizados += "•Inventarios.\n"
-    if lista_actual_5_porques != self.registro_8d_etapa01['analisis_5_porques']:
-      cambios_realizados += "•Análisis 5 Porqué.\n"
-    if self.text_area_causa_raiz.text != self.registro_8d_etapa01['causa_raiz']:
-      cambios_realizados += "•Causa Raíz.\n"
-    if lista_actual_acciones_correctivas != self.registro_8d_etapa01['acciones_correctivas']:
-      cambios_realizados += "•Acciones Correctivas.\n"
-    if lista_actual_validacion_eficacia != self.registro_8d_etapa01['validacion_eficacia']:
-      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
-    if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
-      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
-    
-    if len(cambios_realizados) > 0:
-      cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
-    else:
-      cambios_realizados = "Sin cambios."
-    nuevo_registro = app_tables.calidad_8d_registros.add_row(
-      id_reporte_8d = self.registro_8d_etapa01['id_reporte_8d'],
-      registro_principal = True,
-      equipo_de_trabajo = lista_actual_equipo_de_trabajo,
-      acciones_de_contencion = lista_actual_acciones_de_contencion,
-      inventarios = lista_actual_inventarios,
-      analisis_5_porques = lista_actual_5_porques,
-      causa_raiz=self.text_area_causa_raiz.text,
-      acciones_correctivas=lista_actual_acciones_correctivas,
-      validacion_eficacia=lista_actual_validacion_eficacia,
-      prevencion_recurrencia=lista_actual_prevencion_recurrencia,
-      cambios_realizados = cambios_realizados,
-      usuario_que_registra = str(self.usuario_erp),
-      marca_de_tiempo = datetime.now()
-    )
-    self.registro_8d_etapa01['registro_principal'] = False
-    self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)
-    Notification("Se han guardado correctamente los cambios aplicados a este registro 8D.",title="ALMACENAMIENTO EXITOSO", style="success").show()
-
-
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3B ------------
   #-------------------------** INICIO **------------------------------------
   def evaluar_boton_aniadir_inventario(self):
@@ -1038,3 +985,57 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     )
     if len(self.repeating_panel_evidencias.items) < cantidad_inicial_items:
       del self.files_evidencias[partida - 1]
+
+
+  def button_8D_1_guardar_progreso_click(self, **event_args):
+    lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
+    lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
+    #lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
+    #alert(lista_actual_acciones_de_contencion)
+    lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
+    lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
+    lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
+    lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
+    lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencia.items))
+    lista_actual_evidencias = self.remover_llave_partida(list(self.repeating-panel_evidencias.items))
+    cambios_realizados = ""
+    if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
+      cambios_realizados += "•Equipo de trabajo.\n"
+    if lista_actual_acciones_de_contencion != self.registro_8d_etapa01['acciones_de_contencion']:
+      cambios_realizados += "•Acciones de contención.\n"
+    if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
+      cambios_realizados += "•Inventarios.\n"
+    if lista_actual_5_porques != self.registro_8d_etapa01['analisis_5_porques']:
+      cambios_realizados += "•Análisis 5 Porqué.\n"
+    if self.text_area_causa_raiz.text != self.registro_8d_etapa01['causa_raiz']:
+      cambios_realizados += "•Causa Raíz.\n"
+    if lista_actual_acciones_correctivas != self.registro_8d_etapa01['acciones_correctivas']:
+      cambios_realizados += "•Acciones Correctivas.\n"
+    if lista_actual_validacion_eficacia != self.registro_8d_etapa01['validacion_eficacia']:
+      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
+    if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
+      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
+    if lista_actual_evidencias != self.registro_8d_etapa01['evidencias']:
+      
+    if len(cambios_realizados) > 0:
+      cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
+    else:
+      cambios_realizados = "Sin cambios."
+    nuevo_registro = app_tables.calidad_8d_registros.add_row(
+      id_reporte_8d = self.registro_8d_etapa01['id_reporte_8d'],
+      registro_principal = True,
+      equipo_de_trabajo = lista_actual_equipo_de_trabajo,
+      acciones_de_contencion = lista_actual_acciones_de_contencion,
+      inventarios = lista_actual_inventarios,
+      analisis_5_porques = lista_actual_5_porques,
+      causa_raiz=self.text_area_causa_raiz.text,
+      acciones_correctivas=lista_actual_acciones_correctivas,
+      validacion_eficacia=lista_actual_validacion_eficacia,
+      prevencion_recurrencia=lista_actual_prevencion_recurrencia,
+      cambios_realizados = cambios_realizados,
+      usuario_que_registra = str(self.usuario_erp),
+      marca_de_tiempo = datetime.now()
+    )
+    self.registro_8d_etapa01['registro_principal'] = False
+    self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)
+    Notification("Se han guardado correctamente los cambios aplicados a este registro 8D.",title="ALMACENAMIENTO EXITOSO", style="success").show()
