@@ -1015,8 +1015,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
     if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
       cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
-    if lista_actual_evidencias != self.registro_8d_etapa01['evidencias']:
-      
+    ban_cambio_evidencias = lista_actual_evidencias != self.registro_8d_etapa01['evidencias']
+    if ban_cambio_evidencias:
+      cambios_realizados += "•Evidencias cargadas.\n"
+      #Aquí va subir evidencias
     if len(cambios_realizados) > 0:
       cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
     else:
