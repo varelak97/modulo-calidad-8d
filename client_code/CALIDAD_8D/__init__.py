@@ -173,7 +173,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.actualizar_repeating_panel(self.repeating_panel_evidencias, items_evidencias, self.label_cantidad_evidencias)
     self.actualizar_lista_responsables()
     self.repeating_panel_aniadir_causa_raiz.items = [None]
-    alert(self.files_evidencias)
 
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
@@ -988,7 +987,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.repeating_panel_evidencias.items = items
 
   def click_en_evidencia(self, partida, **event_args):
-    anvil.media.download(self.files_evidencias[partida - 1])
+    with Notification("Por favor espera...", title="PREPARANDO DESCARGA"):
+      anvil.media.download(self.files_evidencias[partida - 1])
 
   def eliminar_evidencia(self, partida, **event_args):
     self.actualizar_repeating_panel(self.repeating_panel_evidencias, self.repeating_panel_evidencias.items, self.label_cantidad_evidencias)
@@ -1004,50 +1004,51 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
 
   def button_8D_1_guardar_progreso_click(self, **event_args):
-    lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
-    lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
-    #lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
-    #alert(lista_actual_acciones_de_contencion)
-    lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
-    lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
-    lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
-    lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
-    lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencia.items))
-    lista_actual_evidencias = self.remover_llave_partida(list(self.repeating_panel_evidencias.items))
-    cambios_realizados = ""
-    if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
-      cambios_realizados += "•Equipo de trabajo.\n"
-    if lista_actual_acciones_de_contencion != self.registro_8d_etapa01['acciones_de_contencion']:
-      cambios_realizados += "•Acciones de contención.\n"
-    if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
-      cambios_realizados += "•Inventarios.\n"
-    if lista_actual_5_porques != self.registro_8d_etapa01['analisis_5_porques']:
-      cambios_realizados += "•Análisis 5 Porqué.\n"
-    if self.text_area_causa_raiz.text != self.registro_8d_etapa01['causa_raiz']:
-      cambios_realizados += "•Causa Raíz.\n"
-    if lista_actual_acciones_correctivas != self.registro_8d_etapa01['acciones_correctivas']:
-      cambios_realizados += "•Acciones Correctivas.\n"
-    if lista_actual_validacion_eficacia != self.registro_8d_etapa01['validacion_eficacia']:
-      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
-    if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
-      cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
-    ban_cambio_evidencias = lista_actual_evidencias != self.registro_8d_etapa01['evidencias']
-    id_folder_evidencias = self.registro_8d_etapa01['id_folder_evidencias']
+    with Notification("Por favor espere...", title="PROCESANDO DATOS PARA ALMACENAMIENTO"):
+      lista_actual_equipo_de_trabajo = self.remover_llave_partida(list(self.repeating_panel_equipo_de_trabajo.items))
+      lista_actual_acciones_de_contencion = self.remover_llave_partida(list(self.repeating_panel_acciones_de_contencion.items))
+      #lista_actual_acciones_de_contencion = self.depuracion_fechas_para_almacenamiento_en_datatables(lista_actual_acciones_de_contencion)
+      #alert(lista_actual_acciones_de_contencion)
+      lista_actual_inventarios = self.remover_llave_partida(list(self.repeating_panel_inventarios.items))
+      lista_actual_5_porques = self.remover_llave_partida(list(self.repeating_panel_causa_raiz.items))
+      lista_actual_acciones_correctivas = self.remover_llave_partida(list(self.repeating_panel_acciones_correctivas.items))
+      lista_actual_validacion_eficacia = self.remover_llave_partida(list(self.repeating_panel_eficacia_acciones.items))
+      lista_actual_prevencion_recurrencia = self.remover_llave_partida(list(self.repeating_panel_prevencion_recurrencia.items))
+      lista_actual_evidencias = self.remover_llave_partida(list(self.repeating_panel_evidencias.items))
+      cambios_realizados = ""
+      if lista_actual_equipo_de_trabajo != self.registro_8d_etapa01['equipo_de_trabajo']:
+        cambios_realizados += "•Equipo de trabajo.\n"
+      if lista_actual_acciones_de_contencion != self.registro_8d_etapa01['acciones_de_contencion']:
+        cambios_realizados += "•Acciones de contención.\n"
+      if lista_actual_inventarios != self.registro_8d_etapa01['inventarios']:
+        cambios_realizados += "•Inventarios.\n"
+      if lista_actual_5_porques != self.registro_8d_etapa01['analisis_5_porques']:
+        cambios_realizados += "•Análisis 5 Porqué.\n"
+      if self.text_area_causa_raiz.text != self.registro_8d_etapa01['causa_raiz']:
+        cambios_realizados += "•Causa Raíz.\n"
+      if lista_actual_acciones_correctivas != self.registro_8d_etapa01['acciones_correctivas']:
+        cambios_realizados += "•Acciones Correctivas.\n"
+      if lista_actual_validacion_eficacia != self.registro_8d_etapa01['validacion_eficacia']:
+        cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
+      if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
+        cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
+      ban_cambio_evidencias = lista_actual_evidencias != self.registro_8d_etapa01['evidencias']
+      id_folder_evidencias = self.registro_8d_etapa01['id_folder_evidencias']
     if ban_cambio_evidencias:
-      cambios_realizados += "•Evidencias cargadas.\n"
-      id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
-      nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
-      folder_id_alerta = app_files.registros_alertas.get(id_alerta)
-      folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
-      alert(folder_registro_alerta.folders)
-      if "Reporte 8D" in folder_registro_alerta.folders:
-        folder_8D = folder_registro_alerta.get("Reporte 8D")
-      else:
-        folder_8D = folder_registro_alerta.create_folder("Reporte 8D")
-      id_folder_evidencias = id_folder_evidencias + 1 if id_folder_evidencias != None else 1
-      folder_evidencias = folder_8D.create_folder(str(id_folder_evidencias))
-      for file in self.files_evidencias:
-        folder_evidencias.create_file(file.name, file)
+      with Notification("Por favor espere...",title="ACTUALIZANDO ARCHIVOS"):
+        cambios_realizados += "•Evidencias cargadas.\n"
+        id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
+        nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
+        folder_id_alerta = app_files.registros_alertas.get(id_alerta)
+        folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
+        try:
+          folder_8D = folder_registro_alerta.get("Reporte 8D")
+        except:
+          folder_8D = folder_registro_alerta.create_folder("Reporte 8D")
+        id_folder_evidencias = id_folder_evidencias + 1 if id_folder_evidencias != None else 1
+        folder_evidencias = folder_8D.create_folder(str(id_folder_evidencias))
+        for file in self.files_evidencias:
+          folder_evidencias.create_file(file.name, file)
     if len(cambios_realizados) > 0:
       cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
     else:
