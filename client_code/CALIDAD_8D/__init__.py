@@ -1031,10 +1031,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.actualizar_repeating_panel(self.repeating_panel_evidencias, self.repeating_panel_evidencias.items, self.label_cantidad_evidencias)
     cantidad_inicial_items = int(self.label_cantidad_evidencias.text)
     self.eliminar_renglon_repeating_panel(
-        mensaje_confirmacion = f"¿Confirmas que deseas eliminar el archivo {self.repeating_panel_evidencias[partida-1]['evidencia']} de la lista de evidencias?",
-        repeating_panel = self.repeating_panel_evidencias,
-        partida = partida,
-        label_cantidad_registros = self.label_cantidad_evidencias
-      )
+      mensaje_confirmacion = f"¿Confirmas que deseas eliminar el archivo {self.repeating_panel_evidencias.items[partida-1]['evidencia']} de la lista de evidencias?",
+      repeating_panel = self.repeating_panel_evidencias,
+      partida = partida,
+      label_cantidad_registros = self.label_cantidad_evidencias
+    )
     if len(self.repeating_panel_evidencias.items) < cantidad_inicial_items:
       del self.files_evidencias[partida - 1]
