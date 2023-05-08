@@ -187,6 +187,9 @@ db_schema:
     - name: etapa_y_status
       admin_ui: {order: 11, width: 200}
       type: string
+    - name: id_pdf
+      admin_ui: {order: 5.75, width: 200}
+      type: string
   calidad_8d_registros:
     title: CALIDAD_8D_Registros
     client: full

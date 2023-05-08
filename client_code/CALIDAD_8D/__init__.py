@@ -87,7 +87,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     ]
 
     self.componentes_deshabilitables_etapa_3 = [
-      
+      self.text_area_eficacia_acciones,
+      self.drop_down_responsable_eficacia_acciones,
+      self.date_picker_fecha_planeada_eficacia_acciones,
+      self.date_picker_fecha_alcanzada_eficacia_acciones,
+      self.repeating_panel_eficacia_acciones,
+      self.text_area_prevencion_recurrencia,
+      self.drop_down_responsable_prevencion_recurrencia,
+      self.date_picker_fecha_planeada_prevencion_recurrencia,
+      self.date_picker_fecha_alcanzada_prevencion_recurrencia,
+      self.repeating_panel_prevencion_recurrencia
     ]
 
     self.componentes_deshabilitables_evidencias = [
@@ -214,24 +223,44 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           self.habilitacion_de_componentes(self.componentes_deshabilitables_evidencias, True)
 
       if "rechazada" in self.ultimo_registro_8d['etapa_y_status']:
-        nuevo_reg... #AQUÍ ME QUEDÉ!!!
-        self.ultimo_registro_8d['etapa_y_status'] = self.ultimo_registro_8d['etapa_y_status'].replace("rechazada", "en progreso")
-      
+        nuevo_registro = dict(self.ultimo_registro_8d).copy()
+        nuevo_registro['etapa_y_status'] = nuevo_registro['etapa_y_status'].replace("rechazada", "en progreso")
+        nuevo_registro['usuario_que_registra'] = self.usuario_erp
+        nuevo_registro['cambios_realizados'] = "Actualización de Status de Reporte 8D."
+        nuevo_registro['marca_de_tiempo'] = datetime.now()
+        nuevo_registro = app_tables.calidad_8d_base.add_row(**nuevo_registro)
+        self.ultimo_registro_8d['registro_principal'] = False
+        self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
+        
       if "Etapa 1" in self.ultimo_registro_8d['etapa_y_status']:
         if "validada" in self.ultimo_registro_8d['etapa_y_status']:
-          self.ultimo_registro_8d['etapa_y_status'] = "Etapa 2: en progreso"
+          nuevo_registro = dict(self.ultimo_registro_8d).copy()
+          nuevo_registro['etapa_y_status'] = "Etapa 2: en progreso"
+          nuevo_registro['usuario_que_registra'] = self.usuario_erp
+          nuevo_registro['cambios_realizados'] = "Actualización de Status de Reporte 8D."
+          nuevo_registro['marca_de_tiempo'] = datetime.now()
+          nuevo_registro = app_tables.calidad_8d_base.add_row(**nuevo_registro)
+          self.ultimo_registro_8d['registro_principal'] = False
+          self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
         else:
           self.column_panel_formulario_8d_1.visible = True
           if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
             self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_1, True)
         
       if "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
-        if "Validada" in self.ultimo_registro_8d['etapa_y_status']:
-          self.ultimo_registro_8d['etapa_y_status'] = "Etapa 3: en progreso"
+        if "validada" in self.ultimo_registro_8d['etapa_y_status']:
+          nuevo_registro = dict(self.ultimo_registro_8d).copy()
+          nuevo_registro['etapa_y_status'] = "Etapa 3: en progreso"
+          nuevo_registro['usuario_que_registra'] = self.usuario_erp
+          nuevo_registro['cambios_realizados'] = "Actualización de Status de Reporte 8D."
+          nuevo_registro['marca_de_tiempo'] = datetime.now()
+          nuevo_registro = app_tables.calidad_8d_base.add_row(**nuevo_registro)
+          self.ultimo_registro_8d['registro_principal'] = False
+          self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
         else:
           self.button_etapa_1.visible = True
+          self.column_panel_formulario_8d_2.visible = True
           if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
-            self.column_panel_formulario_8d_2.visible = True
             self.repeating_panel_aniadir_causa_raiz.visible = True
             self.repeating_panel_acciones_correctivas.visible = True
             self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
@@ -244,7 +273,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_3, True)
       
   def habilitacion_de_componentes(self, lista_componentes, bandera):
-    for item in self.componentes_deshabilitables_evidencias:
+    for item in lista_componentes:
       if type(item) is RepeatingPanel and len(item.items) > 0:
         if not bandera:
           item.items = []
@@ -1136,10 +1165,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         }
       )
       self.repeating_panel_evidencias.items = items
-      row_panel = repeating_panel_evidencias.get_components()[0]
-      for componente in row_panel.get_components():
-        if type(componente) is Link:
-          componente.visible = True
+      for row_panel in self.repeating_panel_evidencias.get_components():
+        for componente in row_panel.get_components():
+          if type(componente) is Link:
+            componente.visible = True
       
 
   def click_en_evidencia(self, partida, **event_args):
@@ -1161,6 +1190,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
   def button_8D_1_guardar_progreso_click(self, **event_args):
     self.guardar_progreso(False)
+    self.button_8D_volver_click()
 
   def guardar_progreso(self, ban_validacion,**event_args):
     with Notification("Por favor espere...", title="PROCESANDO DATOS PARA ALMACENAMIENTO"):
@@ -1244,27 +1274,44 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
       nuevo_registro['comentarios'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " enviada a validación."
       #aquí va el escript para enviar correo.
-      Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido enviado a validación.",title="ENVÍO DE VALIDACIÓN EXITOSO").show()
+      Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido enviada a validación.",title="ENVÍO DE VALIDACIÓN EXITOSO").show()
 
   def button_8D_1_validar_click(self, **event_args):
     self.guardar_progreso(True)
+    self.button_8D_volver_click()
 
   def button_8D_1_aprobar_reporte_click(self, **event_args):
     nuevo_registro_8d_base = dict(self.ultimo_registro_8d).copy()
-    nuevo_registro_8d_base['etapa_y_status'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": validada"
+    nuevo_registro_8d_base['etapa_y_status'] = "Reporte 8D Terminado" if "Etapa 3" in nuevo_registro_8d_base['etapa_y_status'] else "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": validada"
     nuevo_registro_8d_base['cambios_realizados'] = "Solicitud de validación aprobatoria"
     nuevo_registro_8d_base['usuario_que_registra'] = self.usuario_erp
     nuevo_registro_8d_base['marca_de_tiempo'] = datetime.now()
+    registro_8d = app_tables.calidad_8d_registros.get(id_reporte_8d=nuevo_registro_8d_base['id_reporte_8d'], registro_principal=True)
+    nuevo_registro_8d = dict(registro_8d).copy()
+    nuevo_registro_8d['comentarios'] = nuevo_registro_8d_base['etapa_y_status']
+    nuevo_registro_8d['usuario_que_registra'] = self.usuario_erp
+    nuevo_registro_8d['marca_de_tiempo'] = datetime.now()
+    nuevo_registro_8d = app_tables.calidad_8d_registros.add_row(**nuevo_registro_8d)
+    registro_8d['registro_principal'] = False
+    if "Etapa 3" in nuevo_registro_8d_base['etapa_y_status']:
+      nuevo_registro_8d_base['fecha_cierre'] = str(date.today())
+      #correr script para generar pdf
+      #nuevo_registro_8d_base[id_pdf] = 
+    
     app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
     self.ultimo_registro_8d['registro_principal'] = False
     self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
     #aquí va el escript para enviar correo.
+    #if nuevo_registro_8d_base[id_pdf] != None:
+      #mostrar_pdf()
+      #Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
     Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
+    self.button_8D_volver_click()
 
   def button_8D_1_rechazar_reporte_click(self, **event_args):
     text_area_rechazo = TextArea(auto_expand=True)
     confirmacion = confirm(
-      content = text_Box_aux,
+      content = text_area_rechazo,
       title = "MOTIVO DEL RECHAZO",
       buttons = [
         ("ENVIAR RECHAZO", True),
@@ -1273,15 +1320,62 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     )
     if confirmacion:
       nuevo_registro_8d_base = dict(self.ultimo_registro_8d).copy()
-      nuevo_registro_8d_base['etapa_y_status'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": validada"
-      nuevo_registro_8d_base['cambios_realizados'] = "Solicitud de validación aprobatoria"
+      nuevo_registro_8d_base['etapa_y_status'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": rechazada"
+      nuevo_registro_8d_base['cambios_realizados'] = f"Solicitud de validación rechazada. Motivo: {text_area_rechazo.text}"
       nuevo_registro_8d_base['usuario_que_registra'] = self.usuario_erp
-      nuevo_registro_8d_base['marca_temporal'] = datetime.now()
+      nuevo_registro_8d_base['marca_de_tiempo'] = datetime.now()
       app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
       self.ultimo_registro_8d['registro_principal'] = False
-      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
+      self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
       #aquí va el escript para enviar correo.
-      Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
+      Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido rechazada.",title="REGISTRO DE RECHAZO").show()
+      self.button_8D_volver_click()
+
+  def button_8D_volver_click(self, **event_args):
+    todos_los_componentes = []
+    todos_los_componentes.extend(self.componentes_deshabilitables_etapa_1)
+    todos_los_componentes.extend(self.componentes_deshabilitables_etapa_2)
+    todos_los_componentes.extend(self.componentes_deshabilitables_etapa_3)
+    todos_los_componentes.extend(self.componentes_deshabilitables_evidencias)
+    self.habilitacion_de_componentes(todos_los_componentes, False)
+    self.repeating_panel_aniadir_causa_raiz.visible = False
+    self.column_panel_nuevo_reporte.visible = False
+    self.column_panel_consulta_reportes.visible = False
+    self.column_panel_formulario_8d.visible = False
+    self.button_etapa_1.visible = False
+    self.column_panel_formulario_8d_1.visible = False
+    self.button_etapa_2.visible = False
+    self.column_panel_formulario_8d_2.visible = False
+    self.button_etapa_3.visible = False
+    self.column_panel_formulario_8d_3.visible = False
+    if "Ocultar" in self.button_etapa_1.text:
+      self.button_etapa_1.text = str(self.button_etapa_1.text).replace("Ocultar", "Mostrar")
+    if "Ocultar" in self.button_etapa_2.text:
+      self.button_etapa_2.text = str(self.button_etapa_2.text).replace("Ocultar", "Mostrar")
+    self.flow_panel_botones_8D_creador.visible = False
+    self.flow_panel_botones_8D_validador.visible = False
+    self.button_consultar_reportes_existentes_click()
+
+  def button_etapa_1_click(self, **event_args):
+    if "Mostrar" in self.button_etapa_1.text:
+      self.button_etapa_1.text = str(self.button_etapa_1.text).replace("Mostrar", "Ocultar")
+      self.column_panel_formulario_8d_1.visible = True
+    else:
+      self.button_etapa_1.text = str(self.button_etapa_1.text).replace("Ocultar", "Mostrar")
+      self.column_panel_formulario_8d_1.visible = False
+
+  def button_etapa_2_click(self, **event_args):
+    if "Mostrar" in self.button_etapa_2.text:
+      self.button_etapa_2.text = str(self.button_etapa_2.text).replace("Mostrar", "Ocultar")
+      self.column_panel_formulario_8d_2.visible = True
+    else:
+      self.button_etapa_2.text = str(self.button_etapa_2.text).replace("Ocultar", "Mostrar")
+      self.column_panel_formulario_8d_2.visible = False
+
+
+            
+    
+
 
 
 

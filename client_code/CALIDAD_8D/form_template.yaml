@@ -421,15 +421,6 @@ components:
             layout_properties:
               col_widths: {}
               grid_position: OZHNSL,CNGMHN
-        - type: Button
-          properties: {role: primary-color, align: center, tooltip: '', border: '',
-            enabled: true, foreground: '', visible: true, text: 'Mostrar etapa 1
-
-              (Paso 1 al 3)', font_size: null, font: '', spacing_above: small, icon_align: left,
-            spacing_below: small, italic: false, background: '', bold: false, underline: false,
-            icon: ''}
-          name: button_etapa_1
-          layout_properties: {grid_position: 'VLRRCT,ZNSEHX', full_width_row: true}
     - type: Spacer
       properties: {visible: true, spacing_above: small, spacing_below: small, height: 16,
         tooltip: ''}
@@ -438,6 +429,16 @@ components:
         col_widths: {}
         grid_position: RXBUWS,BYMOHR
         full_width_row: true
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: 'Mostrar etapa 1
+
+          (Paso 1 al 3)', font_size: null, font: '', spacing_above: small, icon_align: left,
+        spacing_below: small, italic: false, background: '', bold: false, underline: false,
+        icon: ''}
+      name: button_etapa_1
+      layout_properties: {grid_position: 'KFOHNS,KNVVEZ', full_width_row: true}
+      event_bindings: {click: button_etapa_1_click}
     - type: ColumnPanel
       properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -1227,18 +1228,19 @@ components:
           properties: {height: 32}
           name: spacer_5
           layout_properties: {grid_position: 'GFULHD,NOXGBZ', full_width_row: true}
-      - type: Button
-        properties: {role: primary-color, align: center, tooltip: '', border: '',
-          enabled: true, foreground: '', visible: true, text: 'Mostrar etapa 2
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: 'Mostrar etapa 2
 
-            (Paso 4 y 5)', font_size: null, font: '', spacing_above: small, icon_align: left,
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: ''}
-        name: button_etapa_2
-        layout_properties:
-          col_widths: {}
-          grid_position: KOQNOR,OAPGTA
-          full_width_row: true
+          (Paso 4 y 5)', font_size: null, font: '', spacing_above: small, icon_align: left,
+        spacing_below: small, italic: false, background: '', bold: false, underline: false,
+        icon: ''}
+      name: button_etapa_2
+      layout_properties:
+        col_widths: {}
+        grid_position: HCIZOR,VWHVXL
+        full_width_row: true
+      event_bindings: {click: button_etapa_2_click}
     - type: ColumnPanel
       properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"HDYULT":56,"ZQRUPZ":2,"VNDMDM":18,"GVVOKT":38,"ODOHDT":2}',
@@ -1725,7 +1727,7 @@ components:
             layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
           - type: TextArea
             properties: {role: null, align: center, height: '60', tooltip: '', placeholder: Detalla aquí la actividad...,
-              border: '', enabled: true, foreground: '', visible: true, text: '',
+              border: '', enabled: false, foreground: '', visible: true, text: '',
               font_size: null, auto_expand: true, font: '', spacing_above: none, spacing_below: small,
               italic: false, background: '', bold: false, underline: false}
             name: text_area_eficacia_acciones
@@ -1750,7 +1752,7 @@ components:
               tooltip: ''
               placeholder: -- ELEGIR --
               border: ''
-              enabled: true
+              enabled: false
               foreground: ''
               items: []
               visible: true
@@ -1787,7 +1789,7 @@ components:
             components:
             - type: DatePicker
               properties: {role: null, align: center, max_date: '', pick_time: false,
-                tooltip: '', placeholder: '', border: '', enabled: true, foreground: '',
+                tooltip: '', placeholder: '', border: '', enabled: false, foreground: '',
                 visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
                 italic: false, date: '', min_date: '', background: '', bold: false,
                 underline: false, format: '%d-%m-%Y'}
@@ -1815,7 +1817,7 @@ components:
             components:
             - type: DatePicker
               properties: {role: null, align: center, max_date: '', pick_time: false,
-                tooltip: '', placeholder: Opcional, border: '', enabled: true, foreground: '',
+                tooltip: '', placeholder: Opcional, border: '', enabled: false, foreground: '',
                 visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
                 italic: false, date: '', min_date: '', background: '', bold: false,
                 underline: false, format: '%d-%m-%Y'}
@@ -1981,7 +1983,7 @@ components:
             layout_properties: {grid_position: 'ZEJHPS,ILMLZG'}
           - type: TextArea
             properties: {role: null, align: center, height: '60', tooltip: '', placeholder: Detalla aquí la acción...,
-              border: '', enabled: true, foreground: '', visible: true, text: '',
+              border: '', enabled: false, foreground: '', visible: true, text: '',
               font_size: null, auto_expand: true, font: '', spacing_above: none, spacing_below: small,
               italic: false, background: '', bold: false, underline: false}
             name: text_area_prevencion_recurrencia
@@ -2007,7 +2009,7 @@ components:
               tooltip: ''
               placeholder: -- ELEGIR --
               border: ''
-              enabled: true
+              enabled: false
               foreground: ''
               items: []
               visible: true
@@ -2072,7 +2074,7 @@ components:
             components:
             - type: DatePicker
               properties: {role: null, align: center, max_date: '', pick_time: false,
-                tooltip: '', placeholder: Opcional, border: '', enabled: true, foreground: '',
+                tooltip: '', placeholder: Opcional, border: '', enabled: false, foreground: '',
                 visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
                 italic: false, date: '', min_date: '', background: '', bold: false,
                 underline: false, format: '%d-%m-%Y'}
@@ -2355,4 +2357,12 @@ components:
         name: button_8D_1_rechazar_reporte
         layout_properties: {grid_position: 'GPKUXU,QGCCZA'}
         event_bindings: {click: button_8D_1_rechazar_reporte_click}
+    - type: Button
+      properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Volver, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:arrow-circle-left'}
+      name: button_8D_volver
+      layout_properties: {grid_position: 'YNRYCM,JFBLMO'}
+      event_bindings: {click: button_8D_volver_click}
 is_package: true
