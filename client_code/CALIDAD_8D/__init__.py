@@ -18,7 +18,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   files_evidencias = []
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
-  validador = "ADAYELI BELLO SUASTEGUI"
+  validador = "ADAYELY BELLO SUASTEGUI"
   componentes_deshabilitables_etapa_1 = None
   componentes_deshabilitables_etapa_2 = None
   componentes_deshabilitables_etapa_3 = None
@@ -212,15 +212,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
       self.flow_panel_botones_8D_creador.visible = False
       self.flow_panel_botones_8D_validador.visible = False
-
-      if "validación" in self.ultimo_registro_8d['etapa_y_status']:
-        if self.usuario_erp == self.validador:
-          self.flow_panel_botones_8D_validador.visible = True
-
-      if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
-        if self.usuario_erp != self.validador:
-          self.flow_panel_botones_8D_creador.visible = True
-          self.habilitacion_de_componentes(self.componentes_deshabilitables_evidencias, True)
+      alert(self.ultimo_registro_8d['etapa_y_status'] + self.usuario_erp + self.validador)
+      if "Terminado" not in self.ultimo_registro_8d['etapa_y_status']:
+        if "validación" in self.ultimo_registro_8d['etapa_y_status']:
+          if self.usuario_erp == self.validador:
+            self.flow_panel_botones_8D_validador.visible = True
+  
+        if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
+          if self.usuario_erp != self.validador:
+            self.flow_panel_botones_8D_creador.visible = True
+            self.habilitacion_de_componentes(self.componentes_deshabilitables_evidencias, True)
 
       if "rechazada" in self.ultimo_registro_8d['etapa_y_status']:
         nuevo_registro = dict(self.ultimo_registro_8d).copy()
@@ -271,6 +272,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.column_panel_formulario_8d_3.visible = True
         if "progreso" in self.ultimo_registro_8d['etapa_y_status'] or 'rechazada' in self.ultimo_registro_8d['etapa_y_status']:
           self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_3, True)
+      
+      if "Terminado" in self.ultimo_registro_8d['etapa_y_status']:
+        self.button_etapa_1.visible = True
+        self.button_etapa_1_click()
+        self.button_etapa_2.visible = True
+        self.button_etapa_2_click()
+        self.column_panel_formulario_8d_3.visible = True
       
   def habilitacion_de_componentes(self, lista_componentes, bandera):
     for item in lista_componentes:
@@ -506,10 +514,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.text_box_integrante.text = ""
     self.text_box_integrante_change()
     self.actualizar_lista_responsables()
-    row_panel = self.repeating_panel_equipo_de_trabajo.get_components()[0]
-    for componente in row_panel.get_components():
-      if type(componente) is Link:
-        componente.visible = True
+    for row_panel in self.repeating_panel_equipo_de_trabajo.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
     self.text_box_integrante.focus()
 
   def eliminar_integrante_click(self, referencias, **event_args):
@@ -636,10 +644,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       }
     )
     self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items, self.label_cantidad_actividades)
-    row_panel = self.repeating_panel_acciones_de_contencion.get_components()[0]
-    for componente in row_panel.get_components():
-      if type(componente) is Link:
-        componente.visible = True
+    for row_panel in self.repeating_panel_acciones_de_contencion.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
     self.text_area_actividad.text = ""
     self.drop_down_responsable.selected_value = None
     self.date_picker_fecha_planeada.date = None
@@ -754,10 +762,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     
     for componente in [self.text_box_inventario, self.text_box_inventario_cantidad, self.text_area_accion, self.text_box_inventario_disposicion]:
       componente.text = ""
-    row_panel = self.repeating_panel_inventarios.get_components()[0]
-    for componente in row_panel.get_components():
-      if type(componente) is Link:
-        componente.visible = True
+    for row_panel in self.repeating_panel_inventarios.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
     self.evaluar_boton_aniadir_inventario()
     self.text_box_inventario.focus()
 
@@ -837,7 +845,12 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     items = list(self.repeating_panel_causa_raiz.items)
     items.append(datos)
     self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items, self.label_cantidad_sintomas)
-
+    for row_panel in self.repeating_panel_causa_raiz.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is FlowPanel:
+          for link in componente.get_components():
+            link.visible = True
+    
   
   def eliminar_causa_raiz_click(self, partida_a_eliminar, **event_args):
     items = list(self.repeating_panel_causa_raiz.items)
@@ -881,6 +894,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       }
     )
     self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items, self.label_cantidad_actividades)
+    for row_panel in self.repeating_panel_acciones_correctivas.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
     self.text_area_accion_correctiva.text = ""
     self.drop_down_responsable_accion_correctiva.selected_value = None
     self.date_picker_fecha_planeada_accion_correctiva.date = None
@@ -980,6 +997,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       }
     )
     self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items, self.label_cantidad_eficacia_acciones)
+    for row_panel in self.repeating_panel_eficacia_acciones.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
     self.text_area_eficacia_acciones.text = ""
     self.drop_down_responsable_eficacia_acciones.selected_value = None
     self.date_picker_fecha_planeada_eficacia_acciones.date = None
@@ -1078,6 +1099,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       }
     )
     self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencia, items, self.label_cantidad_prevencion_recurrencia)
+    for row_panel in self.repeating_panel_prevencion_recurrencia.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
     self.text_area_prevencion_recurrencia.text = ""
     self.drop_down_responsable_prevencion_recurrencia.selected_value = None
     self.date_picker_fecha_planeada_prevencion_recurrencia.date = None
@@ -1221,7 +1246,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
       ban_cambio_evidencias = False
       if self.registro_8d_etapa01['prevencion_recurrencia'] != None and self.registro_8d_etapa01['prevencion_recurrencia'] != lista_actual_prevencion_recurrencia:
-        cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
+        cambios_realizados += "•Acciones de Prevención de Recurrencias.\n"
       ban_cambio_evidencias = lista_actual_evidencias != self.registro_8d_etapa01['evidencias']
       id_folder_evidencias = self.registro_8d_etapa01['id_folder_evidencias']
     if ban_cambio_evidencias:
@@ -1329,6 +1354,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
       #aquí va el escript para enviar correo.
       Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido rechazada.",title="REGISTRO DE RECHAZO").show()
+      registro_8d = app_tables.calidad_8d_registros.get(id_reporte_8d=nuevo_registro_8d_base['id_reporte_8d'], registro_principal=True)
+      nuevo_registro_8d = dict(registro_8d).copy()
+      nuevo_registro_8d['comentarios'] = nuevo_registro_8d_base['etapa_y_status']
+      nuevo_registro_8d['cambios_realizados'] = nuevo_registro_8d_base['cambios_realizados']
+      nuevo_registro_8d['usuario_que_registra'] = self.usuario_erp
+      nuevo_registro_8d['marca_de_tiempo'] = datetime.now()
+      nuevo_registro_8d = app_tables.calidad_8d_registros.add_row(**nuevo_registro_8d)
+      registro_8d['registro_principal'] = False
       self.button_8D_volver_click()
 
   def button_8D_volver_click(self, **event_args):
