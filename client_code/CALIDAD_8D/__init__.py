@@ -22,6 +22,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def __init__(self, empleado, id_alerta, **properties):
     self.init_components(**properties)
     self.usuario_erp = empleado
+    
+    self.set_event_handler('x-folio_nuevo_reporte_click', self.folio_nuevo_reporte_click)
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
     self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
@@ -39,46 +41,17 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-editar_prevencion_recurrencia_click', self.editar_prevencion_recurrencia_click)
     self.set_event_handler('x-click_en_evidencia', self.click_en_evidencia)
     self.set_event_handler('x-eliminar_evidencia', self.eliminar_evidencia)
-    
+    self.column_panel_nuevo_reporte.visible = False
+    self.column_panel_formulario_8d.visible = False
+    self.iniciar_formulario(id_alerta)
+
+  
+  def iniciar_formulario(self, id_alerta):
     if id_alerta == None:
-      self.ultimo_registro_8d = None
-      respuesta = confirm(
-        content = "Se detectó que estás en modo de prueba. ¿Deseas que el formulario se cargue con valores ficticios de muestra o en blanco (sin registros)?",
-        title = "MODO DE PRUEBA",
-        buttons = [
-          ("Cargar valores muestra", True), #Con esta opción es posible guardar registros en las data tables aun siendo modo de pruebas
-          ("Dejar los campos en blanco", False) #Con esta opción cualquier intento de guardar datos en tabla detonará una falla... A menos que programe una restricción, ¿no?
-        ]
-      )
-      if respuesta:
-        datos_en_formulario = True
-        self.label_ref_folio.text = "RQ-010323-023"
-        self.label_ref_numero_de_parte.text = "2034719_G3"
-        self.label_ref_cantidad.text = 500
-        self.date_picker_fecha_apertura.date = datetime.now()
-        self.date_picker_fecha_cierre.date = None
-        self.label_ref_descripcion_producto.text = "TECLADO INVENTADO 3X3 PRUEBAS"
-        self.label_ref_areas.text = "Diseño, Impresión, Calidad, Suaje, Almacén MP, Almacén PT, Atn. a Cliente, Pick & Place"
-        self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
-        items_equipo_de_trabajo = [
-          {"nombre_integrante":"FERNANDO DANIEL CORTES MENA", "departamento":self.drop_down_departamento.items[0]},
-          {"nombre_integrante":"ALFREDO VARELA CELESTINO", "departamento":self.drop_down_departamento.items[1]},
-          {"nombre_integrante":"CARLOS OSVALDO GARCIA ARCHUNDIA", "departamento":self.drop_down_departamento.items[2]}
-        ]
-        items_acciones_de_contencion = [
-          {"actividad": "Actividad de prueba ABC", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-15', "fecha_alcanzada": "Pendiente"},
-          {"actividad": "Actividad de prueba 123", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-16', "fecha_alcanzada": "Pendiente"},
-          {"actividad": "Actividad de prueba !$%", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-17', "fecha_alcanzada": "Pendiente"},
-          {"actividad": "Actividad de prueba XYZ", "responsable": items_equipo_de_trabajo[2]["nombre_integrante"], "fecha_planeada": '2023-04-18', "fecha_alcanzada": "Pendiente"},
-          {"actividad": "Actividad de prueba 890", "responsable": items_equipo_de_trabajo[1]["nombre_integrante"], "fecha_planeada": '2023-04-19', "fecha_alcanzada": "Pendiente"},
-          {"actividad": "Actividad de prueba =?¡", "responsable": items_equipo_de_trabajo[0]["nombre_integrante"], "fecha_planeada": '2023-04-20', "fecha_alcanzada": "Pendiente"}
-        ]
-        items_inventarios = [
-          {"inventario": "Producto en Proceso", "cantidad": 500, "accion": "Se rescató de irse a la basura", "disposicion": "SCRAP"},
-          {"inventario": "Producto Terminado", "cantidad": 1200, "accion": "El Gera los tenía esxcondidos.", "disposicion": "RETRABAJO"},
-          {"inventario": "Bodega del Cliente", "cantidad": 5000, "accion": "El cliente los dejó en el patio", "disposicion": "N/A"}
-        ]
+      self.card_menu_principal.visible = True
     else:
+      self.card_menu_principal.visible = False
+      self.column_panel_formulario_8d.visible = True
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
       #alert(f"self.ultimo_registro_8d = {self.ultimo_registro_8d}")
       if self.ultimo_registro_8d == None:
@@ -162,18 +135,38 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
             if file.name == item['evidencia']:
               self.files_evidencias.append(file)
               
-    self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
-    self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
-    self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
-    self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
-    self.text_area_causa_raiz.text = self.registro_8d_etapa01['causa_raiz'] if self.registro_8d_etapa01['causa_raiz'] not in ("",None) else ""
-    self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
-    self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items_validacion_eficacia, self.label_cantidad_eficacia_acciones)
-    self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencia, items_prevencion_recurrencia, self.label_cantidad_prevencion_recurrencia)
-    self.actualizar_repeating_panel(self.repeating_panel_evidencias, items_evidencias, self.label_cantidad_evidencias)
-    self.actualizar_lista_responsables()
-    self.repeating_panel_aniadir_causa_raiz.items = [None]
+      self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, items_equipo_de_trabajo, self.label_cantidad_integrantes)
+      self.actualizar_repeating_panel(self.repeating_panel_acciones_de_contencion, items_acciones_de_contencion, self.label_cantidad_actividades)
+      self.actualizar_repeating_panel(self.repeating_panel_inventarios, items_inventarios, self.label_cantidad_inventarios)
+      self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items_causa_raiz, self.label_cantidad_sintomas)
+      self.text_area_causa_raiz.text = self.registro_8d_etapa01['causa_raiz'] if self.registro_8d_etapa01['causa_raiz'] not in ("",None) else ""
+      self.actualizar_repeating_panel(self.repeating_panel_acciones_correctivas, items_acciones_correctivas, self.label_cantidad_acciones_correctivas)
+      self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items_validacion_eficacia, self.label_cantidad_eficacia_acciones)
+      self.actualizar_repeating_panel(self.repeating_panel_prevencion_recurrencia, items_prevencion_recurrencia, self.label_cantidad_prevencion_recurrencia)
+      self.actualizar_repeating_panel(self.repeating_panel_evidencias, items_evidencias, self.label_cantidad_evidencias)
+      self.actualizar_lista_responsables()
+      self.repeating_panel_aniadir_causa_raiz.items = [None]
 
+  def button_nuevo_reporte_click(self, **event_args):
+    items = list(app_tables.alertas_calidad_registros.search(registro_principal=True, status_form_8d=q.any_of(None, False)))
+    items.sort(key=lambda d:d['fecha_alerta'], reverse=True)
+    self.repeating_panel_nuevo_reporte.items = items
+    self.label_cantidad_nuevo_registro.text = f"ALERTAS DISPONIBLES PARA GENERACIÓN REPORTE 8D: {len(items)}"
+    self.card_menu_principal.visible = False
+    self.column_panel_nuevo_reporte.visible = True
+
+  def button_volver_menu_principal_click(self, **event_args):
+    self.column_panel_nuevo_reporte.visible = False
+    self.repeating_panel_nuevo_reporte.items = []
+    self.card_menu_principal.visible = True
+
+  def folio_nuevo_reporte_click(self, folio, **event_args):
+    self.button_volver_menu_principal_click()
+    self.card_menu_principal.visible = False
+    alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
+    self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
+    self.column_panel_formulario_8d.visible = True
+    
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
   def actualizar_lista_responsables(self):
@@ -1030,9 +1023,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         cambios_realizados += "•Acciones Correctivas.\n"
       if lista_actual_validacion_eficacia != self.registro_8d_etapa01['validacion_eficacia']:
         cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
-      if lista_actual_prevencion_recurrencia != self.registro_8d_etapa01['prevencion_recurrencia']:
+      ban_cambio_evidencias = False
+      if self.registro_8d_etapa01['prevencion_recurrencia'] != None and self.registro_8d_etapa01['prevencion_recurrencia'] != lista_actual_prevencion_recurrencia:
         cambios_realizados += "•Validación de Eficacia en de las Acciones Correctivas.\n"
-      ban_cambio_evidencias = lista_actual_evidencias != self.registro_8d_etapa01['evidencias']
+        ban_cambio_evidencias = True  
+        #ban_cambio_evidencias = lista_actual_evidencias != self.registro_8d_etapa01['evidencias']
       id_folder_evidencias = self.registro_8d_etapa01['id_folder_evidencias']
     if ban_cambio_evidencias:
       with Notification("Por favor espere...",title="ACTUALIZANDO ARCHIVOS"):
@@ -1073,3 +1068,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.registro_8d_etapa01['registro_principal'] = False
     self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)
     Notification("Se han guardado correctamente los cambios aplicados a este registro 8D.",title="ALMACENAMIENTO EXITOSO", style="success").show()
+
+  
+
+
+  
+

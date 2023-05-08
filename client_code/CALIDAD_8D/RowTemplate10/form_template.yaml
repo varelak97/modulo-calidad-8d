@@ -1,0 +1,10 @@
+container: {type: DataRowPanel}
+components:
+- type: Link
+  properties: {}
+  name: link_folio
+  layout_properties: {column: BVZPZP}
+  data_bindings:
+  - {property: text, code: 'self.item[''folio'']'}
+  event_bindings: {click: link_folio_click}
+is_package: true

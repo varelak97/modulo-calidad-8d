@@ -14,13 +14,120 @@ components:
   components:
   - type: Label
     properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:White',
-      visible: true, text: 'REPORTE 8D:
+      visible: true, text: 'REPORTES 8D
 
         ACCIONES CORRECTIVAS', font_size: null, font: '', spacing_above: small, icon_align: left,
       spacing_below: small, italic: false, background: 'theme:Green', bold: true,
       underline: false, icon: ''}
     name: label_reporte_acciones_correctivas
     layout_properties: {grid_position: 'MLLXLS,VIVYJJ', full_width_row: true}
+- type: ColumnPanel
+  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+    spacing_below: small, background: ''}
+  name: card_menu_principal
+  layout_properties: {grid_position: 'XZNKFP,KRHWSL'}
+  components:
+  - type: FlowPanel
+    properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+      foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
+    name: flow_panel_menu_principal
+    layout_properties: {grid_position: 'TUGCOL,JLORNF'}
+    components:
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Nuevo Reporte, font_size: null, font: '',
+        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: 'fa:plus'}
+      name: button_nuevo_reporte
+      layout_properties: {}
+      event_bindings: {click: button_nuevo_reporte_click}
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Consultar reportes existentes, font_size: null,
+        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+        background: '', bold: false, underline: false, icon: 'fa:search'}
+      name: button_consultar_reportes_existentes
+      layout_properties: {}
+- type: ColumnPanel
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"LUQLJE":2,"WHAPKH":56,"BANRUR":2}',
+    spacing_below: small, background: ''}
+  name: column_panel_nuevo_reporte
+  layout_properties: {grid_position: 'STMRFM,LMZTOL', full_width_row: true}
+  components:
+  - type: Spacer
+    properties: {height: 32}
+    name: spacer_9
+    layout_properties: {grid_position: 'MSCGFG,LUQLJE', full_width_row: true}
+  - type: ColumnPanel
+    properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
+      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
+      spacing_below: small, background: ''}
+    name: card_nuevo_reporte
+    layout_properties: {grid_position: 'MSCGFG,WHAPKH', full_width_row: true}
+    components:
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Volver, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:arrow-left'}
+      name: button_volver_menu_principal
+      layout_properties: {grid_position: 'TRJTST,BRKZEV'}
+      event_bindings: {click: button_volver_menu_principal_click}
+    - type: Label
+      properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:Secondary
+          700', visible: true, text: 'ALERTAS DISPONIBLES PARA
+
+          GENERACIÓN REPORTE 8D: ##', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
+        underline: false, icon: ''}
+      name: label_cantidad_nuevo_registro
+      layout_properties: {grid_position: 'LHPOQY,ZSJNKJ'}
+    - type: DataGrid
+      properties:
+        role: wide
+        columns:
+        - {id: BVZPZP, title: Folio, data_key: folio, $$hashKey: 'object:32732', width: '150'}
+        - {id: QGPQWU, title: Fecha, data_key: fecha_alerta, $$hashKey: 'object:32733',
+          width: '100'}
+        - {id: XVLGCT, title: Tipo Alerta, data_key: tipo_alerta, $$hashKey: 'object:32734',
+          width: '100'}
+        - {id: EEASTE, title: Lote, data_key: lote, $$hashKey: 'object:32799', width: '100'}
+        - {id: RJEBJQ, title: Cliente, data_key: cliente, $$hashKey: 'object:32801',
+          width: '200'}
+        - {id: MXQFWX, title: Ref. Cliente, data_key: referencia_cliente, $$hashKey: 'object:32803',
+          width: '100'}
+        - {id: BEUDXV, title: No. Parte, data_key: numero_de_parte, $$hashKey: 'object:32806',
+          width: '120'}
+        - {id: KGWAXB, title: Producto, data_key: descripcion_producto, $$hashKey: 'object:32809',
+          width: '250'}
+        - {id: BDFELP, title: Problema, data_key: descripcion_problema, $$hashKey: 'object:32812',
+          width: '250'}
+        - {id: VBWNJG, title: Procesos Involucrados, data_key: procesos_involucrados,
+          $$hashKey: 'object:32814', width: '200'}
+        auto_header: true
+        tooltip: ''
+        border: ''
+        foreground: ''
+        rows_per_page: 20
+        visible: true
+        wrap_on: never
+        show_page_controls: true
+        spacing_above: small
+        spacing_below: small
+        background: ''
+      name: data_grid_nuevo_reporte
+      layout_properties: {grid_position: 'PSSCIQ,YYGQTF', full_width_row: true}
+      components:
+      - type: RepeatingPanel
+        properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate10}
+        name: repeating_panel_nuevo_reporte
+        layout_properties: {}
+  - type: Spacer
+    properties: {height: 32}
+    name: spacer_8
+    layout_properties: {grid_position: 'MSCGFG,BANRUR', full_width_row: true}
 - type: ColumnPanel
   properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
