@@ -20,6 +20,7 @@ components:
   properties: {}
   name: text_area_porque_4
   layout_properties: {column: KIKMWQ}
+  event_bindings: {}
 - type: TextArea
   properties: {}
   name: text_area_porque_5

@@ -35,3 +35,4 @@ class RowTemplate5(RowTemplate5Template):
     self.text_area_porque_5.text = ""
     self.text_area_actividades.text = ""
     self.text_area_resultado.text = ""
+
