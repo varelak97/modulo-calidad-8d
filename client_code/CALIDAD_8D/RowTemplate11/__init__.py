@@ -12,3 +12,7 @@ class RowTemplate11(RowTemplate11Template):
     self.init_components(**properties)
 
     # Any code you write here will run before the form opens.
+
+  def link_folio_click(self, **event_args):
+    self.parent.parent.parent.parent.parent.raise_event('x-folio_reporte_existente_click', folio = self.link_folio.text)
+

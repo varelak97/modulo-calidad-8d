@@ -18,12 +18,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   files_evidencias = []
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
+  validador = "ADAYELI BELLO SUASTEGUI"
 
   def __init__(self, empleado, id_alerta, **properties):
     self.init_components(**properties)
     self.usuario_erp = empleado
     
     self.set_event_handler('x-folio_nuevo_reporte_click', self.folio_nuevo_reporte_click)
+    self.set_event_handler('x-folio_reporte_existente_click', self.folio_reporte_existente_click)
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
     self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
@@ -65,6 +67,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           id_reporte_8d = id_reporte_8d,
           registro_principal = True,
           fecha_apertura = date.today(),
+          etapa_y_status="Etapa 1: en progreso",
           cambios_realizados = "Generación de Reporte 8D.",
           usuario_que_registra = self.usuario_erp,
           marca_de_tiempo = datetime.now()
@@ -190,6 +193,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.column_panel_consulta_reportes.visible = False
     self.repeating_panel_reportes_existentes.items = []
     self.card_menu_principal.visible = True
+
+  def folio_reporte_existente_click(self, folio, **event_args): 
+    self.button_volver_menu_principal_2_click()
+    self.card_menu_principal.visible = False
+    alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
+    self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
+    self.column_panel_formulario_8d.visible = True
   
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 

@@ -175,15 +175,6 @@ db_schema:
     - name: fecha_cierre
       admin_ui: {width: 200}
       type: date
-    - name: etapa_1_terminada
-      admin_ui: {width: 200}
-      type: bool
-    - name: etapa_2_terminada
-      admin_ui: {width: 200}
-      type: bool
-    - name: etapa_3_terminada
-      admin_ui: {width: 200}
-      type: bool
     - name: cambios_realizados
       admin_ui: {width: 200}
       type: string
@@ -193,6 +184,9 @@ db_schema:
     - name: marca_de_tiempo
       admin_ui: {width: 200}
       type: datetime
+    - name: etapa_y_status
+      admin_ui: {order: 11, width: 200}
+      type: string
   calidad_8d_registros:
     title: CALIDAD_8D_Registros
     client: full
@@ -243,3 +237,6 @@ db_schema:
     - name: id_folder_evidencias
       admin_ui: {order: 14.796875, width: 200}
       type: number
+    - name: comentarios
+      admin_ui: {order: 15.1484375, width: 200}
+      type: string
