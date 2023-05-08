@@ -213,10 +213,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           self.flow_panel_botones_8D_creador.visible = True
           for item in self.componentes_deshabilitables_evidencias:
             if type(item) is RepeatingPanel and len(item.items) > 0:
-              row_panel = item.get_components()[0]
-              for componente in row_panel.get_components():
-                if type(componente) is Link:
-                  componente.visible = True
+              for row_panel in item.get_components():
+                for componente in row_panel.get_components():
+                  if type(componente) is Link:
+                    componente.visible = True
             else:
               item.enabled = True
       
@@ -260,7 +260,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           self.column_panel_formulario_8d_3.visible = True
           #habilitar todos los campos de la etapa 2
       
-
+  def habilitacion_de_componentes(lista_componentes, bandera):
+    for item in self.componentes_deshabilitables_evidencias:
+      if type(item) is RepeatingPanel and len(item.items) > 0:
+        for row_panel in item.get_components():
+          for componente in row_panel.get_components():
+            if type(componente) is Link:
+              componente.visible = True
+      else:
+        item.enabled = True
+  
   def button_nuevo_reporte_click(self, **event_args):
     items = list(app_tables.alertas_calidad_registros.search(registro_principal=True, status_form_8d=q.any_of(None, False)))
     items.sort(key=lambda d:d['fecha_alerta'], reverse=True)
