@@ -211,14 +211,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
         if self.usuario_erp != self.validador:
           self.flow_panel_botones_8D_creador.visible = True
-          for item in self.componentes_deshabilitables_evidencias:
-            if type(item) is RepeatingPanel and len(item.items) > 0:
-              for row_panel in item.get_components():
-                for componente in row_panel.get_components():
-                  if type(componente) is Link:
-                    componente.visible = True
-            else:
-              item.enabled = True
+          self.habilitacion_de_componentes(self.componentes_deshabilitables_evidencias, True)
+
+      if "rechazada" in self.ultimo_registro_8d['etapa_y_status']:
+        nuevo_reg... #AQUÍ ME QUEDÉ!!!
+        self.ultimo_registro_8d['etapa_y_status'] = self.ultimo_registro_8d['etapa_y_status'].replace("rechazada", "en progreso")
       
       if "Etapa 1" in self.ultimo_registro_8d['etapa_y_status']:
         if "validada" in self.ultimo_registro_8d['etapa_y_status']:
@@ -226,14 +223,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         else:
           self.column_panel_formulario_8d_1.visible = True
           if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
-            for item in self.componentes_deshabilitables_etapa_1:
-              if type(item) is RepeatingPanel and len(item.items) > 0:
-                row_panel = item.get_components()[0]
-                for componente in row_panel.get_components():
-                  if type(componente) is Link:
-                    componente.visible = True
-              else:
-                item.enabled = True
+            self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_1, True)
         
       if "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
         if "Validada" in self.ultimo_registro_8d['etapa_y_status']:
@@ -244,31 +234,32 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
             self.column_panel_formulario_8d_2.visible = True
             self.repeating_panel_aniadir_causa_raiz.visible = True
             self.repeating_panel_acciones_correctivas.visible = True
-            for item in self.componentes_deshabilitables_etapa_2:
-              if type(item) is RepeatingPanel and len(item.items) > 0:
-                row_panel = item.get_components()[0]
-                for componente in row_panel.get_components():
-                  if type(componente) is Link:
-                    componente.visible = True
-              else:
-                item.enabled = True
+            self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
 
       if "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
-        if "Validada" not in self.ultimo_registro_8d['etapa_y_status']:
-          self.button_etapa_1.visible = True
-          self.button_etapa_2.visible = True
-          self.column_panel_formulario_8d_3.visible = True
-          #habilitar todos los campos de la etapa 2
+        self.button_etapa_1.visible = True
+        self.button_etapa_2.visible = True
+        self.column_panel_formulario_8d_3.visible = True
+        if "progreso" in self.ultimo_registro_8d['etapa_y_status'] or 'rechazada' in self.ultimo_registro_8d['etapa_y_status']:
+          self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_3, True)
       
-  def habilitacion_de_componentes(lista_componentes, bandera):
+  def habilitacion_de_componentes(self, lista_componentes, bandera):
     for item in self.componentes_deshabilitables_evidencias:
       if type(item) is RepeatingPanel and len(item.items) > 0:
-        for row_panel in item.get_components():
-          for componente in row_panel.get_components():
-            if type(componente) is Link:
-              componente.visible = True
+        if not bandera:
+          item.items = []
+        else:
+          for row_panel in item.get_components():
+            for componente in row_panel.get_components():
+              if type(componente) is Link:
+                componente.visible = bandera
       else:
-        item.enabled = True
+        item.enabled = bandera
+        if not bandera:
+          if type(item) in (TextBox,TextArea,Label):
+            item.text = ""
+          elif type(item) is DatePicker:
+            item.date = None
   
   def button_nuevo_reporte_click(self, **event_args):
     items = list(app_tables.alertas_calidad_registros.search(registro_principal=True, status_form_8d=q.any_of(None, False)))
