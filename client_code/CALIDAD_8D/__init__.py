@@ -42,7 +42,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.set_event_handler('x-click_en_evidencia', self.click_en_evidencia)
     self.set_event_handler('x-eliminar_evidencia', self.eliminar_evidencia)
     self.column_panel_nuevo_reporte.visible = False
+    self.column_panel_consulta_reportes.visible = False
     self.column_panel_formulario_8d.visible = False
+    
     self.iniciar_formulario(id_alerta)
 
   
@@ -166,7 +168,29 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
     self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
     self.column_panel_formulario_8d.visible = True
-    
+
+  def button_consultar_reportes_existentes_click(self, **event_args):
+    alertas = list(app_tables.alertas_calidad_registros.search(registro_principal=True, status_form_8d=True))
+    #alert(f"Alertas encontradas con 8D: {len(alertas)}")
+    #for alerta in alertas:
+    #  alert(alerta)
+    if alertas != None:
+      for i in range(len(alertas)):
+        alertas[i] = dict(alertas[i])
+        alertas[i]['fecha_apertura'] = str(app_tables.calidad_8d_base.get(registro_principal=True,id_alerta=alertas[i]['id_registro_alerta'])['fecha_apertura'])
+      alertas.sort(key=lambda d:d['fecha_apertura'], reverse=True)
+    else:
+      alertas = []
+    self.repeating_panel_reportes_existentes.items = alertas
+    self.label_cantidad_reportes_existentes.text = f"REGISTROS DE REPORTES 8D EXISTENTES: {len(alertas)}"
+    self.card_menu_principal.visible = False
+    self.column_panel_consulta_reportes.visible = True
+
+  def button_volver_menu_principal_2_click(self, **event_args):
+    self.column_panel_consulta_reportes.visible = False
+    self.repeating_panel_reportes_existentes.items = []
+    self.card_menu_principal.visible = True
+  
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
   def actualizar_lista_responsables(self):
@@ -1068,6 +1092,12 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.registro_8d_etapa01['registro_principal'] = False
     self.registro_8d_etapa01 = app_tables.calidad_8d_registros.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)
     Notification("Se han guardado correctamente los cambios aplicados a este registro 8D.",title="ALMACENAMIENTO EXITOSO", style="success").show()
+
+  
+
+
+  
+
 
   
 

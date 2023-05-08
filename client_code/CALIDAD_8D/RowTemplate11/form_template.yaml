@@ -1,0 +1,9 @@
+container: {type: DataRowPanel}
+components:
+- type: Link
+  properties: {}
+  name: link_folio
+  layout_properties: {column: MLMLMK}
+  data_bindings:
+  - {property: text, code: 'self.item[''folio'']'}
+is_package: true
