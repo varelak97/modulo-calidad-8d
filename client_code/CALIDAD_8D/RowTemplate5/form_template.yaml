@@ -26,7 +26,10 @@ components:
   name: text_area_porque_5
   layout_properties: {column: JDPANE}
 - type: TextArea
-  properties: {}
+  properties: {role: null, align: left, height: '', tooltip: '', placeholder: Cada 'Enter' en el texto separa las actividades...,
+    border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+    auto_expand: false, font: '', spacing_above: small, spacing_below: small, italic: false,
+    background: '', bold: false, underline: false}
   name: text_area_actividades
   layout_properties: {column: MDQZFI}
 - type: TextArea

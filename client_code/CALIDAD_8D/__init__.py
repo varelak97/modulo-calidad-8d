@@ -10,6 +10,8 @@ import string
 from datetime import datetime,date
 import anvil.media
 
+from ..VisorPDF import VisorPDF
+
 
 class CALIDAD_8D(CALIDAD_8DTemplate):
   usuario_erp = None
@@ -1374,34 +1376,34 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     nuevo_registro_8d = app_tables.calidad_8d_registros.add_row(**nuevo_registro_8d)
     registro_8d['registro_principal'] = False
     if "Etapa 3" in nuevo_registro_8d_base['etapa_y_status']:
-      nuevo_registro_8d_base['fecha_cierre'] = str(date.today())
-      nuevo_registro_8d = "Reporte 8D Terminado"
-      #correr script para generar pdf
-      #nuevo_registro_8d_base[id_pdf] = 
+      nuevo_registro_8d_base['fecha_cierre'] = date.today()
+      nuevo_registro_8d_base['etapa_y_status'] = "Reporte 8D Terminado"
+      #correr script para generar pdf y envío por correo:
+      #generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
+      #if generacion_reporte[0]:
+        #nuevo_registro_8d_base['id_pdf'] = generacion_reporte[1]
     
     app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
     self.ultimo_registro_8d['registro_principal'] = False
     self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
-    if nuevo_registro_8d_base[id_pdf] == None:
+    if nuevo_registro_8d_base['id_pdf'] == None:
       envio_email = anvil.server.call(
         'enviar_notificacion_8d',
         datos = {
           'tipo':'Aprobación',
-          'destinatario': 'a.varela@ensel.org',
+          'destinatarios': 'a.varela@ensel.org',
           'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
           'folio': self.label_ref_folio.text,
         }
       )
       if envio_email[0]:
-        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
+        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
       else:
         alert(f"El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.\n\nTipo de error: {envio_email[1]}\nMensaje de error: {envio_email[2]}", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
     else:
       pass 
-      #mostrar_pdf()
-      #Enviar correo con pdf adjunto por medio de Google Apps Script.
+      #alert(VisorPDF(nuevo_registro_8d_base['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}")
       #Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
-    Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
     self.button_8D_volver_click()
 
   def button_8D_1_rechazar_reporte_click(self, **event_args):
@@ -1430,11 +1432,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           'destinatarios': 'a.varela@ensel.org',
           'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
           'folio': self.label_ref_folio.text,
-          'detalles': text_area_rechazo.text
+          'detalles': str(text_area_rechazo.text).replace("\n", "<p>").strip()
           }
       )
       if envio_email[0]:
-        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido rechazada.",title="REGISTRO DE RECHAZO").show()
+        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido rechazada.",title="REGISTRO DE RECHAZO").show()
       else:
         alert("El registro de rechazo se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que tiene un reporte 8D rechazado a retrabajar.", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
       registro_8d = app_tables.calidad_8d_registros.get(id_reporte_8d=nuevo_registro_8d_base['id_reporte_8d'], registro_principal=True)
@@ -1487,31 +1489,4 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     else:
       self.button_etapa_2.text = str(self.button_etapa_2.text).replace("Ocultar", "Mostrar")
       self.column_panel_formulario_8d_2.visible = False
-
-  
-
-  
-
-
-
-            
-    
-
-
-
-
-
-
-    
-
-  
-
-
-  
-
-
-  
-
-
-  
-
+      

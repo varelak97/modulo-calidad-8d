@@ -80,7 +80,7 @@ class RowTemplate4(RowTemplate4Template):
     self.depurar_text_area(self.text_area_porque_5)
 
   def text_area_actividades_lost_focus(self, **event_args):
-    self.depurar_text_area(self.text_area_activideades)
+    self.depurar_text_area(self.text_area_actividades)
 
   def text_area_resultado_lost_focus(self, **event_args):
     self.depurar_text_area(self.text_area_resultado)

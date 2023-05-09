@@ -15,8 +15,8 @@ def enviar_notificacion_8d(datos):
       asunto = f"Reporte 8D {datos['folio']}: Rechazo de {datos['etapa']}"
       mensaje = f"La <b>{datos['etapa']} del reporte 8D {datos['folio']} ha sido RECHAZADA</b> por el(la) jefe de calidad. <p><b>Motivo del rechazo:</b> <p>{datos['detalles']}"
     elif datos['tipo'] == "Validación":
-      asunto = f"Solicitud de validación Reporte 8D: {datos['folio']}"
-      mensaje = f"El <b>reporte 8D</b> correspondiente a la alerta de calidad con folio <b>{datos['folio']}</b> ha sido enviada a validación. <p>Ingresa al portal de Ensel para aprobarla o rechazarla."
+      asunto = f"Solicitud de validación: Reporte 8D {datos['folio']} {datos['etapa']}"
+      mensaje = f"La <b> {datos['etapa']} de reporte 8D</b> correspondiente a la alerta de calidad con folio <b>{datos['folio']}</b> ha sido enviada a validación. <p>Ingresa al portal de Ensel para hacer la revisión correspondiente."
     anvil.google.mail.send(
       to = datos['destinatarios'],
       subject = asunto,
@@ -26,3 +26,12 @@ def enviar_notificacion_8d(datos):
     return [False, str(type(ex)), str(ex)]
   else:
     return [True]
+
+@anvil.server.callable
+def generacion_reporte_8D(diccionario):
+  try:
+    respuesta = json.loads(requests.post("https://script.google.com/macros/s/AKfycbyCGnkKc8EWEbD28dpuGSK81xUzBTHVPs73INRFL1K-I7cqti8AtAQRA-UtKSPE3Qf7jQ/exec", data=diccionario).text)['status']
+    if str(respuesta['status']).upper() == "OK":
+      return [True, respuesta['id_pdf']]
+  except Exception as ex:
+    return [False, str(type(ex)), str(ex)]

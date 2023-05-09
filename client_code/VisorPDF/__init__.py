@@ -1,0 +1,16 @@
+from ._anvil_designer import VisorPDFTemplate
+from anvil import *
+import anvil.server
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
+import anvil.tables as tables
+import anvil.tables.query as q
+from anvil.tables import app_tables
+
+class VisorPDF(VisorPDFTemplate):
+  def __init__(self, id, **properties):
+    # Set Form properties and Data Bindings.
+    self.init_components(**properties)
+
+    iframe = jQuery("<iframe width='100%' height='800px'>").attr("src",f"https://drive.google.com/uc?id={id}&embedded=true")
+    iframe.appendTo(get_dom_node(self.column_panel_visor_pdf))
