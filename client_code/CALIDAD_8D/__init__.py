@@ -1,5 +1,6 @@
 from ._anvil_designer import CALIDAD_8DTemplate
 from anvil import *
+import anvil.server
 import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files
 import anvil.tables as tables
@@ -28,7 +29,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.init_components(**properties)
     self.usuario_erp = empleado
     
-      
     self.set_event_handler('x-folio_nuevo_reporte_click', self.folio_nuevo_reporte_click)
     self.set_event_handler('x-folio_reporte_existente_click', self.folio_reporte_existente_click)
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
@@ -1342,7 +1342,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
   def button_8D_1_aprobar_reporte_click(self, **event_args):
     nuevo_registro_8d_base = dict(self.ultimo_registro_8d).copy()
-    nuevo_registro_8d_base['etapa_y_status'] = "Reporte 8D Terminado" if "Etapa 3" in nuevo_registro_8d_base['etapa_y_status'] else "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": validada"
+    nuevo_registro_8d_base['etapa_y_status'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": validada"
     nuevo_registro_8d_base['cambios_realizados'] = "Solicitud de validación aprobatoria"
     nuevo_registro_8d_base['usuario_que_registra'] = self.usuario_erp
     nuevo_registro_8d_base['marca_de_tiempo'] = datetime.now()
@@ -1355,17 +1355,20 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     registro_8d['registro_principal'] = False
     if "Etapa 3" in nuevo_registro_8d_base['etapa_y_status']:
       nuevo_registro_8d_base['fecha_cierre'] = str(date.today())
+      nuevo_registro_8d = "Reporte 8D Terminado"
       #correr script para generar pdf
       #nuevo_registro_8d_base[id_pdf] = 
     
     app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
     self.ultimo_registro_8d['registro_principal'] = False
     self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
-    #aquí va el escript para enviar correo.
-    #if nuevo_registro_8d_base[id_pdf] != None:
+    if nuevo_registro_8d_base[id_pdf] == None:
+      pass
+    else:
+      pass
       #mostrar_pdf()
       #Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
-    Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
+    Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
     self.button_8D_volver_click()
 
   def button_8D_1_rechazar_reporte_click(self, **event_args):

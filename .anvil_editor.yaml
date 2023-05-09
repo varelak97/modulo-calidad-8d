@@ -15,7 +15,8 @@ unique_ids:
     A_Inicio: '1681145079253807894472554.7594'
     CALIDAD_8D.RowTemplate5: '1682010484340928159197439.3026'
   modules: {}
-  server_modules: {}
+  server_modules:
+    ServerModule1: '1683643524161670097975700.6573'
   assets:
     standard-page.html: JBRWFHSIQHWXVC5RWB7XG2IEWNUZHKKJ
     theme.css: PC7JP5YLEGHI5J4SCAFEHGFTRRGR64ES
