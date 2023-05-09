@@ -212,7 +212,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
       self.flow_panel_botones_8D_creador.visible = False
       self.flow_panel_botones_8D_validador.visible = False
-      alert(self.ultimo_registro_8d['etapa_y_status'] + self.usuario_erp + self.validador)
+      
       if "Terminado" not in self.ultimo_registro_8d['etapa_y_status']:
         if "validación" in self.ultimo_registro_8d['etapa_y_status']:
           if self.usuario_erp == self.validador:
@@ -245,7 +245,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
         else:
           self.column_panel_formulario_8d_1.visible = True
-          if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
+          if "validación" not in self.ultimo_registro_8d['etapa_y_status'] and self.usuario_erp != self.validador:
             self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_1, True)
         
       if "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
@@ -264,13 +264,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
             self.repeating_panel_aniadir_causa_raiz.visible = True
             self.repeating_panel_acciones_correctivas.visible = True
-            self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
+            if self.usuario_erp != self.validador:
+              self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
 
       if "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
         self.button_etapa_1.visible = True
         self.button_etapa_2.visible = True
         self.column_panel_formulario_8d_3.visible = True
-        if "progreso" in self.ultimo_registro_8d['etapa_y_status'] or 'rechazada' in self.ultimo_registro_8d['etapa_y_status']:
+        if ("progreso" in self.ultimo_registro_8d['etapa_y_status'] or 'rechazada' in self.ultimo_registro_8d['etapa_y_status']) and self.usuario_erp != self.validador:
           self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_3, True)
       
       if "Terminado" in self.ultimo_registro_8d['etapa_y_status']:
@@ -311,6 +312,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.repeating_panel_nuevo_reporte.items = []
     self.card_menu_principal.visible = True
 
+  def button_actualizar_alertas_click(self, **event_args):
+    self.button_nuevo_reporte_click()
+  
   def folio_nuevo_reporte_click(self, folio, **event_args):
     self.button_volver_menu_principal_click()
     self.card_menu_principal.visible = False
@@ -342,6 +346,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.repeating_panel_reportes_existentes.items = []
     self.card_menu_principal.visible = True
 
+  def button_actualizar_reportes_8D_click(self, **event_args):
+    self.button_consultar_reportes_existentes_click()
+  
   def folio_reporte_existente_click(self, folio, **event_args): 
     self.button_volver_menu_principal_2_click()
     self.card_menu_principal.visible = False
@@ -567,6 +574,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "departamento": self.drop_down_departamento.selected_value
     }
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos, self.label_cantidad_integrantes)
+    
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, self.repeating_panel_equipo_de_trabajo.items, self.label_cantidad_integrantes)
     self.actualizar_lista_responsables()
     lista_repeating_panels_responsables = [
@@ -580,7 +588,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       for i in range(len(items)):
         if items[i]['responsable'] == dict_datos_anteriores['nombre_integrante']:
           items[i]['responsable'] = self.text_box_integrante.text
-      repeating_panel.items = items
+      self.actualizar_repeating_panel(repeating_panel,items,None)
+      for row_panel in repeating_panel.get_components():
+        for componente in row_panel.get_components():
+          if type(componente) is Link:
+            componente.visible = True
     self.button_cancelar_cambios_integrante_click()
 
   def button_cancelar_cambios_integrante_click(self, **event_args):
@@ -1404,6 +1416,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     else:
       self.button_etapa_2.text = str(self.button_etapa_2.text).replace("Ocultar", "Mostrar")
       self.column_panel_formulario_8d_2.visible = False
+
+  
+
+  
+
 
 
             
