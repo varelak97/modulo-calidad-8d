@@ -262,10 +262,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           self.button_etapa_1.visible = True
           self.column_panel_formulario_8d_2.visible = True
           if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
-            self.repeating_panel_aniadir_causa_raiz.visible = True
+            self.repeating_panel_aniadir_causa_raiz.visible = False
             self.repeating_panel_acciones_correctivas.visible = True
             if self.usuario_erp != self.validador:
               self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
+              self.repeating_panel_aniadir_causa_raiz.visible = True
 
       if "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
         self.button_etapa_1.visible = True
@@ -291,6 +292,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
             for componente in row_panel.get_components():
               if type(componente) is Link:
                 componente.visible = bandera
+              elif type(componente) is FlowPanel:
+                for link in componente.get_components():
+                  link.visible = bandera
       else:
         item.enabled = bandera
         if not bandera:
@@ -418,7 +422,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items_iniciales = list(repeating_panel.items)
       items = list(filter(lambda d:d['partida'] != partida, items_iniciales)) #¿Validar por puro nombre o también por depto?
       self.actualizar_repeating_panel(repeating_panel, items, label_cantidad_registros)
-
+    for row_panel in repeating_panel.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
+        elif type(componente) is FlowPanel:
+          for link in componente.get_components():
+            link.visible = True
+              
   def editar_renglon_repeating_panel(self, repeating_panel, partida, card_formulario, label_encabezado_formulario, componentes_formulario, button_agregar, column_panel_guardar_cambios):
     indice_renglon_de_interes = partida - 1
     self.pintar_renglon_en_repeating_panel(repeating_panel, indice_renglon_de_interes, True, card_formulario, label_encabezado_formulario)
@@ -868,13 +879,25 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     items = list(self.repeating_panel_causa_raiz.items)
     del items[partida_a_eliminar - 1]
     self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items, self.label_cantidad_sintomas)
-    
+    for row_panel in self.repeating_panel_causa_raiz.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
+        elif type(componente) is FlowPanel:
+          for link in componente.get_components():
+            link.visible = True
 
   def editar_causa_raiz_click(self, datos_actualizados, **event_args):
     items = list(self.repeating_panel_causa_raiz.items)
     items[datos_actualizados['partida'] - 1] = datos_actualizados
     self.actualizar_repeating_panel(self.repeating_panel_causa_raiz, items, self.label_cantidad_sintomas)
-
+    for row_panel in self.repeating_panel_causa_raiz.get_components():
+      for componente in row_panel.get_components():
+        if type(componente) is Link:
+          componente.visible = True
+        elif type(componente) is FlowPanel:
+          for link in componente.get_components():
+            link.visible = True
 
   #--------FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DEL PASO 5 -------
   #-------------------------** INICIO **------------------------------------
