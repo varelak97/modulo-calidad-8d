@@ -1344,9 +1344,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       nuevo_registro['comentarios'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " enviada a validación."
       envio_email = anvil.server.call(
           'enviar_notificacion_8d',
-          datos = {
+          {
             'tipo':'Validación',
-            'destinatario': self.email_validador,
+            'destinatarios': self.email_validador,
             'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
             'folio': self.label_ref_folio.text
           }
@@ -1354,7 +1354,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       if envio_email[0]:
         Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido enviada a validación.",title="ENVÍO DE VALIDACIÓN EXITOSO").show()
       else:
-        alert("El registro se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al jefe de calidad que tiene un reporte 8D por validar.", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True)
+        alert(f"El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.\n\nTipo de error: {envio_email[1]}\nMensaje de error: {envio_email[2]}", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
 
   def button_8D_1_validar_click(self, **event_args):
     self.guardar_progreso(True)
@@ -1427,7 +1427,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'enviar_notificacion_8d',
         datos = {
           'tipo':'Rechazo',
-          'destinatario': 'a.varela@ensel.org',
+          'destinatarios': 'a.varela@ensel.org',
           'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
           'folio': self.label_ref_folio.text,
           'detalles': text_area_rechazo.text
