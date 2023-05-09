@@ -24,6 +24,6 @@ def enviar_notificacion_8d(datos):
       html = mensaje + "<p><p><b>Sistema ERP Ensel Technologies.</b>"
     )
   except Exception as ex:
-    return [False, ex]
+    return [False, str(type(ex)), str(ex)]
   else:
     return [True]

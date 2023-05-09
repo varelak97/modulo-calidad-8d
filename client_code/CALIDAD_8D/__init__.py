@@ -148,6 +148,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           id_reporte_8d=id_reporte_8d,
           registro_principal=True,
           cambios_realizados="Generación de 8D",
+          equipo_de_trabajo=[],
+          acciones_de_contencion=[],
+          inventarios=[],
+          analisis_5_porques=[],
+          causa_raiz="",
+          acciones_correctivas=[],
+          validacion_eficacia=[],
+          prevencion_recurrencia=[],
           evidencias=[],
           usuario_que_registra=self.usuario_erp,
           marca_de_tiempo=datetime.now()
@@ -1387,7 +1395,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       if envio_email[0]:
         Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
       else:
-        alert("El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
+        alert(f"El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.\n\nTipo de error: {envio_email[1]}\nMensaje de error: {envio_email[2]}", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
     else:
       pass 
       #mostrar_pdf()
