@@ -20,6 +20,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
   validador = "ADAYELY BELLO SUASTEGUI"
+  email_validador = 'f.cortes@ensel.org'
   componentes_deshabilitables_etapa_1 = None
   componentes_deshabilitables_etapa_2 = None
   componentes_deshabilitables_etapa_3 = None
@@ -1333,8 +1334,19 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.ultimo_registro_8d['registro_principal'] = False
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
       nuevo_registro['comentarios'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " enviada a validación."
-      #aquí va el escript para enviar correo.
-      Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido enviada a validación.",title="ENVÍO DE VALIDACIÓN EXITOSO").show()
+      envio_email = anvil.server.call(
+          'enviar_notificacion_8d',
+          datos = {
+            'tipo':'Validación',
+            'destinatario': self.email_validador,
+            'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
+            'folio': self.label_ref_folio.text
+          }
+        )
+      if envio_email[0]:
+        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido enviada a validación.",title="ENVÍO DE VALIDACIÓN EXITOSO").show()
+      else:
+        alert("El registro se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al jefe de calidad que tiene un reporte 8D por validar.", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True)
 
   def button_8D_1_validar_click(self, **event_args):
     self.guardar_progreso(True)
@@ -1363,10 +1375,23 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.ultimo_registro_8d['registro_principal'] = False
     self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
     if nuevo_registro_8d_base[id_pdf] == None:
-      pass
+      envio_email = anvil.server.call(
+        'enviar_notificacion_8d',
+        datos = {
+          'tipo':'Aprobación',
+          'destinatario': 'a.varela@ensel.org',
+          'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
+          'folio': self.label_ref_folio.text,
+        }
+      )
+      if envio_email[0]:
+        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
+      else:
+        alert("El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
     else:
-      pass
+      pass 
       #mostrar_pdf()
+      #Enviar correo con pdf adjunto por medio de Google Apps Script.
       #Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
     Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
     self.button_8D_volver_click()
@@ -1390,8 +1415,20 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
       self.ultimo_registro_8d['registro_principal'] = False
       self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
-      #aquí va el escript para enviar correo.
-      Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido rechazada.",title="REGISTRO DE RECHAZO").show()
+      envio_email = anvil.server.call(
+        'enviar_notificacion_8d',
+        datos = {
+          'tipo':'Rechazo',
+          'destinatario': 'a.varela@ensel.org',
+          'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
+          'folio': self.label_ref_folio.text,
+          'detalles': text_area_rechazo.text
+          }
+      )
+      if envio_email[0]:
+        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + "del reporte 8D ha sido rechazada.",title="REGISTRO DE RECHAZO").show()
+      else:
+        alert("El registro de rechazo se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que tiene un reporte 8D rechazado a retrabajar.", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
       registro_8d = app_tables.calidad_8d_registros.get(id_reporte_8d=nuevo_registro_8d_base['id_reporte_8d'], registro_principal=True)
       nuevo_registro_8d = dict(registro_8d).copy()
       nuevo_registro_8d['comentarios'] = nuevo_registro_8d_base['etapa_y_status']
