@@ -1039,7 +1039,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         "actividad": self.text_area_eficacia_acciones.text,
         "responsable": self.drop_down_responsable_eficacia_acciones.selected_value,
         "fecha_planeada": f"{self.date_picker_fecha_planeada_eficacia_acciones.date}",
-        "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_eficacia_acciones.date}" if self.date_picker_fecha_alcanzada_eficacia_acciones.date != None else "Pendiente"
+        "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_eficacia_acciones.date}" if self.date_picker_fecha_alcanzada_eficacia_acciones.date != None else "Pendiente",
+        "check": self.check_box_check.checked
       }
     )
     self.actualizar_repeating_panel(self.repeating_panel_eficacia_acciones, items, self.label_cantidad_eficacia_acciones)
