@@ -228,6 +228,52 @@ components:
     name: spacer_11
     layout_properties: {grid_position: 'SFGWKU,XGUGFN', full_width_row: true}
 - type: ColumnPanel
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"YBQSKF":2,"GEEMFJ":56,"ZLWDEU":2}',
+    spacing_below: small, background: ''}
+  name: column_panel_historial
+  layout_properties: {grid_position: 'AUTTMO,DIOMRR', full_width_row: true}
+  components:
+  - type: Spacer
+    properties: {height: 32}
+    name: spacer_12
+    layout_properties: {grid_position: 'JGXUGZ,YBQSKF', full_width_row: true}
+  - type: ColumnPanel
+    properties: {role: card, col_widths: '{}'}
+    name: card_historial
+    layout_properties: {grid_position: 'JGXUGZ,GEEMFJ', full_width_row: true}
+    components:
+    - type: DataGrid
+      properties:
+        role: null
+        columns:
+        - {id: CPCJHD, title: Pt, data_key: partida, $$hashKey: 'object:83624'}
+        - {id: HUXONV, title: Integrantes, data_key: integrantes, $$hashKey: 'object:83625'}
+        - {id: UCBVTI, title: Column 3, data_key: column_3, $$hashKey: 'object:83626'}
+        auto_header: true
+        tooltip: ''
+        border: ''
+        foreground: ''
+        rows_per_page: 20
+        visible: true
+        wrap_on: never
+        show_page_controls: true
+        spacing_above: small
+        spacing_below: small
+        background: ''
+      name: data_grid_2
+      layout_properties: {grid_position: 'AQVCZV,YSTCHI'}
+      components:
+      - type: RepeatingPanel
+        properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate12}
+        name: repeating_panel_1
+        layout_properties: {}
+  - type: Spacer
+    properties: {visible: true, spacing_above: small, spacing_below: small, height: 32,
+      tooltip: ''}
+    name: spacer_13
+    layout_properties: {grid_position: 'JGXUGZ,ZLWDEU', full_width_row: true}
+- type: ColumnPanel
   properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
     spacing_below: small, background: ''}

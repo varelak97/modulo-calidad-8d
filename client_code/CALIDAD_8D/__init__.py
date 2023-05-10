@@ -34,6 +34,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     
     self.set_event_handler('x-folio_nuevo_reporte_click', self.folio_nuevo_reporte_click)
     self.set_event_handler('x-folio_reporte_existente_click', self.folio_reporte_existente_click)
+    
     self.set_event_handler('x-eliminar_integrante_click', self.eliminar_integrante_click)
     self.set_event_handler('x-editar_integrante_click', self.editar_integrante_click)
     self.set_event_handler('x-eliminar_actividad_click', self.eliminar_actividad_click)
@@ -365,6 +366,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.button_consultar_reportes_existentes_click()
   
   def folio_reporte_existente_click(self, folio, **event_args): 
+    #Ver hisotrial...
+    
     self.button_volver_menu_principal_2_click()
     self.card_menu_principal.visible = False
     alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
@@ -606,10 +609,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos, self.label_cantidad_integrantes)
     
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, self.repeating_panel_equipo_de_trabajo.items, self.label_cantidad_integrantes)
-    for row_panel in self.repeating_panel_equipo_de_trabajo.get_components():
-        for componente in row_panel.get_components():
-          if type(componente) is Link:
-            componente.visible = True
             
     self.actualizar_lista_responsables()
     lista_repeating_panels_responsables = [
@@ -618,12 +617,17 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.repeating_panel_eficacia_acciones,
       self.repeating_panel_prevencion_recurrencia
     ]
+            
     for repeating_panel in lista_repeating_panels_responsables:
       items = list(repeating_panel.items)
       for i in range(len(items)):
         if items[i]['responsable'] == dict_datos_anteriores['nombre_integrante']:
           items[i]['responsable'] = self.text_box_integrante.text
       self.actualizar_repeating_panel(repeating_panel,items,None)
+      for row_panel in repeating_panel.get_components():
+        for componente in row_panel.get_components():
+          if type(componente) is Link:
+            componente.visible = True
       
     self.button_cancelar_cambios_integrante_click()
 
@@ -1398,7 +1402,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.date_picker_fecha_cierre.date = nuevo_registro_8d_base['fecha_cierre']
       nuevo_registro_8d_base['etapa_y_status'] = "Reporte 8D Terminado"
       #creador = app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra']
-      registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=nuevo_registro_8d['id_alerta'], registro_principal=True)
+      registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=nuevo_registro_8d_base['id_alerta'], registro_principal=True)
       datos = {
         'folio': self.label_ref_folio.text,
         'numero_de_parte': self.label_ref_numero_de_parte.text,
@@ -1412,11 +1416,12 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'descripcion_del_problema': self.text_area_ref_defecto.text,
         'tipo_alerta': self.label_ref_tipo_reporte.text,
         'tipo_alerta_otro': '',
-        'id_alerta':nuevo_registro_8d['id_alerta'],
+        'id_alerta':nuevo_registro_8d_base['id_alerta'],
         'nombre_alerta': registro_alerta['nombre_registro'],
         'condicion_rechazada_1': registro_alerta['condicion_rechazada_1'],
         'condicion_rechazada_2': registro_alerta['condicion_rechazada_2'],
         'id_folder_evidencias':nuevo_registro_8d['id_folder_evidencias'],
+        'evidencias': [r['evidencia'] for r in nuevo_registro_8d['evidencias']],
         'acciones_de_contencion': nuevo_registro_8d['acciones_de_contencion'],
         'inventarios': nuevo_registro_8d['inventarios'],
         'analisis_5_porques': nuevo_registro_8d['analisis_5_porques'],
