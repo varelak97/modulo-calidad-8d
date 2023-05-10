@@ -606,7 +606,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos, self.label_cantidad_integrantes)
     
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, self.repeating_panel_equipo_de_trabajo.items, self.label_cantidad_integrantes)
-    for row_panel in repeating_panel_equipo_de_trabajo.get_components():
+    for row_panel in self.repeating_panel_equipo_de_trabajo.get_components():
         for componente in row_panel.get_components():
           if type(componente) is Link:
             componente.visible = True
