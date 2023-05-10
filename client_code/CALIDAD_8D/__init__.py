@@ -606,6 +606,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_equipo_de_trabajo, dict_datos_nuevos, self.label_cantidad_integrantes)
     
     self.actualizar_repeating_panel(self.repeating_panel_equipo_de_trabajo, self.repeating_panel_equipo_de_trabajo.items, self.label_cantidad_integrantes)
+    for row_panel in repeating_panel_equipo_de_trabajo.get_components():
+        for componente in row_panel.get_components():
+          if type(componente) is Link:
+            componente.visible = True
+            
     self.actualizar_lista_responsables()
     lista_repeating_panels_responsables = [
       self.repeating_panel_acciones_de_contencion,
@@ -619,10 +624,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         if items[i]['responsable'] == dict_datos_anteriores['nombre_integrante']:
           items[i]['responsable'] = self.text_box_integrante.text
       self.actualizar_repeating_panel(repeating_panel,items,None)
-      for row_panel in repeating_panel.get_components():
-        for componente in row_panel.get_components():
-          if type(componente) is Link:
-            componente.visible = True
+      
     self.button_cancelar_cambios_integrante_click()
 
   def button_cancelar_cambios_integrante_click(self, **event_args):
