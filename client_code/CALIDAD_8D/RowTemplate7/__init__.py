@@ -24,6 +24,8 @@ class RowTemplate7(RowTemplate7Template):
     componentes = self.get_components()
     if accion == "eliminar_renglon":
       evento = 'x-eliminar_validacion_eficacia_click'
+      #self.parent.parent.parent.parent.parent.parent.parent.raise_event(evento, referencias=[componentes[3].text, componentes[2].checked])
     elif accion == "editar_renglon":
       evento = 'x-editar_validacion_eficacia_click'
+      #self.parent.parent.parent.parent.parent.parent.parent.raise_event(evento, referencia=componentes[3].text)
     self.parent.parent.parent.parent.parent.parent.parent.raise_event(evento, referencia=componentes[3].text)

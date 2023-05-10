@@ -483,7 +483,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       if renglon.background == self.color_resaltado:
         renglon_de_interes = renglon
         break
-    i = renglon_de_interes.get_components()[2].text #[0] = link_eliminar; [1] = link_editar; [2] = "label"_primer_columna
+    if repeating_panel is self.repeating_panel_eficacia_acciones:
+      j = 3
+    else:
+      j = 2
+    i = renglon_de_interes.get_components()[j].text #[0] = link_eliminar; [1] = link_editar; [2] = check_box; [3] = "label"_primer_columna
     items = repeating_panel.items
     dicc_datos_viejos = items[i - 1].copy()
     for llave in dicc_datos_nuevos.keys():
@@ -1081,7 +1085,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         [self.text_area_eficacia_acciones, "actividad"],
         [self.drop_down_responsable_eficacia_acciones, "responsable"],
         [self.date_picker_fecha_planeada_eficacia_acciones, "fecha_planeada"],
-        [self.date_picker_fecha_alcanzada_eficacia_acciones, "fecha_alcanzada"]
+        [self.date_picker_fecha_alcanzada_eficacia_acciones, "fecha_alcanzada"],
+        [self.check_box_check, "check"]
       ],
       button_agregar = self.button_agregar_eficacia_acciones,
       column_panel_guardar_cambios = self.column_panel_guardar_cambios_eficacia_acciones
