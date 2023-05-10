@@ -94,6 +94,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.drop_down_responsable_eficacia_acciones,
       self.date_picker_fecha_planeada_eficacia_acciones,
       self.date_picker_fecha_alcanzada_eficacia_acciones,
+      self.check_box_check,
       self.repeating_panel_eficacia_acciones,
       self.text_area_prevencion_recurrencia,
       self.drop_down_responsable_prevencion_recurrencia,
@@ -451,6 +452,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         componentes_formulario[i][0].selected_value = item[componentes_formulario[i][1]]
       elif type(componentes_formulario[i][0]) is DatePicker:
         componentes_formulario[i][0].date = None if item[componentes_formulario[i][1]] == "Pendiente" else item[componentes_formulario[i][1]]
+      elif type(componentes_formulario[i][0]) is CheckBox:
+        componentes_formulario[i][0].checked = item[componentes_formulario[i][1]]
     button_agregar.visible = False
     column_panel_guardar_cambios.visible = True
 
@@ -501,6 +504,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         componente.selected_value = None
       elif type(componente) is DatePicker:
         componente.date = None
+      elif type(componente) is CheckBox:
+        componente.checked = False
     button_agregar.visible = True
 
   #---FUNCIONES CORRESPONDIENTES A OBJETOS GRÁFICOS DE LA INFO BASE---------
@@ -969,7 +974,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         [self.text_area_accion_correctiva, "accion"],
         [self.drop_down_responsable_accion_correctiva, "responsable"],
         [self.date_picker_fecha_planeada_accion_correctiva, "fecha_planeada"],
-        [self.date_picker_fecha_alcanzada_accion_correctiva, "fecha_alcanzada"]
+        [self.date_picker_fecha_alcanzada_accion_correctiva, "fecha_alcanzada"],
+        [self.check_box_check, 'check']
       ],
       button_agregar = self.button_agregar_accion_correctiva,
       column_panel_guardar_cambios = self.column_panel_guardar_cambios_accion_correctiva
@@ -981,7 +987,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "accion": self.text_area_accion_correctiva.text,
       "responsable": self.drop_down_responsable_accion_correctiva.selected_value,
       "fecha_planeada": f"{self.date_picker_fecha_planeada_accion_correctiva.date}",
-      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_accion_correctiva.date}" if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente"
+      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_accion_correctiva.date}" if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente",
+      'check': self.check_box_check.checked
     }
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_correctivas, dict_datos_nuevos,self.label_cantidad_acciones_correctivas)
     self.button_cancelar_cambios_accion_correctiva_click()
@@ -1051,6 +1058,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.drop_down_responsable_eficacia_acciones.selected_value = None
     self.date_picker_fecha_planeada_eficacia_acciones.date = None
     self.date_picker_fecha_alcanzada_eficacia_acciones.date = None
+    self.check_box_check.checked = False
     self.evaluar_boton_aniadir_eficacia_acciones()
     self.text_area_eficacia_acciones.focus()
 
@@ -1085,7 +1093,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "actividad": self.text_area_eficacia_acciones.text,
       "responsable": self.drop_down_responsable_eficacia_acciones.selected_value,
       "fecha_planeada": f"{self.date_picker_fecha_planeada_eficacia_acciones.date}",
-      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_eficacia_acciones.date}" if self.date_picker_fecha_alcanzada_eficacia_acciones.date != None else "Pendiente"
+      "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_eficacia_acciones.date}" if self.date_picker_fecha_alcanzada_eficacia_acciones.date != None else "Pendiente",
+      'check': self.check_box_check.checked
     }
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_eficacia_acciones, dict_datos_nuevos,self.label_cantidad_eficacia_acciones)
     self.button_cancelar_cambios_eficacia_acciones_click()
@@ -1477,12 +1486,20 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.button_8D_volver_click()
 
   def button_8D_volver_click(self, **event_args):
-    todos_los_componentes = []
-    todos_los_componentes.extend(self.componentes_deshabilitables_etapa_1)
-    todos_los_componentes.extend(self.componentes_deshabilitables_etapa_2)
-    todos_los_componentes.extend(self.componentes_deshabilitables_etapa_3)
-    todos_los_componentes.extend(self.componentes_deshabilitables_evidencias)
-    self.habilitacion_de_componentes(todos_los_componentes, False)
+    self.label_ref_lote.text = ""
+    self.label_ref_folio.text = ""
+    self.label_ref_numero_de_parte.text = ""
+    self.label_ref_cantidad.text = None
+    self.date_picker_fecha_apertura.date = None
+    self.date_picker_fecha_cierre.date = None
+    self.label_ref_descripcion_producto.text = ""
+    self.label_ref_areas.text = ""
+    todos_los_componentes_deshabilitables = []
+    todos_los_componentes_deshabilitables.extend(self.componentes_deshabilitables_etapa_1)
+    todos_los_componentes_deshabilitables.extend(self.componentes_deshabilitables_etapa_2)
+    todos_los_componentes_deshabilitables.extend(self.componentes_deshabilitables_etapa_3)
+    todos_los_componentes_deshabilitables.extend(self.componentes_deshabilitables_evidencias)
+    self.habilitacion_de_componentes(todos_los_componentes_deshabilitables, False)
     self.repeating_panel_aniadir_causa_raiz.visible = False
     self.column_panel_nuevo_reporte.visible = False
     self.column_panel_consulta_reportes.visible = False

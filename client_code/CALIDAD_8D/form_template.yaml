@@ -2268,7 +2268,7 @@ components:
             align: center
             tooltip: ''
             border: ''
-            file_types: null
+            file_types: ''
             enabled: false
             files: []
             foreground: ''
