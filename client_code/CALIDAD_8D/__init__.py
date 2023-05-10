@@ -981,7 +981,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         [self.drop_down_responsable_accion_correctiva, "responsable"],
         [self.date_picker_fecha_planeada_accion_correctiva, "fecha_planeada"],
         [self.date_picker_fecha_alcanzada_accion_correctiva, "fecha_alcanzada"],
-        [self.check_box_check, 'check']
+        #[self.check_box_check, 'check']
       ],
       button_agregar = self.button_agregar_accion_correctiva,
       column_panel_guardar_cambios = self.column_panel_guardar_cambios_accion_correctiva
@@ -1115,7 +1115,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.text_area_eficacia_acciones,
         self.drop_down_responsable_eficacia_acciones,
         self.date_picker_fecha_planeada_eficacia_acciones,
-        self.date_picker_fecha_alcanzada_eficacia_acciones
+        self.date_picker_fecha_alcanzada_eficacia_acciones,
+        self.check_box_check
       ],
       self.button_agregar_eficacia_acciones,
       self.column_panel_guardar_cambios_eficacia_acciones
@@ -1397,6 +1398,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.date_picker_fecha_cierre.date = nuevo_registro_8d_base['fecha_cierre']
       nuevo_registro_8d_base['etapa_y_status'] = "Reporte 8D Terminado"
       #creador = app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra']
+      registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=nuevo_registro_8d['id_alerta'], registro_principal=True)
       datos = {
         'folio': self.label_ref_folio.text,
         'numero_de_parte': self.label_ref_numero_de_parte.text,
@@ -1408,8 +1410,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'fecha_cierre': f"{self.date_picker_fecha_cierre.date}",
         'equipo_de_trabajo': nuevo_registro_8d['equipo_de_trabajo'],
         'descripcion_del_problema': self.text_area_ref_defecto.text,
-        'tipo_alerta': self.label_ref_tipo_reporte,
+        'tipo_alerta': self.label_ref_tipo_reporte.text,
         'tipo_alerta_otro': '',
+        'id_alerta':nuevo_registro_8d['id_alerta'],
+        'nombre_alerta': registro_alerta['nombre_registro'],
+        'condicion_rechazada_1': registro_alerta['condicion_rechazada_1'],
+        'condicion_rechazada_2': registro_alerta['condicion_rechazada_2'],
+        'id_folder_evidencias':nuevo_registro_8d['id_folder_evidencias'],
         'acciones_de_contencion': nuevo_registro_8d['acciones_de_contencion'],
         'inventarios': nuevo_registro_8d['inventarios'],
         'analisis_5_porques': nuevo_registro_8d['analisis_5_porques'],
