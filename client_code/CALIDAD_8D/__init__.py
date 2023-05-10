@@ -1498,7 +1498,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       registro_8d = app_tables.calidad_8d_registros.get(id_reporte_8d=nuevo_registro_8d_base['id_reporte_8d'], registro_principal=True)
       nuevo_registro_8d = dict(registro_8d).copy()
       nuevo_registro_8d['comentarios'] = nuevo_registro_8d_base['etapa_y_status']
-      nuevo_registro_8d['cambios_realizados'] = nuevo_registro_8d_base['cambios_realizados']
+      nuevo_registro_8d['cambios_realizados'] = "Sin cambios."#nuevo_registro_8d_base['cambios_realizados']
       nuevo_registro_8d['usuario_que_registra'] = self.usuario_erp
       nuevo_registro_8d['marca_de_tiempo'] = datetime.now()
       nuevo_registro_8d = app_tables.calidad_8d_registros.add_row(**nuevo_registro_8d)
