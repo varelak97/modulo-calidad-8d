@@ -110,7 +110,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
   
   def iniciar_formulario(self, id_alerta):
-    
     if id_alerta == None:
       self.card_menu_principal.visible = True
     else:
@@ -165,19 +164,19 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
       
-      self.label_ref_lote.text = registro_alerta['lote']
-      self.label_ref_folio.text = registro_alerta['folio']
-      self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte']
+      self.label_ref_lote.text = registro_alerta['lote'].strip()
+      self.label_ref_folio.text = registro_alerta['folio'].strip()
+      self.label_ref_numero_de_parte.text = registro_alerta['numero_de_parte'].strip()
       self.label_ref_cantidad.text = registro_alerta['cantidad']
       self.date_picker_fecha_apertura.date = self.ultimo_registro_8d['fecha_apertura']
       self.date_picker_fecha_cierre.date = self.ultimo_registro_8d['fecha_cierre']
-      self.label_ref_descripcion_producto.text = registro_alerta['descripcion_producto']
+      self.label_ref_descripcion_producto.text = registro_alerta['descripcion_producto'].strip()
       areas_involucradas = ""
       for area in registro_alerta['procesos_involucrados']:
         areas_involucradas += area +", "
       self.label_ref_areas.text = areas_involucradas[0:-2]
       self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
-      self.text_area_ref_defecto.text = registro_alerta['descripcion_problema']
+      self.text_area_ref_defecto.text = registro_alerta['descripcion_problema'].strip()
       self.label_ref_tipo_reporte.text = registro_alerta['clasificacion_alerta'][5:]
       folder_alerta = app_files.registros_alertas.get(str(registro_alerta['id_registro_alerta'])).get(registro_alerta['nombre_registro'])
       self.image_evidencia_1.source = folder_alerta.get(registro_alerta['condicion_rechazada_1'])
@@ -1378,7 +1377,34 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     registro_8d['registro_principal'] = False
     if "Etapa 3" in nuevo_registro_8d_base['etapa_y_status']:
       nuevo_registro_8d_base['fecha_cierre'] = date.today()
+      self.date_picker_fecha_cierre.date = nuevo_registro_8d_base['fecha_cierre']
       nuevo_registro_8d_base['etapa_y_status'] = "Reporte 8D Terminado"
+      #creador = app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra']
+      datos = {
+        'folio': self.label_ref_folio.text,
+        'numero_de_parte': self.label_ref_numero_de_parte.text,
+        'descripcion_producto': self.label_ref_descripcion_producto.text,
+        'lote': self.label_ref_lote.text,
+        'cantidad':self.label_ref_cantidad.text,
+        'procesos_involucrados': self.label_ref_areas.text,
+        'fecha_apertura': f"{self.date_picker_fecha_apertura.date}",
+        'fecha_cierre': f"{self.date_picker_fecha_cierre.date}",
+        'equipo_de_trabajo': nuevo_registro_8d['equipo_de_trabajo'],
+        'descripcion_del_problema': self.text_area_ref_defecto.text,
+        'tipo_alerta': self.label_ref_tipo_reporte,
+        'tipo_alerta_otro': '',
+        'acciones_de_contencion': nuevo_registro_8d['acciones_de_contencion'],
+        'inventarios': nuevo_registro_8d['inventarios'],
+        'analisis_5_porques': nuevo_registro_8d['analisis_5_porques'],
+        'causa_raiz': nuevo_registro_8d['causa_raiz'],
+        'acciones_correctivas': nuevo_registro_8d['acciones_correctivas'],
+        'validacion_eficacia': nuevo_registro_8d['validacion_eficacia'],
+        'prevencion_recurrencia': nuevo_registro_8d['prevencion_recurrencia'],
+        'creador': app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra'],
+        'validador': self.validador
+      }
+      alert(datos)
+      alert("Aquí debe correr el script para generar pdf y envío por correo")
       #correr script para generar pdf y envío por correo:
       #generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
       #if generacion_reporte[0]:
