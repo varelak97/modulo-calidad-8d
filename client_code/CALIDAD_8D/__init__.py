@@ -62,6 +62,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.column_panel_formulario_8d_2.visible = False
     self.button_etapa_3.visible = False
     self.column_panel_formulario_8d_3.visible = False
+    self.column_panel_historial.visible = False
     
     
     self.componentes_deshabilitables_etapa_1 = [
@@ -150,7 +151,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         app_tables.calidad_8d_registros.add_row(
           id_reporte_8d=id_reporte_8d,
           registro_principal=True,
-          cambios_realizados="Generación de 8D",
+          comentarios="Generación de 8D",
           equipo_de_trabajo=[],
           acciones_de_contencion=[],
           inventarios=[],
@@ -367,13 +368,41 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   
   def folio_reporte_existente_click(self, folio, **event_args): 
     #Ver hisotrial...
-    
+    """
     self.button_volver_menu_principal_2_click()
     self.card_menu_principal.visible = False
+    """
     alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
+    registros_8d = app_tables.calidad_8d_registros.search(id_reporte_8d=app_tables.calidad_8d_base.get(id_alerta=alerta_registrada['id_registro_alerta'], registro_principal=True)['id_reporte_8d'])
+    items = []
+    for i in range(len(registros_8d)):
+      partida = i + 1
+      integrantes = ""
+      for item in registros_8d[i]['equipo_de_trabajo']:
+        integrantes += f"{item['nombre_integrante']} ({item['departamento']})\n"
+      integrantes = integrantes[0:-1]
+      #alert(integrantes)
+      acciones_de_contencion = ""
+      for item in registros_8d[i]['acciones_de_contencion']:
+        acciones_de_contencion += f"Actividad: {item['actividad']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
+      acciones_de_contencion = acciones_de_contencion[0:-2]
+      #alert(integrantes + '\n\n' + acciones_de_contencion)
+      inventarios = ""
+      for item in registros_8d[i]['inventarios']:
+        inventarios += f"Inventario: {item['inventario']}\nCantidad: {item['cantidad']}\nAcción: {item['accion']}\nDisposición: {item['disposicion']}\n\n"
+      inventarios = inventarios[0:-2]
+      #alert(inventarios)
+      analisis_causa_raiz = ""
+      for item in registros_8d[i]['analisis_5_porques']:
+        analisis_causa_raiz += f"Síntoma: {item['sintoma']}\nPorque 1: {item['porque_1']}\nPorque 2: {item['porque_2']}\nPorque 3: {item['porque_3']}\nPorque 4: {item['porque_4']}\nPorque 5: {item['porque_5']}\nActividad(es): {item['actividades']}\nResultado: {item['resultado']}\n\n"
+      analisis_causa_raiz = analisis_causa_raiz[0:-2]
+      #alert(analisis_causa_raiz)
+      causa_raiz = registros_8d[i]['causa_raiz']
+    #AQUÍ ME QUEDÉ!
+    """  
     self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
     self.column_panel_formulario_8d.visible = True
-  
+    """
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
   def actualizar_lista_responsables(self):

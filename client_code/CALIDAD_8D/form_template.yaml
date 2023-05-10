@@ -228,7 +228,7 @@ components:
     name: spacer_11
     layout_properties: {grid_position: 'SFGWKU,XGUGFN', full_width_row: true}
 - type: ColumnPanel
-  properties: {role: null, tooltip: '', border: '', foreground: '', visible: false,
+  properties: {role: null, tooltip: '', border: '', foreground: '', visible: true,
     wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"YBQSKF":2,"GEEMFJ":56,"ZLWDEU":2}',
     spacing_below: small, background: ''}
   name: column_panel_historial
@@ -243,13 +243,52 @@ components:
     name: card_historial
     layout_properties: {grid_position: 'JGXUGZ,GEEMFJ', full_width_row: true}
     components:
+    - type: Button
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+        foreground: '', visible: true, text: Volver, font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: 'fa:arrow-left'}
+      name: button_volver_menu_principal_2_copy
+      layout_properties:
+        col_widths: {}
+        grid_position: FXUBIY,RZIZGA
+    - type: Label
+      properties: {role: headline, align: center, tooltip: '', border: '', foreground: 'theme:Primary
+          700', visible: true, text: '', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+        underline: false, icon: ''}
+      name: label_folio_historial
+      layout_properties: {grid_position: 'HCZWDT,SBSVXC'}
     - type: DataGrid
       properties:
-        role: null
+        role: wide
         columns:
-        - {id: CPCJHD, title: Pt, data_key: partida, $$hashKey: 'object:83624'}
-        - {id: HUXONV, title: Integrantes, data_key: integrantes, $$hashKey: 'object:83625'}
-        - {id: UCBVTI, title: Column 3, data_key: column_3, $$hashKey: 'object:83626'}
+        - {id: CPCJHD, title: Pt, data_key: partida, $$hashKey: 'object:83624', width: '50'}
+        - {id: HUXONV, title: Equipo de Trabajo, data_key: integrantes, $$hashKey: 'object:83625',
+          width: '250'}
+        - {id: UCBVTI, title: Acciones de Contención, data_key: acciones_de_contencion,
+          $$hashKey: 'object:83626', width: '250'}
+        - {id: CPUQJQ, title: Inventarios, data_key: inventarios, $$hashKey: 'object:147077',
+          width: '250'}
+        - {id: LVZVYI, title: Analisis Causa Raíz, data_key: analisis_causa_raiz,
+          $$hashKey: 'object:147079', width: '250'}
+        - {id: SYITEQ, title: Causa Raíz, data_key: causa_raiz, $$hashKey: 'object:147081',
+          width: '250'}
+        - {id: HLEGRZ, title: Acciones Correctivas, data_key: acciones_correctivas,
+          $$hashKey: 'object:147083', width: '250'}
+        - {id: XMDENA, title: Validación Eficacia Acciones Correctivas, data_key: validacion_eficacia,
+          $$hashKey: 'object:147085', width: '250'}
+        - {id: QPKBLP, title: Prevencion Recurrencia, data_key: prevencion_recurrencia,
+          $$hashKey: 'object:147087', width: '250'}
+        - {id: MVJRPL, title: Evidencias, data_key: evidencias, $$hashKey: 'object:147089',
+          width: '250'}
+        - {id: TYGYNW, title: Cambios Registrados, data_key: cambios_realizados, $$hashKey: 'object:147091'}
+        - {id: FFSNZU, title: Comentarios, data_key: comentarios, $$hashKey: 'object:147093',
+          width: '250'}
+        - {id: ECQJRU, title: Usuario que Registra, data_key: usuario_que_registra,
+          $$hashKey: 'object:147095', width: '250'}
+        - {id: KGPZIC, title: Marca Temporal, data_key: marca_de_tiempo, $$hashKey: 'object:147097',
+          width: '250'}
         auto_header: true
         tooltip: ''
         border: ''
