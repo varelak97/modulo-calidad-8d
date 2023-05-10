@@ -1244,16 +1244,17 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       items = list(self.repeating_panel_evidencias.items)
       items.append(
         {
-          "partida":len(items) + 1,
+          #"partida":len(items) + 1,
           "evidencia":self.files_evidencias[-1].name,
           "fecha":str(datetime.now())[0:19]
         }
       )
-      self.repeating_panel_evidencias.items = items
+      self.actualizar_repeating_panel(self.repeating_panel_evidencias, items, self.label_cantidad_evidencias)
       for row_panel in self.repeating_panel_evidencias.get_components():
         for componente in row_panel.get_components():
           if type(componente) is Link:
             componente.visible = True
+      
       
 
   def click_en_evidencia(self, partida, **event_args):
