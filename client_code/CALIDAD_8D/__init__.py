@@ -367,87 +367,89 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.button_consultar_reportes_existentes_click()
   
   def folio_reporte_existente_click(self, folio, **event_args): 
-    #Ver hisotrial...
-    """
-    self.button_volver_menu_principal_2_click()
-    self.card_menu_principal.visible = False
-    """
-    self.column_panel_consulta_reportes.visible = False
-    self.label_folio_historial.text = folio
-    self.column_panel_historial.visible = True
-    alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
-    registros_8d = app_tables.calidad_8d_registros.search(id_reporte_8d=app_tables.calidad_8d_base.get(id_alerta=alerta_registrada['id_registro_alerta'], registro_principal=True)['id_reporte_8d'])
-    items = []
-    for i in range(len(registros_8d)):
-      dicc = {}
-      #dicc['partida'] = i + 1
-      #partida = i + 1
-      integrantes = ""
-      for item in registros_8d[i]['equipo_de_trabajo']:
-        integrantes += f"{item['nombre_integrante']} ({item['departamento']})\n"
-      integrantes = integrantes[0:-1]
-      #alert(integrantes)
-      dicc['integrantes'] = integrantes
-      acciones_de_contencion = ""
-      for item in registros_8d[i]['acciones_de_contencion']:
-        acciones_de_contencion += f"Actividad: {item['actividad']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
-      acciones_de_contencion = acciones_de_contencion[0:-2]
-      #alert(integrantes + '\n\n' + acciones_de_contencion)
-      dicc['acciones_de_contencion'] = acciones_de_contencion
-      inventarios = ""
-      for item in registros_8d[i]['inventarios']:
-        inventarios += f"Inventario: {item['inventario']}\nCantidad: {item['cantidad']}\nAcción: {item['accion']}\nDisposición: {item['disposicion']}\n\n"
-      inventarios = inventarios[0:-2]
-      #alert(inventarios)
-      dicc['inventarios'] = inventarios
-      analisis_causa_raiz = ""
-      for item in registros_8d[i]['analisis_5_porques']:
-        analisis_causa_raiz += f"Síntoma: {item['sintoma']}\nPorque 1: {item['porque_1']}\nPorque 2: {item['porque_2']}\nPorque 3: {item['porque_3']}\nPorque 4: {item['porque_4']}\nPorque 5: {item['porque_5']}\nActividad(es): {item['actividades']}\nResultado: {item['resultado']}\n\n"
-      analisis_causa_raiz = analisis_causa_raiz[0:-2]
-      #alert(analisis_causa_raiz)
-      dicc['analisis_causa_raiz'] = analisis_causa_raiz
-      dicc['causa_raiz'] = registros_8d[i]['causa_raiz']
-      acciones_correctivas = ""
-      for item in registros_8d[i]['acciones_correctivas']:
-        acciones_correctivas += f"Acción: {item['accion']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
-      acciones_correctivas = acciones_correctivas[0:-2]
-      #alert(acciones_correctivas)
-      dicc['acciones_correctivas'] = acciones_correctivas
-      validacion_eficacia = ""
-      for item in registros_8d[i]['validacion_eficacia']:
-        validacion_eficacia += f"Actividad: {item['actividad']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\nCheck: {item['check']}\n\n"
-      validacion_eficacia = validacion_eficacia[0:-2]
-      #if len(validacion_eficacia) > 0: alert(validacion_eficacia)
-      dicc['validacion_eficacia'] = validacion_eficacia
-      prevencion_recurrencia = ""
-      for item in registros_8d[i]['prevencion_recurrencia']:
-        prevencion_recurrencia += f"Acción: {item['accion']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
-      prevencion_recurrencia = prevencion_recurrencia[0:-2]
-      #if len(prevencion_recurrencia) > 0: alert(prevencion_recurrencia)
-      dicc['prevencion_recurrencia'] = prevencion_recurrencia
-      evidencias = ""
-      for item in registros_8d[i]['evidencias']:
-        evidencias += f"{item['evidencia']}\n"
-      evidencias = evidencias[0:-1]
-      dicc['evidencias'] = evidencias
-      #if len(evidencias) > 0: alert(evidencias)
-      dicc['comentarios'] = registros_8d[i]['comentarios']
-      dicc['cambios_realizados'] = registros_8d[i]['cambios_realizados']
-      dicc['usuario_que_registra'] = registros_8d[i]['usuario_que_registra']
-      dicc['marca_de_tiempo'] = f"{str(registros_8d[i]['marca_de_tiempo'])[0:19]}"
-      items.append(dicc)
-    self.actualizar_repeating_panel(self.repeating_panel_historial, items, None)
-    i = 0
-    for row in self.repeating_panel_historial.get_components():
-      if i%2==0:
-        row.background = 'theme:Gray 100'
-      i += 1
+    respuesta = confirm(
+      content = "",
+      title = "OPERACIÓN A RELIZAR",
+      buttons = [
+        ("VER HISTORIAL\nDE MODIFICACIONES","historial"),
+        ("ACCEDER DIRECTO\nAL REPORTE", "reporte")
+      ]
+    )
+    if respuesta == "historial":
+      with Notification("Cargando registros...", title="ESPERA UN MOMENTO"):
+        self.column_panel_consulta_reportes.visible = False
+        self.label_folio_historial.text = folio
+        self.column_panel_historial.visible = True
+        alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
+        registros_8d = app_tables.calidad_8d_registros.search(id_reporte_8d=app_tables.calidad_8d_base.get(id_alerta=alerta_registrada['id_registro_alerta'], registro_principal=True)['id_reporte_8d'])
+        items = []
+        for i in range(len(registros_8d)):
+          dicc = {}
+          #dicc['partida'] = i + 1
+          #partida = i + 1
+          integrantes = ""
+          for item in registros_8d[i]['equipo_de_trabajo']:
+            integrantes += f"{item['nombre_integrante']} ({item['departamento']})\n"
+          integrantes = integrantes[0:-1]
+          #alert(integrantes)
+          dicc['integrantes'] = integrantes
+          acciones_de_contencion = ""
+          for item in registros_8d[i]['acciones_de_contencion']:
+            acciones_de_contencion += f"Actividad: {item['actividad']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
+          acciones_de_contencion = acciones_de_contencion[0:-2]
+          #alert(integrantes + '\n\n' + acciones_de_contencion)
+          dicc['acciones_de_contencion'] = acciones_de_contencion
+          inventarios = ""
+          for item in registros_8d[i]['inventarios']:
+            inventarios += f"Inventario: {item['inventario']}\nCantidad: {item['cantidad']}\nAcción: {item['accion']}\nDisposición: {item['disposicion']}\n\n"
+          inventarios = inventarios[0:-2]
+          #alert(inventarios)
+          dicc['inventarios'] = inventarios
+          analisis_causa_raiz = ""
+          for item in registros_8d[i]['analisis_5_porques']:
+            analisis_causa_raiz += f"Síntoma: {item['sintoma']}\nPorque 1: {item['porque_1']}\nPorque 2: {item['porque_2']}\nPorque 3: {item['porque_3']}\nPorque 4: {item['porque_4']}\nPorque 5: {item['porque_5']}\nActividad(es): {item['actividades']}\nResultado: {item['resultado']}\n\n"
+          analisis_causa_raiz = analisis_causa_raiz[0:-2]
+          #alert(analisis_causa_raiz)
+          dicc['analisis_causa_raiz'] = analisis_causa_raiz
+          dicc['causa_raiz'] = registros_8d[i]['causa_raiz']
+          acciones_correctivas = ""
+          for item in registros_8d[i]['acciones_correctivas']:
+            acciones_correctivas += f"Acción: {item['accion']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
+          acciones_correctivas = acciones_correctivas[0:-2]
+          #alert(acciones_correctivas)
+          dicc['acciones_correctivas'] = acciones_correctivas
+          validacion_eficacia = ""
+          for item in registros_8d[i]['validacion_eficacia']:
+            validacion_eficacia += f"Actividad: {item['actividad']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\nCheck: {item['check']}\n\n"
+          validacion_eficacia = validacion_eficacia[0:-2]
+          #if len(validacion_eficacia) > 0: alert(validacion_eficacia)
+          dicc['validacion_eficacia'] = validacion_eficacia
+          prevencion_recurrencia = ""
+          for item in registros_8d[i]['prevencion_recurrencia']:
+            prevencion_recurrencia += f"Acción: {item['accion']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
+          prevencion_recurrencia = prevencion_recurrencia[0:-2]
+          #if len(prevencion_recurrencia) > 0: alert(prevencion_recurrencia)
+          dicc['prevencion_recurrencia'] = prevencion_recurrencia
+          evidencias = ""
+          for item in registros_8d[i]['evidencias']:
+            evidencias += f"{item['evidencia']}\n"
+          evidencias = evidencias[0:-1]
+          dicc['evidencias'] = evidencias
+          #if len(evidencias) > 0: alert(evidencias)
+          dicc['comentarios'] = registros_8d[i]['comentarios']
+          dicc['cambios_realizados'] = registros_8d[i]['cambios_realizados']
+          dicc['usuario_que_registra'] = registros_8d[i]['usuario_que_registra']
+          dicc['marca_de_tiempo'] = f"{str(registros_8d[i]['marca_de_tiempo'])[0:19]}"
+          items.append(dicc)
+        self.actualizar_repeating_panel(self.repeating_panel_historial, items, None)
+        
+        
     
+    elif respuesta == "reporte":
+      self.button_volver_menu_principal_2_click() 
+      self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
+      self.column_panel_formulario_8d.visible = True
     
-    """  
-    self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
-    self.column_panel_formulario_8d.visible = True
-    """
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
   def actualizar_lista_responsables(self):
@@ -492,6 +494,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     for i in range(len(items)):
       items[i]["partida"] = i + 1
     repeating_panel.items = items
+    row_panels = self.repeating_panel.get_components()
+    for i in range(len(row_panels)):
+      if i % 2 == 0:
+        row_panels[i].background = 'theme:Gray 100'
     if label != None:
       label.text = len(items)
 
