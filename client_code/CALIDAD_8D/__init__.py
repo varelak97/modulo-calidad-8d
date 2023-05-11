@@ -248,7 +248,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
         
       if "Etapa 1" in self.ultimo_registro_8d['etapa_y_status']:
-        if "validada" in self.ultimo_registro_8d['etapa_y_status'] and  self.usuario_erp != self.validador:
+        if "validada" in self.ultimo_registro_8d['etapa_y_status'] and self.usuario_erp != self.validador:
           nuevo_registro = dict(self.ultimo_registro_8d).copy()
           nuevo_registro['etapa_y_status'] = "Etapa 2: en progreso"
           nuevo_registro['usuario_que_registra'] = self.usuario_erp
@@ -265,27 +265,23 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
               self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_1, True)
             
       if "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
-        self.button_etapa_1.visible = True
-        self.column_panel_formulario_8d_2.visible = True
-        if self.usuario_erp != self.validador:
-          if "validada" in self.ultimo_registro_8d['etapa_y_status']:
-            nuevo_registro = dict(self.ultimo_registro_8d).copy()
-            nuevo_registro['etapa_y_status'] = "Etapa 3: en progreso"
-            nuevo_registro['usuario_que_registra'] = self.usuario_erp
-            nuevo_registro['cambios_realizados'] = "Actualización de Status de Reporte 8D."
-            nuevo_registro['marca_de_tiempo'] = datetime.now()
-            nuevo_registro = app_tables.calidad_8d_base.add_row(**nuevo_registro)
-            self.ultimo_registro_8d['registro_principal'] = False
-            self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
-          else:
-            self.button_etapa_1.visible = True
-            self.column_panel_formulario_8d_2.visible = True
-            if "validación" not in self.ultimo_registro_8d['etapa_y_status']:
-              self.repeating_panel_aniadir_causa_raiz.visible = False
-              self.repeating_panel_acciones_correctivas.visible = True
-              if self.usuario_erp != self.validador:
-                self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
-                self.repeating_panel_aniadir_causa_raiz.visible = True
+        if "validada" in self.ultimo_registro_8d['etapa_y_status'] and self.usuario_erp != self.validador:
+          nuevo_registro = dict(self.ultimo_registro_8d).copy()
+          nuevo_registro['etapa_y_status'] = "Etapa 3: en progreso"
+          nuevo_registro['usuario_que_registra'] = self.usuario_erp
+          nuevo_registro['cambios_realizados'] = "Actualización de Status de Reporte 8D."
+          nuevo_registro['marca_de_tiempo'] = datetime.now()
+          nuevo_registro = app_tables.calidad_8d_base.add_row(**nuevo_registro)
+          self.ultimo_registro_8d['registro_principal'] = False
+          self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
+        else:
+          self.button_etapa_1.visible = True
+          self.column_panel_formulario_8d_2.visible = True
+          if self.usuario_erp == self.validador and "enviada a validación" in self.ultimo_registro_8d['etapa_y_status']:
+            self.habilitacion_validador(self.repeating_panel_acciones_correctivas)
+          elif self.usuario_erp != self.validador and "validación" not in self.ultimo_registro_8d['etapa_y_status']:
+            self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
+            self.repeating_panel_aniadir_causa_raiz.visible = True
 
       if "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
         self.button_etapa_1.visible = True
@@ -302,7 +298,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.column_panel_formulario_8d_3.visible = True
 
   def habilitacion_validador(self, repeating_panel):
-    rows = self.repeating_panel_acciones_de_contencion.get_components()
+    rows = repeating_panel.get_components()
     for row in rows:
       row.get_components()[1].visible = True
   
@@ -1128,6 +1124,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       column_panel_guardar_cambios = self.column_panel_guardar_cambios_accion_correctiva
     )
     self.evaluar_boton_aniadir_accion_correctiva()
+    if self.usuario_erp == self.validador:
+      self.date_picker_fecha_alcanzada_accion_correctiva.enabled = True
 
   def button_guardar_cambios_accion_correctiva_click(self, **event_args):
     dict_datos_nuevos = {
@@ -1419,6 +1417,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
   def button_8D_1_guardar_progreso_click(self, **event_args):
     self.guardar_progreso(False)
+    self.registro_8d_etapa01['comentarios'] = "Guardado sin envío a validación."
     self.button_8D_volver_click()
 
   def guardar_progreso(self, ban_validacion,**event_args):
