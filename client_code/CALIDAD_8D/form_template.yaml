@@ -264,6 +264,14 @@ components:
         role: wide
         columns:
         - {id: CPCJHD, title: Pt, data_key: partida, $$hashKey: 'object:83624', width: '50'}
+        - {id: KGPZIC, title: Marca Temporal, data_key: marca_de_tiempo, $$hashKey: 'object:147097',
+          width: '100'}
+        - {id: ECQJRU, title: Usuario, data_key: usuario_que_registra, $$hashKey: 'object:147095',
+          width: '150'}
+        - {id: FFSNZU, title: Comentarios, data_key: comentarios, $$hashKey: 'object:147093',
+          width: '150'}
+        - {id: TYGYNW, title: Cambios Registrados, data_key: cambios_realizados, $$hashKey: 'object:147091',
+          width: '200'}
         - {id: HUXONV, title: Equipo de Trabajo, data_key: integrantes, $$hashKey: 'object:83625',
           width: '250'}
         - {id: UCBVTI, title: Acciones de Contención, data_key: acciones_de_contencion,
@@ -274,20 +282,13 @@ components:
           $$hashKey: 'object:147079', width: '250'}
         - {id: SYITEQ, title: Causa Raíz, data_key: causa_raiz, $$hashKey: 'object:147081',
           width: '250'}
-        - {id: HLEGRZ, title: Acciones Correctivas, data_key: acciones_correctivas,
-          $$hashKey: 'object:147083', width: '250'}
         - {id: XMDENA, title: Validación Eficacia Acciones Correctivas, data_key: validacion_eficacia,
           $$hashKey: 'object:147085', width: '250'}
+        - {id: HLEGRZ, title: Acciones Correctivas, data_key: acciones_correctivas,
+          $$hashKey: 'object:147083', width: '250'}
         - {id: QPKBLP, title: Prevencion Recurrencia, data_key: prevencion_recurrencia,
           $$hashKey: 'object:147087', width: '250'}
         - {id: MVJRPL, title: Evidencias, data_key: evidencias, $$hashKey: 'object:147089',
-          width: '250'}
-        - {id: TYGYNW, title: Cambios Registrados, data_key: cambios_realizados, $$hashKey: 'object:147091'}
-        - {id: FFSNZU, title: Comentarios, data_key: comentarios, $$hashKey: 'object:147093',
-          width: '250'}
-        - {id: ECQJRU, title: Usuario que Registra, data_key: usuario_que_registra,
-          $$hashKey: 'object:147095', width: '250'}
-        - {id: KGPZIC, title: Marca Temporal, data_key: marca_de_tiempo, $$hashKey: 'object:147097',
           width: '250'}
         auto_header: true
         tooltip: ''
@@ -301,11 +302,11 @@ components:
         spacing_below: small
         background: ''
       name: data_grid_2
-      layout_properties: {grid_position: 'AQVCZV,YSTCHI'}
+      layout_properties: {grid_position: 'AQVCZV,YSTCHI', full_width_row: true}
       components:
       - type: RepeatingPanel
         properties: {spacing_above: none, spacing_below: none, item_template: CALIDAD_8D.RowTemplate12}
-        name: repeating_panel_1
+        name: repeating_panel_historial
         layout_properties: {}
   - type: Spacer
     properties: {visible: true, spacing_above: small, spacing_below: small, height: 32,

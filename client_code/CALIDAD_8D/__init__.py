@@ -247,7 +247,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
         
       if "Etapa 1" in self.ultimo_registro_8d['etapa_y_status']:
-        if "validada" in self.ultimo_registro_8d['etapa_y_status']:
+        if "validada" in self.ultimo_registro_8d['etapa_y_status'] and self.usuario_erp != self.validador:
           nuevo_registro = dict(self.ultimo_registro_8d).copy()
           nuevo_registro['etapa_y_status'] = "Etapa 2: en progreso"
           nuevo_registro['usuario_que_registra'] = self.usuario_erp
@@ -372,33 +372,78 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.button_volver_menu_principal_2_click()
     self.card_menu_principal.visible = False
     """
+    self.column_panel_consulta_reportes.visible = False
+    self.label_folio_historial.text = folio
+    self.column_panel_historial.visible = True
     alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
     registros_8d = app_tables.calidad_8d_registros.search(id_reporte_8d=app_tables.calidad_8d_base.get(id_alerta=alerta_registrada['id_registro_alerta'], registro_principal=True)['id_reporte_8d'])
     items = []
     for i in range(len(registros_8d)):
-      partida = i + 1
+      dicc = {}
+      #dicc['partida'] = i + 1
+      #partida = i + 1
       integrantes = ""
       for item in registros_8d[i]['equipo_de_trabajo']:
         integrantes += f"{item['nombre_integrante']} ({item['departamento']})\n"
       integrantes = integrantes[0:-1]
       #alert(integrantes)
+      dicc['integrantes'] = integrantes
       acciones_de_contencion = ""
       for item in registros_8d[i]['acciones_de_contencion']:
         acciones_de_contencion += f"Actividad: {item['actividad']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
       acciones_de_contencion = acciones_de_contencion[0:-2]
       #alert(integrantes + '\n\n' + acciones_de_contencion)
+      dicc['acciones_de_contencion'] = acciones_de_contencion
       inventarios = ""
       for item in registros_8d[i]['inventarios']:
         inventarios += f"Inventario: {item['inventario']}\nCantidad: {item['cantidad']}\nAcción: {item['accion']}\nDisposición: {item['disposicion']}\n\n"
       inventarios = inventarios[0:-2]
       #alert(inventarios)
+      dicc['inventarios'] = inventarios
       analisis_causa_raiz = ""
       for item in registros_8d[i]['analisis_5_porques']:
         analisis_causa_raiz += f"Síntoma: {item['sintoma']}\nPorque 1: {item['porque_1']}\nPorque 2: {item['porque_2']}\nPorque 3: {item['porque_3']}\nPorque 4: {item['porque_4']}\nPorque 5: {item['porque_5']}\nActividad(es): {item['actividades']}\nResultado: {item['resultado']}\n\n"
       analisis_causa_raiz = analisis_causa_raiz[0:-2]
       #alert(analisis_causa_raiz)
-      causa_raiz = registros_8d[i]['causa_raiz']
-    #AQUÍ ME QUEDÉ!
+      dicc['analisis_causa_raiz'] = analisis_causa_raiz
+      dicc['causa_raiz'] = registros_8d[i]['causa_raiz']
+      acciones_correctivas = ""
+      for item in registros_8d[i]['acciones_correctivas']:
+        acciones_correctivas += f"Acción: {item['accion']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
+      acciones_correctivas = acciones_correctivas[0:-2]
+      #alert(acciones_correctivas)
+      dicc['acciones_correctivas'] = acciones_correctivas
+      validacion_eficacia = ""
+      for item in registros_8d[i]['validacion_eficacia']:
+        validacion_eficacia += f"Actividad: {item['actividad']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\nCheck: {item['check']}\n\n"
+      validacion_eficacia = validacion_eficacia[0:-2]
+      #if len(validacion_eficacia) > 0: alert(validacion_eficacia)
+      dicc['validacion_eficacia'] = validacion_eficacia
+      prevencion_recurrencia = ""
+      for item in registros_8d[i]['prevencion_recurrencia']:
+        prevencion_recurrencia += f"Acción: {item['accion']}\nResponsable: {item['responsable']}\nFecha Planeada: {item['fecha_planeada']}\nFecha Alcanzada: {item['fecha_alcanzada']}\n\n"
+      prevencion_recurrencia = prevencion_recurrencia[0:-2]
+      #if len(prevencion_recurrencia) > 0: alert(prevencion_recurrencia)
+      dicc['prevencion_recurrencia'] = prevencion_recurrencia
+      evidencias = ""
+      for item in registros_8d[i]['evidencias']:
+        evidencias += f"{item['evidencia']}\n"
+      evidencias = evidencias[0:-1]
+      dicc['evidencias'] = evidencias
+      #if len(evidencias) > 0: alert(evidencias)
+      dicc['comentarios'] = registros_8d[i]['comentarios']
+      dicc['cambios_realizados'] = registros_8d[i]['cambios_realizados']
+      dicc['usuario_que_registra'] = registros_8d[i]['usuario_que_registra']
+      dicc['marca_de_tiempo'] = f"{str(registros_8d[i]['marca_de_tiempo'])[0:19]}"
+      items.append(dicc)
+    self.actualizar_repeating_panel(self.repeating_panel_historial, items, None)
+    i = 0
+    for row in self.repeating_panel_historial.get_components():
+      if i%2==0:
+        row.background = 'theme:Gray 100'
+      i += 1
+    
+    
     """  
     self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
     self.column_panel_formulario_8d.visible = True
@@ -1526,7 +1571,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         alert("El registro de rechazo se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que tiene un reporte 8D rechazado a retrabajar.", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
       registro_8d = app_tables.calidad_8d_registros.get(id_reporte_8d=nuevo_registro_8d_base['id_reporte_8d'], registro_principal=True)
       nuevo_registro_8d = dict(registro_8d).copy()
-      nuevo_registro_8d['comentarios'] = nuevo_registro_8d_base['etapa_y_status']
+      nuevo_registro_8d['comentarios'] = nuevo_registro_8d_base['etapa_y_status'] + "\nMotivo del Rechazo:\n" + text_area_rechazo.text
       nuevo_registro_8d['cambios_realizados'] = "Sin cambios."#nuevo_registro_8d_base['cambios_realizados']
       nuevo_registro_8d['usuario_que_registra'] = self.usuario_erp
       nuevo_registro_8d['marca_de_tiempo'] = datetime.now()
