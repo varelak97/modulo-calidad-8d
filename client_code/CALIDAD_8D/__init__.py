@@ -367,21 +367,38 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.button_consultar_reportes_existentes_click()
   
   def folio_reporte_existente_click(self, folio, **event_args): 
+    registro_alerta = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
+    registro_8d_base = app_tables.calidad_8d_base.get(id_alerta=registro_alerta['id_registro_alerta'], registro_principal=True)
+    registros_8d = app_tables.calidad_8d_registros.search(id_reporte_8d=app_tables.calidad_8d_base.get(id_alerta=registro_alerta['id_registro_alerta'], registro_principal=True)['id_reporte_8d'])
     respuesta = confirm(
       content = "",
       title = "OPERACIÓN A RELIZAR",
       buttons = [
-        ("VER HISTORIAL\nDE MODIFICACIONES","historial"),
-        ("ACCEDER DIRECTO\nAL REPORTE", "reporte")
+        ("HISTORIAL DE CAMBIOS","historial"),
+        ("ACCEDER AL REPORTE", "reporte")
       ]
     )
     if respuesta == "historial":
       with Notification("Cargando registros...", title="ESPERA UN MOMENTO"):
         self.column_panel_consulta_reportes.visible = False
+        self.button_ver_reporte.visible = False if registro_8d_base['id_pdf'] in ("",None) else True
         self.label_folio_historial.text = folio
-        self.column_panel_historial.visible = True
-        alerta_registrada = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
-        registros_8d = app_tables.calidad_8d_registros.search(id_reporte_8d=app_tables.calidad_8d_base.get(id_alerta=alerta_registrada['id_registro_alerta'], registro_principal=True)['id_reporte_8d'])
+        registro_alerta = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
+        registro_8d_base = app_tables.calidad_8d_base.get(id_alerta=registro_alerta['id_registro_alerta'], registro_principal=True)
+        
+        self.label_ref_lote_copy.text = registro_alerta['lote'].strip()
+        self.label_ref_numero_de_parte_copy.text = registro_alerta['numero_de_parte'].strip()
+        self.label_ref_cantidad_copy.text = registro_alerta['cantidad']
+        self.date_picker_fecha_apertura_copy.date = registro_8d_base['fecha_apertura']
+        self.date_picker_fecha_cierre_copy.date = registro_8d_base['fecha_cierre']
+        self.label_ref_descripcion_producto_copy.text = registro_alerta['descripcion_producto'].strip()
+        areas_involucradas = ""
+        for area in registro_alerta['procesos_involucrados']:
+          areas_involucradas += area +", "
+        self.label_ref_areas_copy.text = areas_involucradas[0:-2]
+        self.text_area_ref_defecto_copy.text = registro_alerta['descripcion_problema'].strip()
+        self.label_ref_tipo_reporte_copy.text = registro_alerta['clasificacion_alerta'][5:]
+
         items = []
         for i in range(len(registros_8d)):
           dicc = {}
@@ -441,14 +458,39 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           dicc['usuario_que_registra'] = registros_8d[i]['usuario_que_registra']
           dicc['marca_de_tiempo'] = f"{str(registros_8d[i]['marca_de_tiempo'])[0:19]}"
           items.append(dicc)
+        items.sort(key=lambda d:d['marca_de_tiempo'], reverse=True)
         self.actualizar_repeating_panel(self.repeating_panel_historial, items, None)
+        self.column_panel_historial.visible = True
         
-        
-    
     elif respuesta == "reporte":
-      self.button_volver_menu_principal_2_click() 
-      self.iniciar_formulario(alerta_registrada['id_registro_alerta'])
+      self.button_volver_menu_principal_2_click()
+      self.iniciar_formulario(registro_alerta['id_registro_alerta'])
       self.column_panel_formulario_8d.visible = True
+
+  def button_volver_menu_principal_3_click(self, **event_args):
+    self.limpiar_historial(True)
+  
+  def limpiar_historial(self, bandera_recarga_consulta_historial, **event_args):
+    self.column_panel_historial.visible = False
+    self.label_folio_historial.text = ""
+    self.label_ref_lote_copy.text = ""
+    self.label_ref_numero_de_parte_copy.text = ""
+    self.label_ref_cantidad_copy.text = ""
+    self.date_picker_fecha_apertura_copy.date = None
+    self.date_picker_fecha_cierre_copy.date = None
+    self.label_ref_descripcion_producto_copy.text = ""
+    self.label_ref_areas_copy.text = ""
+    self.text_area_ref_defecto_copy.text = ""
+    self.label_ref_tipo_reporte_copy.text = ""
+    self.repeating_panel_historial.items = []
+    if bandera_recarga_consulta_historial:
+      self.button_consultar_reportes_existentes_click()
+
+  def button_acceder_al_reporte_click(self, **event_args):
+    self.column_panel_historial.visible = False
+    self.iniciar_formulario(app_tables.alertas_calidad_registros.get(folio=self.label_folio_historial.text, registro_principal=True)['id_registro_alerta'])
+    self.limpiar_historial(False)
+    self.column_panel_formulario_8d.visible = True
     
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
@@ -494,7 +536,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     for i in range(len(items)):
       items[i]["partida"] = i + 1
     repeating_panel.items = items
-    row_panels = self.repeating_panel.get_components()
+    row_panels = repeating_panel.get_components()
     for i in range(len(row_panels)):
       if i % 2 == 0:
         row_panels[i].background = 'theme:Gray 100'
@@ -1600,6 +1642,15 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     todos_los_componentes_deshabilitables.extend(self.componentes_deshabilitables_etapa_3)
     todos_los_componentes_deshabilitables.extend(self.componentes_deshabilitables_evidencias)
     self.habilitacion_de_componentes(todos_los_componentes_deshabilitables, False)
+    self.label_cantidad_acciones_correctivas.text = "0"
+    self.label_cantidad_actividades.text = "0"
+    self.label_cantidad_eficacia_acciones.text = "0"
+    self.label_cantidad_evidencias.text = "0"
+    self.label_cantidad_integrantes.text = "0"
+    self.label_cantidad_inventarios.text = "0"
+    self.label_cantidad_sintomas.text = "0"
+    self.label_cantidad_prevencion_recurrencia.text = "0"
+    
     self.repeating_panel_aniadir_causa_raiz.visible = False
     self.column_panel_nuevo_reporte.visible = False
     self.column_panel_consulta_reportes.visible = False
@@ -1633,4 +1684,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     else:
       self.button_etapa_2.text = str(self.button_etapa_2.text).replace("Ocultar", "Mostrar")
       self.column_panel_formulario_8d_2.visible = False
+
+  
+
+
+  
+
       
