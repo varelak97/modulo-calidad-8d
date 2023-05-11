@@ -612,7 +612,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       j = 3
     else:
       j = 2
-    i = renglon_de_interes.get_components()[j].text #[0] = link_eliminar; [1] = link_editar; [2] = check_box; [3] = "label"_primer_columna
+    i = renglon_de_interes.get_components()[j].text #[0] = link_eliminar; [1] = link_editar; [2] = check_box si es que hay, de lo contrario "label"_primer_columna; en caso d que exista checkbox en [2], entonces existe [3] = "label"_primer_columna
     items = repeating_panel.items
     dicc_datos_viejos = items[i - 1].copy()
     for llave in dicc_datos_nuevos.keys():
@@ -1120,7 +1120,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       "responsable": self.drop_down_responsable_accion_correctiva.selected_value,
       "fecha_planeada": f"{self.date_picker_fecha_planeada_accion_correctiva.date}",
       "fecha_alcanzada": f"{self.date_picker_fecha_alcanzada_accion_correctiva.date}" if self.date_picker_fecha_alcanzada_accion_correctiva.date != None else "Pendiente",
-      'check': self.check_box_check.checked
     }
     dict_datos_anteriores = self.guardar_modificacion_en_repeating_panel(self.repeating_panel_acciones_correctivas, dict_datos_nuevos,self.label_cantidad_acciones_correctivas)
     self.button_cancelar_cambios_accion_correctiva_click()
