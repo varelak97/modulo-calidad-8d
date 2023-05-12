@@ -1576,6 +1576,12 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.ultimo_registro_8d['etapa_y_status'] = "Reporte 8D Terminado"
       #creador = app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra']
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=nuevo_registro_8d_base['id_alerta'], registro_principal=True)
+      imagenes_evidencia = []
+      archivos = [item['evidencia'] for item in self.repeating_panel_evidencias.items]
+      for archivo in archivos:
+        partido = archivo.split('.')
+        if partido[-1] in ('jpg','jpeg','png'):
+          imagenes_evidencia.append(archivo)
       datos = {
         'folio': self.label_ref_folio.text,
         'numero_de_parte': self.label_ref_numero_de_parte.text,
@@ -1593,8 +1599,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'nombre_alerta': registro_alerta['nombre_registro'],
         'condicion_rechazada_1': registro_alerta['condicion_rechazada_1'],
         'condicion_rechazada_2': registro_alerta['condicion_rechazada_2'],
-        'id_folder_evidencias': str(self.registro_8d_etapa01['id_folder_evidencias']),
-        'evidencias': json.dumps([r['evidencia'] for r in self.registro_8d_etapa01['evidencias']]),
+        'id_folder_evidencias': json.dumps(self.registro_8d_etapa01['id_folder_evidencias']),
+        'evidencias': json.dumps(imagenes_evidencia),
         'acciones_de_contencion': json.dumps(self.registro_8d_etapa01['acciones_de_contencion']),
         'inventarios': json.dumps(self.registro_8d_etapa01['inventarios']),
         'analisis_5_porques': json.dumps(self.registro_8d_etapa01['analisis_5_porques']),
