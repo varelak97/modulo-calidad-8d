@@ -1604,12 +1604,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'creador': app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra'],
         'validador': self.validador
       }
-      alert(datos)
-      alert("Aquí debe correr el script para generar pdf y envío por correo")
+      alert(f"Se procede a enviar datos al Script de Google:\n\n{datos}")
+      #alert("Aquí debe correr el script para generar pdf y envío por correo")
       #correr script para generar pdf y envío por correo:
-      #generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
-      #if generacion_reporte[0]:
-        #nuevo_registro_8d_base['id_pdf'] = generacion_reporte[1]
+      with Notification("Intentando Generar Reporte..."):
+        generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
+        alert(generacion_reporte)
+        if generacion_reporte[0]:
+          nuevo_registro_8d_base['id_pdf'] = generacion_reporte[1]
     
     #app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
     #self.ultimo_registro_8d['registro_principal'] = False
