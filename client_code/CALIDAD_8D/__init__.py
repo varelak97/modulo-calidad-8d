@@ -277,7 +277,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         else:
           self.button_etapa_1.visible = True
           self.column_panel_formulario_8d_2.visible = True
-          if self.usuario_erp == self.validador and "enviada a validación" in self.ultimo_registro_8d['etapa_y_status']:
+          if self.usuario_erp == self.validador and "en validación" in self.ultimo_registro_8d['etapa_y_status']:
             self.habilitacion_validador(self.repeating_panel_acciones_correctivas)
           elif self.usuario_erp != self.validador and "validación" not in self.ultimo_registro_8d['etapa_y_status']:
             self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_2, True)
@@ -287,7 +287,10 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         self.button_etapa_1.visible = True
         self.button_etapa_2.visible = True
         self.column_panel_formulario_8d_3.visible = True
-        if ("progreso" in self.ultimo_registro_8d['etapa_y_status'] or 'rechazada' in self.ultimo_registro_8d['etapa_y_status']) and self.usuario_erp != self.validador:
+        if self.usuario_erp == self.validador and "en validación" in self.ultimo_registro_8d['etapa_y_status']:
+          self.habilitacion_validador(self.repeating_panel_eficacia_acciones)
+          self.habilitacion_validador(self.repeating_panel_prevencion_recurrencia)
+        elif self.usuario_erp != self.validador and "validación" not in self.ultimo_registro_8d['etapa_y_status']:
           self.habilitacion_de_componentes(self.componentes_deshabilitables_etapa_3, True)
       
       if "Terminado" in self.ultimo_registro_8d['etapa_y_status']:
@@ -1232,6 +1235,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       column_panel_guardar_cambios = self.column_panel_guardar_cambios_eficacia_acciones
     )
     self.evaluar_boton_aniadir_eficacia_acciones()
+    if self.usuario_erp == self.validador:
+      self.date_picker_fecha_alcanzada_eficacia_acciones.enabled = True
+      self.check_box_check.enabled = True
 
   def button_guardar_cambios_eficacia_acciones_click(self, **event_args):
     dict_datos_nuevos = {
@@ -1260,6 +1266,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.column_panel_guardar_cambios_eficacia_acciones
     )
     self.evaluar_boton_aniadir_eficacia_acciones()
+    if self.usuario_erp == self.validador:
+      self.date_picker_fecha_alcanzada_eficacia_acciones.enabled = False
+      self.check_box_check.enabled = False
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 6 ------------
   #-------------------------** INICIO **------------------------------------
@@ -1336,6 +1345,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       column_panel_guardar_cambios = self.column_panel_guardar_cambios_prevencion_recurrencia
     )
     self.evaluar_boton_aniadir_prevencion_recurrencia()
+    if self.usuario_erp == self.validador:
+      self.date_picker_fecha_alcanzada_prevencion_recurrencia.enabled = True
 
   def button_guardar_cambios_prevencion_recurrencia_click(self, **event_args):
     dict_datos_nuevos = {
@@ -1362,6 +1373,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.column_panel_guardar_cambios_prevencion_recurrencia
     )
     self.evaluar_boton_aniadir_prevencion_recurrencia()
+    if self.usuario_erp == self.validador:
+      self.date_picker_fecha_alcanzada_prevencion_recurrencia.enabled = False
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 7 ------------
   #-------------------------** INICIO **------------------------------------

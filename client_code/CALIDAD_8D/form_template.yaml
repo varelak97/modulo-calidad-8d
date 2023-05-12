@@ -2194,7 +2194,7 @@ components:
               font: '', spacing_above: small, icon_align: left, spacing_below: small,
               italic: false, background: '', bold: false, underline: false, icon: 'fa:check'}
             name: button_guardar_cambios_eficacia_acciones
-            layout_properties: {grid_position: 'EDGMHA,AGWQHT'}
+            layout_properties: {grid_position: 'OEBVKA,PIKJSH'}
             event_bindings: {click: button_guardar_cambios_eficacia_acciones_click}
           - type: Button
             properties: {role: raised, align: center, tooltip: '', border: '', enabled: true,
@@ -2393,7 +2393,7 @@ components:
             components:
             - type: DatePicker
               properties: {role: null, align: center, max_date: '', pick_time: false,
-                tooltip: '', placeholder: '', border: '', enabled: true, foreground: '',
+                tooltip: '', placeholder: '', border: '', enabled: false, foreground: '',
                 visible: true, font_size: null, font: '', spacing_above: none, spacing_below: small,
                 italic: false, date: '', min_date: '', background: '', bold: false,
                 underline: false, format: '%d-%m-%Y'}
