@@ -9,6 +9,7 @@ from anvil.tables import app_tables
 import string
 from datetime import datetime,date
 import anvil.media
+import json
 
 from ..VisorPDF import VisorPDF
 
@@ -1571,7 +1572,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     
     if "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
       self.ultimo_registro_8d['fecha_cierre'] = date.today()
-      self.date_picker_fecha_cierre.date = nuevo_registro_8d_base['fecha_cierre']
+      self.date_picker_fecha_cierre.date = self.ultimo_registro_8d['fecha_cierre']
       self.ultimo_registro_8d['etapa_y_status'] = "Reporte 8D Terminado"
       #creador = app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra']
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=nuevo_registro_8d_base['id_alerta'], registro_principal=True)
@@ -1584,23 +1585,23 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'procesos_involucrados': self.label_ref_areas.text,
         'fecha_apertura': f"{self.date_picker_fecha_apertura.date}",
         'fecha_cierre': f"{self.date_picker_fecha_cierre.date}",
-        'equipo_de_trabajo': self.registro_8d_etapa01['equipo_de_trabajo'],
+        'equipo_de_trabajo': json.dumps(self.registro_8d_etapa01['equipo_de_trabajo']),
         'descripcion_del_problema': self.text_area_ref_defecto.text,
         'tipo_alerta': self.label_ref_tipo_reporte.text,
         'tipo_alerta_otro': '',
-        'id_alerta':self.ultimo_registro_8d['id_alerta'],
+        'id_alerta': str(self.ultimo_registro_8d['id_alerta']),
         'nombre_alerta': registro_alerta['nombre_registro'],
         'condicion_rechazada_1': registro_alerta['condicion_rechazada_1'],
         'condicion_rechazada_2': registro_alerta['condicion_rechazada_2'],
-        'id_folder_evidencias':self.registro_8d_etapa01['id_folder_evidencias'],
-        'evidencias': [r['evidencia'] for r in self.registro_8d_etapa01['evidencias']],
-        'acciones_de_contencion': self.registro_8d_etapa01['acciones_de_contencion'],
-        'inventarios': self.registro_8d_etapa01['inventarios'],
-        'analisis_5_porques': self.registro_8d_etapa01['analisis_5_porques'],
+        'id_folder_evidencias': str(self.registro_8d_etapa01['id_folder_evidencias']),
+        'evidencias': json.dumps([r['evidencia'] for r in self.registro_8d_etapa01['evidencias']]),
+        'acciones_de_contencion': json.dumps(self.registro_8d_etapa01['acciones_de_contencion']),
+        'inventarios': json.dumps(self.registro_8d_etapa01['inventarios']),
+        'analisis_5_porques': json.dumps(self.registro_8d_etapa01['analisis_5_porques']),
         'causa_raiz': self.registro_8d_etapa01['causa_raiz'],
-        'acciones_correctivas': self.registro_8d_etapa01['acciones_correctivas'],
-        'validacion_eficacia': self.registro_8d_etapa01['validacion_eficacia'],
-        'prevencion_recurrencia': self.registro_8d_etapa01['prevencion_recurrencia'],
+        'acciones_correctivas': json.dumps(self.registro_8d_etapa01['acciones_correctivas']),
+        'validacion_eficacia': json.dumps(self.registro_8d_etapa01['validacion_eficacia']),
+        'prevencion_recurrencia': json.dumps(self.registro_8d_etapa01['prevencion_recurrencia']),
         'creador': app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra'],
         'validador': self.validador
       }
