@@ -4,6 +4,8 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
+import json
+import requests
 
 @anvil.server.callable
 def enviar_notificacion_8d(datos):
