@@ -1618,15 +1618,23 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       #alert("Aquí debe correr el script para generar pdf y envío por correo")
       #correr script para generar pdf y envío por correo:
       with Notification("Intentando Generar Reporte..."):
-        generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
+        generacion_reporte = [None]
+        try:
+          generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
+        except Exception as Ex:
+          pass 
+          """
+          #try:
+            #Aquí intentar buscar archivo PDF existente.
+          except Exception as Ex_2:
+            alert("El archivo PDF no pudo ser generado satisfactoriamente, un email ha sido enviado al departamento de Sistemas.")
+          """
         alert(generacion_reporte)
         if generacion_reporte[0]:
           self.ultimo_registro_8d['id_pdf'] = generacion_reporte[1]
-    
-    #app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
-    #self.ultimo_registro_8d['registro_principal'] = False
-    #self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=self.ultimo_registro_8d['id_alerta'], registro_principal=True)
-    if self.ultimo_registro_8d['id_pdf'] == None:
+          alert(VisorPDF(self.ultimo_registro_8d['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}",large=True)
+          Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
+    else:
       envio_email = anvil.server.call(
         'enviar_notificacion_8d',
         datos = {
@@ -1640,9 +1648,6 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
       else:
         alert(f"El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.\n\nTipo de error: {envio_email[1]}\nMensaje de error: {envio_email[2]}", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
-    else:
-      alert(VisorPDF(nuevo_registro_8d_base['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}")
-      Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
     self.button_8D_volver_click()
 
   def button_8D_1_rechazar_reporte_click(self, **event_args):
