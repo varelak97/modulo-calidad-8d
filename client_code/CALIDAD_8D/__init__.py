@@ -1618,17 +1618,26 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       #alert("Aquí debe correr el script para generar pdf y envío por correo")
       #correr script para generar pdf y envío por correo:
       with Notification("Intentando Generar Reporte..."):
+        contador_intentos = 0
         generacion_reporte = [None]
-        try:
-          generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
-        except Exception as Ex:
-          pass 
-          """
-          #try:
-            #Aquí intentar buscar archivo PDF existente.
-          except Exception as Ex_2:
-            alert("El archivo PDF no pudo ser generado satisfactoriamente, un email ha sido enviado al departamento de Sistemas.")
-          """
+        while contador_intentos < 3 and generacion_reporte[0] != True:
+          try:
+            generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
+          except Exception as Ex:
+            id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
+            nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
+            folder_id_alerta = app_files.registros_alertas.get(id_alerta)
+            folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
+            folder_8D = folder_registro_alerta.get("Reporte 8D")
+            reporte_8d_pdf = folder_8D.get(self.label_ref_folio.text)
+            if reporte_8d_pdf != None:
+              generacion_reporte[0] = True
+              
+            #try:
+              #Aquí intentar buscar archivo PDF existente.
+            #except Exception as Ex_2:
+              #alert("El archivo PDF no pudo ser generado satisfactoriamente, un email ha sido enviado al departamento de Sistemas.")
+            
         alert(generacion_reporte)
         if generacion_reporte[0]:
           self.ultimo_registro_8d['id_pdf'] = generacion_reporte[1]
