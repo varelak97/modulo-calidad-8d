@@ -4,10 +4,12 @@ components:
   properties: {}
   name: text_area_sintoma
   layout_properties: {column: OQOYVO}
+  event_bindings: {change: validar_button_aniadir}
 - type: TextArea
   properties: {}
   name: text_area_porque_1
   layout_properties: {column: XWIWDK}
+  event_bindings: {change: validar_button_aniadir}
 - type: TextArea
   properties: {}
   name: text_area_porque_2
@@ -32,10 +34,12 @@ components:
     background: '', bold: false, underline: false}
   name: text_area_actividades
   layout_properties: {column: MDQZFI}
+  event_bindings: {change: validar_button_aniadir}
 - type: TextArea
   properties: {}
   name: text_area_resultado
   layout_properties: {column: AVYWVE}
+  event_bindings: {change: validar_button_aniadir}
 - type: FlowPanel
   properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
     foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}

@@ -37,3 +37,10 @@ class RowTemplate5(RowTemplate5Template):
     self.text_area_actividades.text = ""
     self.text_area_resultado.text = ""
 
+  def validar_button_aniadir(self):
+    if len(text_area_sintoma.text) > 0 and len(text_area_porque_1.text) > 0 and len(text_area_actividades.text) > 0 and len(text_area_resultado.text) > 0:
+      self.button_aniadir.enabled = True
+    else:
+      self.button_aniadir.enabled = False
+
+
