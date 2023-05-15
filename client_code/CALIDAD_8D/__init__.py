@@ -1633,7 +1633,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           contador_intentos += 1
           try:
             generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
+            alert(generacion_reporte)
           except Exception as Ex:
+            alert(Ex)
             id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
             nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
             folder_id_alerta = app_files.registros_alertas.get(id_alerta)
@@ -1656,7 +1658,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           alert(VisorPDF(self.ultimo_registro_8d['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}",large=True)
           Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
         else:
-          self.ultimo_registro_8d['etapa_y_status'] = "Reporte 8D Terminado"
+          self.ultimo_registro_8d['etapa_y_status'] = "Etapa 3: en validación"
+          self.ultimo_registro_8d['id_pdf'] = None
           alert("Un error inesperado ha sucedido al intentar generar el reporte 8D en formato PDF. Por favor notifique al equipo de sistemas.")
     else:
       envio_email = anvil.server.call(
