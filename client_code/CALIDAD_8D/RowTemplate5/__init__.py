@@ -25,9 +25,7 @@ class RowTemplate5(RowTemplate5Template):
       "actividades": self.text_area_actividades.text,
       "resultado": self.text_area_resultado.text
     }
-    
     self.parent.parent.parent.parent.parent.parent.parent.parent.raise_event('x-aniadir_causa_raiz_click', datos=datos_registro)
-    
     self.text_area_sintoma.text = ""
     self.text_area_porque_1.text = ""
     self.text_area_porque_2.text = ""
@@ -36,11 +34,28 @@ class RowTemplate5(RowTemplate5Template):
     self.text_area_porque_5.text = ""
     self.text_area_actividades.text = ""
     self.text_area_resultado.text = ""
+    self.validar_button_aniadir()
 
   def validar_button_aniadir(self):
-    if len(text_area_sintoma.text) > 0 and len(text_area_porque_1.text) > 0 and len(text_area_actividades.text) > 0 and len(text_area_resultado.text) > 0:
+    if len(self.text_area_sintoma.text) > 0 and len(self.text_area_porque_1.text) > 0 and len(self.text_area_actividades.text) > 0 and len(self.text_area_resultado.text) > 0:
       self.button_aniadir.enabled = True
     else:
       self.button_aniadir.enabled = False
+
+  def text_area_sintoma_change(self, **event_args):
+    self.validar_button_aniadir()
+
+  def text_area_porque_1_change(self, **event_args):
+    self.validar_button_aniadir()
+
+  def text_area_actividades_change(self, **event_args):
+    self.validar_button_aniadir()
+
+  def text_area_resultado_change(self, **event_args):
+    self.validar_button_aniadir()
+
+
+
+
 
 

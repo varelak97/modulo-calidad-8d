@@ -381,13 +381,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     registro_alerta = app_tables.alertas_calidad_registros.get(folio=folio, registro_principal=True)
     registro_8d_base = app_tables.calidad_8d_base.get(id_alerta=registro_alerta['id_registro_alerta'], registro_principal=True)
     registros_8d = app_tables.calidad_8d_registros.search(id_reporte_8d=app_tables.calidad_8d_base.get(id_alerta=registro_alerta['id_registro_alerta'], registro_principal=True)['id_reporte_8d'])
-    respuesta = confirm(
-      content = "",
-      title = "OPERACIÓN A RELIZAR",
-      buttons = [
+    botones_alert = [
         ("HISTORIAL DE CAMBIOS","historial"),
         ("ACCEDER AL REPORTE", "reporte")
       ]
+    if registro_8d_base['id_pdf'] != None:
+      botones_alert.append(("VER REPORTE PDF", "pdf"))
+    respuesta = alert(
+      content = "",
+      title = "OPERACIÓN A REALIZAR",
+      buttons = botones_alert
     )
     if respuesta == "historial":
       with Notification("Cargando registros...", title="ESPERA UN MOMENTO"):
@@ -477,6 +480,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.button_volver_menu_principal_2_click()
       self.iniciar_formulario(registro_alerta['id_registro_alerta'])
       self.column_panel_formulario_8d.visible = True
+
+    elif respuesta == "pdf":
+      alert(VisorPDF(registro_8d_base['id_pdf']), title = f"REPORTE 8D {folio}",large=True)
 
   def button_volver_menu_principal_3_click(self, **event_args):
     self.limpiar_historial(True)
@@ -1621,9 +1627,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'prevencion_recurrencia': json.dumps(self.registro_8d_etapa01['prevencion_recurrencia']),
         'creador': app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra'],
         'validador': self.validador,
-        'email_validador': 'f.cortes@ensel.org'
+        'email_validador': self.email_validador
       }
-      alert(datos)
+      #alert(datos)
       #alert(f"Se procede a enviar datos al Script de Google:\n\n{datos}")
       #alert("Aquí debe correr el script para generar pdf y envío por correo")
       #correr script para generar pdf y envío por correo:
@@ -1634,7 +1640,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           contador_intentos += 1
           try:
             generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
-            alert(generacion_reporte)
+            #alert(generacion_reporte)
           except Exception as Ex:
             alert(Ex)
             id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']

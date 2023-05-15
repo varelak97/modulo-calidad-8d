@@ -4,12 +4,12 @@ components:
   properties: {}
   name: text_area_sintoma
   layout_properties: {column: OQOYVO}
-  event_bindings: {change: validar_button_aniadir}
+  event_bindings: {change: text_area_sintoma_change}
 - type: TextArea
   properties: {}
   name: text_area_porque_1
   layout_properties: {column: XWIWDK}
-  event_bindings: {change: validar_button_aniadir}
+  event_bindings: {change: text_area_porque_1_change}
 - type: TextArea
   properties: {}
   name: text_area_porque_2
@@ -34,12 +34,12 @@ components:
     background: '', bold: false, underline: false}
   name: text_area_actividades
   layout_properties: {column: MDQZFI}
-  event_bindings: {change: validar_button_aniadir}
+  event_bindings: {change: text_area_actividades_change}
 - type: TextArea
   properties: {}
   name: text_area_resultado
   layout_properties: {column: AVYWVE}
-  event_bindings: {change: validar_button_aniadir}
+  event_bindings: {change: text_area_resultado_change}
 - type: FlowPanel
   properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
     foreground: '', visible: true, spacing_above: small, spacing_below: small, background: ''}
@@ -52,7 +52,7 @@ components:
     layout_properties: {}
     components:
     - type: Button
-      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: false,
         foreground: '', visible: true, text: '', font_size: 20, font: '', spacing_above: small,
         icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
         underline: false, icon: 'fa:plus'}
