@@ -502,6 +502,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     self.iniciar_formulario(app_tables.alertas_calidad_registros.get(folio=self.label_folio_historial.text, registro_principal=True)['id_registro_alerta'])
     self.limpiar_historial(False)
     self.column_panel_formulario_8d.visible = True
+
+  def button_ver_reporte_click(self, **event_args):
+    registro_alerta = app_tables.alertas_calidad_registros.get(folio=self.label_folio_historial.text, registro_principal=True)
+    registro_8d_base = app_tables.calidad_8d_base.get(id_alerta=registro_alerta['id_registro_alerta'], registro_principal=True)
+    alert(VisorPDF(registro_8d_base['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}",large=True)
     
   #----------FUNCIONES USADAS POR DIFERENTES SECCIONES DEL CÓDIGO-----------
   #-------------------------** INICIO **------------------------------------ 
@@ -891,6 +896,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.column_panel_guardar_cambios_actividad
     )
     self.evaluar_boton_aniadir_actividad()
+    if self.usuario_erp == self.validador:
+      self.date_picker_fecha_alcanzada.enabled = False
     
     
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 3A ------------
@@ -1156,6 +1163,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.column_panel_guardar_cambios_accion_correctiva
     )
     self.evaluar_boton_aniadir_accion_correctiva()
+    if self.usuario_erp == self.validador:
+      self.date_picker_fecha_alcanzada_accion_correctiva.enabled = False
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 5 ------------
   #-------------------------** INICIO **------------------------------------
@@ -1614,13 +1623,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'validador': self.validador,
         'email_validador': 'f.cortes@ensel.org'
       }
-      alert(f"Se procede a enviar datos al Script de Google:\n\n{datos}")
+      #alert(f"Se procede a enviar datos al Script de Google:\n\n{datos}")
       #alert("Aquí debe correr el script para generar pdf y envío por correo")
       #correr script para generar pdf y envío por correo:
-      with Notification("Intentando Generar Reporte..."):
+      with Notification("Este proceso tomará algo de tiempo. Por favor espera...", title = "GENERANDO REPORTE PDF"):
         contador_intentos = 0
         generacion_reporte = [None]
-        while contador_intentos < 3 and generacion_reporte[0] != True:
+        while contador_intentos <= 3 and generacion_reporte[0] != True:
+          contador_intentos += 1
           try:
             generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
           except Exception as Ex:
@@ -1629,20 +1639,24 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
             folder_id_alerta = app_files.registros_alertas.get(id_alerta)
             folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
             folder_8D = folder_registro_alerta.get("Reporte 8D")
-            reporte_8d_pdf = folder_8D.get(self.label_ref_folio.text)
+            reporte_8d_pdf = folder_8D.get(nombre_alerta + ".pdf")
             if reporte_8d_pdf != None:
               generacion_reporte[0] = True
-              
-            #try:
-              #Aquí intentar buscar archivo PDF existente.
-            #except Exception as Ex_2:
-              #alert("El archivo PDF no pudo ser generado satisfactoriamente, un email ha sido enviado al departamento de Sistemas.")
-            
-        alert(generacion_reporte)
+              url_reporte = str(reporte_8d_pdf.url)
+              aux_str_1 = url_reporte.split("google-delegated.")
+              aux_str_2 = aux_str_1[1].split("/")
+              id_pdf = aux_str_2[0]
+              self.ultimo_registro_8d['id_pdf'] = id_pdf
+              break
+          else:
+            self.ultimo_registro_8d['id_pdf'] = generacion_reporte[1]
+            break
+        #alert(generacion_reporte)
         if generacion_reporte[0]:
-          self.ultimo_registro_8d['id_pdf'] = generacion_reporte[1]
           alert(VisorPDF(self.ultimo_registro_8d['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}",large=True)
           Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
+        else:
+          alert("Un error inesperado ha sucedido al intentar generar el reporte 8D en formato PDF. Por favor notifique al equipo de sistemas.")
     else:
       envio_email = anvil.server.call(
         'enviar_notificacion_8d',
@@ -1759,6 +1773,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     else:
       self.button_etapa_2.text = str(self.button_etapa_2.text).replace("Ocultar", "Mostrar")
       self.column_panel_formulario_8d_2.visible = False
+
+  
+
 
   
 
