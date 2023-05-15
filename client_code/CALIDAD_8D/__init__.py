@@ -1623,6 +1623,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'validador': self.validador,
         'email_validador': 'f.cortes@ensel.org'
       }
+      alert(datos)
       #alert(f"Se procede a enviar datos al Script de Google:\n\n{datos}")
       #alert("Aquí debe correr el script para generar pdf y envío por correo")
       #correr script para generar pdf y envío por correo:
