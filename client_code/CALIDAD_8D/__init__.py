@@ -23,7 +23,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
   validador = "ADAYELY BELLO SUASTEGUI"
-  email_validador = 'f.cortes@ensel.org'
+  email_validador = 'f.cortes@ensel.org'  #Este valor debe ser None terminando etapa de pruebas.
   componentes_deshabilitables_etapa_1 = None
   componentes_deshabilitables_etapa_2 = None
   componentes_deshabilitables_etapa_3 = None
@@ -126,6 +126,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         #alert("ENTRÉ AL 'if self.ultimo_registro_8d == None'")
         id_reporte_8d = max(sorted([r['id_reporte_8d'] for r in list(app_tables.calidad_8d_base.search(registro_principal=True))], reverse=True)) + 1 if len(app_tables.calidad_8d_base.search()) != 0 else 1
         #alert(id_reporte_8d)
+        self.validador = app_tables.rh_empleados.get(puesto="JEFE DE CALIDAD", registro_principal=True)['nombre_completo']
         app_tables.calidad_8d_base.add_row(
           id_alerta = id_alerta,
           id_reporte_8d = id_reporte_8d,
@@ -133,11 +134,16 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           fecha_apertura = date.today(),
           etapa_y_status="Etapa 1: en progreso",
           cambios_realizados = "Generación de Reporte 8D.",
+          creador = self.usuario_erp,
+          validador = self.validador,
           usuario_que_registra = self.usuario_erp,
           marca_de_tiempo = datetime.now()
         )
         registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
         nuevo_registro_alerta = dict(registro_alerta).copy()
+        registro_8d_base = app_tables.calidad_8d_base.get(id_alerta = registro_alerta['id_registro_alerta'], registro_principal=True)
+        self.validador = registro_8d_base['validador']
+        self.email_validador = app_tables.rh_empleados.get(nombre_completo=self.validador, registro_principal=True)['email_laboral']
         #alert(nuevo_registro_alerta)
         #nuevo_registro_alerta['partida'] = max(sorted([r['partida'] for r in list(app_tables.alertas_calidad_registros.search(registro_principal=True))], key=lambda d:d['id_reporte_8d'], reverse=True)) + 1,
         nuevo_registro_alerta['cambios_realizados'] = "Generación de reporte 8D."
@@ -1563,6 +1569,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           {
             'tipo':'Validación',
             'destinatarios': self.email_validador,
+            'cc': app_tables.rh_empleados.get(nombre_completo=self.usuario_erp, registro_principal=True)['email_laboral'] if app_tables.rh_empleados.get(nombre_completo=self.usuario_erp, registro_principal=True)['email_laboral'] not in ("",None) and self.usuario_erp != self.validador else "",
             'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
             'folio': self.label_ref_folio.text
           }
@@ -1673,7 +1680,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'enviar_notificacion_8d',
         datos = {
           'tipo':'Aprobación',
-          'destinatarios': 'a.varela@ensel.org',
+          'destinatarios': app_tables.rh_empleados.get(nombre_completo = self.ultimo_registro_8d['creador'],registro_principal=True)['email_laboral'],
+          'cc': app_tables.rh_empleados.get(nombre_completo = self.ultimo_registro_8d['validador'],registro_principal=True)['email_laboral'],
           'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
           'folio': self.label_ref_folio.text,
         }
@@ -1707,7 +1715,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'enviar_notificacion_8d',
         datos = {
           'tipo':'Rechazo',
-          'destinatarios': 'a.varela@ensel.org',
+          'destinatarios': app_tables.rh_empleados.get(nombre_completo = self.ultimo_registro_8d['creador'],registro_principal=True)['email_laboral'],
+          'cc': app_tables.rh_empleados.get(nombre_completo = self.ultimo_registro_8d['validador'],registro_principal=True)['email_laboral'],
           'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
           'folio': self.label_ref_folio.text,
           'detalles': str(text_area_rechazo.text).replace("\n", "<p>").strip()

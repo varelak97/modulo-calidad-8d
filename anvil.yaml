@@ -63,6 +63,101 @@ name: Modulo_Calidad_8D
 runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
 startup_form: null
 db_schema:
+  rh_empleados:
+    title: RH_Empleados
+    client: full
+    server: full
+    columns:
+    - name: partida
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: numero_empleado
+      admin_ui: {width: 200}
+      type: number
+    - name: nombre_completo
+      admin_ui: {width: 200}
+      type: string
+    - name: puesto
+      admin_ui: {width: 200}
+      type: string
+    - name: email_laboral
+      admin_ui: {width: 200}
+      type: string
+    - name: empleado_activo
+      admin_ui: {width: 200}
+      type: bool
+    - name: nombre_empleado
+      admin_ui: {width: 200}
+      type: string
+    - name: primer_apellido
+      admin_ui: {width: 200}
+      type: string
+    - name: segundo_apellido
+      admin_ui: {width: 200}
+      type: string
+    - name: fotografia
+      admin_ui: {width: 200}
+      type: media
+    - name: fecha_ingreso
+      admin_ui: {width: 200}
+      type: date
+    - name: fecha_baja
+      admin_ui: {width: 200}
+      type: date
+    - name: curp
+      admin_ui: {width: 200}
+      type: string
+    - name: fecha_nacimiento
+      admin_ui: {width: 200}
+      type: date
+    - name: sexo
+      admin_ui: {width: 200}
+      type: string
+    - name: pais_nacimiento
+      admin_ui: {width: 200}
+      type: string
+    - name: estado_nacimiento
+      admin_ui: {width: 200}
+      type: string
+    - name: ciudad_nacimiento
+      admin_ui: {width: 200}
+      type: string
+    - name: rfc
+      admin_ui: {width: 200}
+      type: string
+    - name: nss
+      admin_ui: {width: 200}
+      type: string
+    - name: domicilio_calle
+      admin_ui: {width: 200}
+      type: string
+    - name: domicilio_colonia
+      admin_ui: {width: 200}
+      type: string
+    - name: domicilio_municipio
+      admin_ui: {width: 200}
+      type: string
+    - name: domicilio_codigo_postal
+      admin_ui: {width: 200}
+      type: string
+    - name: telefono
+      admin_ui: {width: 200}
+      type: string
+    - name: comentarios_adicionales
+      admin_ui: {width: 200}
+      type: string
+    - name: actividad_registro
+      admin_ui: {width: 200}
+      type: string
+    - name: usuario_que_registra
+      admin_ui: {width: 200}
+      type: string
+    - name: marca_de_tiempo
+      admin_ui: {width: 200}
+      type: datetime
   alertas_calidad_registros:
     title: Alertas_Calidad_Registros
     client: full
@@ -155,41 +250,6 @@ db_schema:
     - name: status_form_8d
       admin_ui: {width: 200}
       type: bool
-  calidad_8d_base:
-    title: CALIDAD_8D_Base
-    client: full
-    server: full
-    columns:
-    - name: id_alerta
-      admin_ui: {width: 200}
-      type: number
-    - name: id_reporte_8d
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: fecha_apertura
-      admin_ui: {width: 200}
-      type: date
-    - name: fecha_cierre
-      admin_ui: {width: 200}
-      type: date
-    - name: cambios_realizados
-      admin_ui: {width: 200}
-      type: string
-    - name: usuario_que_registra
-      admin_ui: {width: 200}
-      type: string
-    - name: marca_de_tiempo
-      admin_ui: {width: 200}
-      type: datetime
-    - name: etapa_y_status
-      admin_ui: {order: 11, width: 200}
-      type: string
-    - name: id_pdf
-      admin_ui: {order: 5.75, width: 200}
-      type: string
   calidad_8d_registros:
     title: CALIDAD_8D_Registros
     client: full
@@ -210,6 +270,30 @@ db_schema:
     - name: inventarios
       admin_ui: {width: 200}
       type: simpleObject
+    - name: analisis_5_porques
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: causa_raiz
+      admin_ui: {width: 200}
+      type: string
+    - name: acciones_correctivas
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: validacion_eficacia
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: prevencion_recurrencia
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: evidencias
+      admin_ui: {width: 200}
+      type: simpleObject
+    - name: id_folder_evidencias
+      admin_ui: {width: 200}
+      type: number
+    - name: comentarios
+      admin_ui: {width: 200}
+      type: string
     - name: cambios_realizados
       admin_ui: {width: 200}
       type: string
@@ -219,27 +303,44 @@ db_schema:
     - name: marca_de_tiempo
       admin_ui: {width: 200}
       type: datetime
-    - name: analisis_5_porques
-      admin_ui: {order: 8, width: 200}
-      type: simpleObject
-    - name: causa_raiz
-      admin_ui: {order: 7, width: 200}
-      type: string
-    - name: acciones_correctivas
-      admin_ui: {order: 9.875, width: 200}
-      type: simpleObject
-    - name: prevencion_recurrencia
-      admin_ui: {order: 12.6875, width: 200}
-      type: simpleObject
-    - name: validacion_eficacia
-      admin_ui: {order: 11.28125, width: 200}
-      type: simpleObject
-    - name: evidencias
-      admin_ui: {order: 14.09375, width: 200}
-      type: simpleObject
-    - name: id_folder_evidencias
-      admin_ui: {order: 14.796875, width: 200}
+  calidad_8d_base:
+    title: CALIDAD_8D_Base
+    client: full
+    server: full
+    columns:
+    - name: id_alerta
+      admin_ui: {width: 200}
       type: number
-    - name: comentarios
-      admin_ui: {order: 15.1484375, width: 200}
+    - name: id_reporte_8d
+      admin_ui: {width: 200}
+      type: number
+    - name: registro_principal
+      admin_ui: {width: 200}
+      type: bool
+    - name: fecha_apertura
+      admin_ui: {width: 200}
+      type: date
+    - name: fecha_cierre
+      admin_ui: {width: 200}
+      type: date
+    - name: creador
+      admin_ui: {width: 200}
       type: string
+    - name: validador
+      admin_ui: {width: 200}
+      type: string
+    - name: etapa_y_status
+      admin_ui: {width: 200}
+      type: string
+    - name: id_pdf
+      admin_ui: {width: 200}
+      type: string
+    - name: cambios_realizados
+      admin_ui: {width: 200}
+      type: string
+    - name: usuario_que_registra
+      admin_ui: {width: 200}
+      type: string
+    - name: marca_de_tiempo
+      admin_ui: {width: 200}
+      type: datetime

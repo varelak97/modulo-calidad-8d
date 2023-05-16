@@ -21,6 +21,7 @@ def enviar_notificacion_8d(datos):
       mensaje = f"La <b> {datos['etapa']} de reporte 8D</b> correspondiente a la alerta de calidad con folio <b>{datos['folio']}</b> ha sido enviada a validación. <p>Ingresa al portal de Ensel para hacer la revisión correspondiente."
     anvil.google.mail.send(
       to = datos['destinatarios'],
+      cc = datos['cc'],
       subject = asunto,
       html = mensaje + "<p><p><b>Sistema ERP Ensel Technologies.</b>"
     )
