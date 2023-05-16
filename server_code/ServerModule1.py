@@ -33,7 +33,9 @@ def enviar_notificacion_8d(datos):
 @anvil.server.callable
 def generacion_reporte_8D(diccionario):
   try:
-    respuesta = json.loads(requests.post("https://script.google.com/macros/s/AKfycbzdKSB25oeM9lXF_h6byV4I7ESSUyfPerx3E8Py28OIEYPV-_sTUEYwpEmNaOGoKVaY-A/exec", data=diccionario).text)
+    #respuesta = json.loads(requests.post("https://script.google.com/macros/s/AKfycbzdKSB25oeM9lXF_h6byV4I7ESSUyfPerx3E8Py28OIEYPV-_sTUEYwpEmNaOGoKVaY-A/exec", data=diccionario).text)
+    respuesta = json.loads(requests.post("https://script.google.com/macros/s/AKfycbzy1DgQwV8LkMA3dBziuZvYOg16oOq6JXimffqUJ0PaGpC_bvIr1cB_74TStNslnKlUxQ/exec", data=diccionario).text)
+    
     if str(respuesta['status']).upper() == "OK":
       return [True, respuesta['id_pdf']]
   except Exception as ex:
