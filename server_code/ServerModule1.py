@@ -11,19 +11,19 @@ import requests
 def enviar_notificacion_8d(datos):
   try:
     if datos['tipo'] == "Aprobación":
-      asunto = f"Reporte 8D {datos['folio']}: Aprobación de {datos['etapa']}"
-      mensaje = f"La <b>{datos['etapa']} del reporte 8D {datos['folio']} ha sido APROBADA</b> por el(la) jefe de calidad."
+      asunto = f"Aprobación de {datos['etapa']}"
+      mensaje = "<b>APROBADA</b>"
     elif datos['tipo'] == "Rechazo":
-      asunto = f"Reporte 8D {datos['folio']}: Rechazo de {datos['etapa']}"
-      mensaje = f"La <b>{datos['etapa']} del reporte 8D {datos['folio']} ha sido RECHAZADA</b> por el(la) jefe de calidad. <p><b>Motivo del rechazo:</b> <p>{datos['detalles']}"
+      asunto = f"Rechazo de {datos['etapa']}"
+      mensaje = "<b>RECHAZADA</b>. <p><b>Motivo del rechazo:</b> <p>{datos['detalles']}"
     elif datos['tipo'] == "Validación":
-      asunto = f"Solicitud de validación: Reporte 8D {datos['folio']} {datos['etapa']}"
-      mensaje = f"La <b> {datos['etapa']} de reporte 8D</b> correspondiente a la alerta de calidad con folio <b>{datos['folio']}</b> ha sido enviada a validación. <p>Ingresa al portal de Ensel para hacer la revisión correspondiente."
+      asunto = f"Envío a validación de {datos['etapa']}"
+      mensaje = "<b>ENVIADA A VALIDACIÓN</b>"
     anvil.google.mail.send(
       to = datos['destinatarios'],
       cc = datos['cc'],
-      subject = asunto,
-      html = mensaje + "<p><p><b>Sistema ERP Ensel Technologies.</b>"
+      subject = "Reporte 8D {datos['folio']}: " + asunto + ".",
+      html = f"La <b>{datos['etapa']}</b> del <b>reporte 8D</b> con folio <b>{datos['folio']}</b> ha sido " + mensaje + ".<p><p><b>SISTEMA ERP | ENSEL TECHNOLOGIES.</b>"
     )
   except Exception as ex:
     return [False, str(type(ex)), str(ex)]

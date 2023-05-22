@@ -880,9 +880,10 @@ components:
                   border: ''
                   enabled: false
                   foreground: ''
-                  items: [Almacén MP, Almacén PT, Atn. a Clientes, Calidad, Desmenuzado,
-                    Digital, Diseño, Embozado, Ensamble, Estabilizado, Impresión,
-                    Láser, Pick & Place, Revelado, Suaje]
+                  items: [Almacén MP, Almacén PT, Atn. a Clientes, Calidad, Cliente,
+                    Desmenuzado, Digital, Diseño, Embozado, Ensamble, Estabilizado,
+                    General, Impresión, Láser, Mantenimiento, Pick & Place, Producción,
+                    Revelado, Suaje]
                   visible: true
                   font_size: null
                   font: ''
