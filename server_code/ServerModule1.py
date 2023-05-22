@@ -15,14 +15,14 @@ def enviar_notificacion_8d(datos):
       mensaje = "<b>APROBADA</b>"
     elif datos['tipo'] == "Rechazo":
       asunto = f"Rechazo de {datos['etapa']}"
-      mensaje = "<b>RECHAZADA</b>. <p><b>Motivo del rechazo:</b> <p>{datos['detalles']}"
+      mensaje = f"<b>RECHAZADA</b>. <p><b>Motivo del rechazo:</b> <p>{datos['detalles']}"
     elif datos['tipo'] == "Validación":
       asunto = f"Envío a validación de {datos['etapa']}"
       mensaje = "<b>ENVIADA A VALIDACIÓN</b>"
     anvil.google.mail.send(
       to = datos['destinatarios'],
       cc = datos['cc'],
-      subject = "Reporte 8D {datos['folio']}: " + asunto + ".",
+      subject = f"Reporte 8D {datos['folio']}: " + asunto + ".",
       html = f"La <b>{datos['etapa']}</b> del <b>reporte 8D</b> con folio <b>{datos['folio']}</b> ha sido " + mensaje + ".<p><p><b>SISTEMA ERP | ENSEL TECHNOLOGIES.</b>"
     )
   except Exception as ex:
