@@ -1196,7 +1196,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.column_panel_guardar_cambios_accion_correctiva
     )
     self.evaluar_boton_aniadir_accion_correctiva()
-    if self.usuario_erp == self.validadores:
+    if self.usuario_erp in self.validadores:
       self.date_picker_fecha_alcanzada_accion_correctiva.enabled = False
 
   #----------FUNCIONES LLAMADAS DE DIFERENTES PARTES DEL PASO 5 ------------
@@ -1602,121 +1602,147 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
 
     self.button_8D_volver_click()
 
-  def button_8D_1_aprobar_reporte_click(self, **event_args):
-    self.guardar_progreso(True)
-    nuevo_registro_8d_base = dict(self.ultimo_registro_8d).copy()
-    nuevo_registro_8d_base['etapa_y_status'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": validada"
-    nuevo_registro_8d_base['cambios_realizados'] = "Solicitud de validación aprobatoria"
-    nuevo_registro_8d_base['usuario_que_registra'] = self.usuario_erp
-    nuevo_registro_8d_base['marca_de_tiempo'] = datetime.now()
-    self.ultimo_registro_8d['registro_principal'] = False
-    self.ultimo_registro_8d = app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
-    self.registro_8d_etapa01['comentarios'] = nuevo_registro_8d_base['etapa_y_status']
+  def validar_fechas_alcanzadas(self, items):
+    fechas = [item['fecha_alcanzada'] for item in items]
+    return False if "Pendiente" in fechas else True
     
-    if "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
-      self.ultimo_registro_8d['fecha_cierre'] = date.today()
-      self.date_picker_fecha_cierre.date = self.ultimo_registro_8d['fecha_cierre']
-      self.ultimo_registro_8d['etapa_y_status'] = "Reporte 8D Terminado"
-      #creador = app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra']
-      registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=nuevo_registro_8d_base['id_alerta'], registro_principal=True)
-      imagenes_evidencia = ""
-      if len(self.repeating_panel_evidencias.items) > 0:
-        archivos = [item['evidencia'] for item in self.repeating_panel_evidencias.items]
-        for archivo in archivos:
-          nombre_partido = archivo.split('.')
-          if nombre_partido[-1] in ('bmp','gif','tiff','jpg','jpeg','png'):
-            imagenes_evidencia += archivo +'|'
-        imagenes_evidencia = imagenes_evidencia[0:-1]
-      lista_destinatarios = self.lista_email_validadores
-      lista_destinatarios.extend(self.lista_email_creadores)
-      destinatarios = ""
-      for email in lista_destinatarios:
-        destinatarios += email + ','
-      datos = {
-        'folio': self.label_ref_folio.text,
-        'numero_de_parte': self.label_ref_numero_de_parte.text,
-        'descripcion_producto': self.label_ref_descripcion_producto.text,
-        'lote': self.label_ref_lote.text,
-        'cantidad':self.label_ref_cantidad.text,
-        'procesos_involucrados': self.label_ref_areas.text,
-        'fecha_apertura': f"{self.date_picker_fecha_apertura.date}",
-        'fecha_cierre': f"{self.date_picker_fecha_cierre.date}",
-        'equipo_de_trabajo': json.dumps(self.registro_8d_etapa01['equipo_de_trabajo']),
-        'descripcion_del_problema': self.text_area_ref_defecto.text,
-        'tipo_alerta': self.label_ref_tipo_reporte.text,
-        'tipo_alerta_otro': '',
-        'id_alerta': str(self.ultimo_registro_8d['id_alerta']),
-        'nombre_alerta': registro_alerta['nombre_registro'],
-        'condicion_rechazada_1': registro_alerta['condicion_rechazada_1'],
-        'condicion_rechazada_2': registro_alerta['condicion_rechazada_2'],
-        'id_folder_evidencias': json.dumps(self.registro_8d_etapa01['id_folder_evidencias']),
-        'evidencias': imagenes_evidencia,
-        'acciones_de_contencion': json.dumps(self.registro_8d_etapa01['acciones_de_contencion']),
-        'inventarios': json.dumps(self.registro_8d_etapa01['inventarios']),
-        'analisis_5_porques': json.dumps(self.registro_8d_etapa01['analisis_5_porques']),
-        'causa_raiz': self.registro_8d_etapa01['causa_raiz'],
-        'acciones_correctivas': json.dumps(self.registro_8d_etapa01['acciones_correctivas']),
-        'validacion_eficacia': json.dumps(self.registro_8d_etapa01['validacion_eficacia']),
-        'prevencion_recurrencia': json.dumps(self.registro_8d_etapa01['prevencion_recurrencia']),
-        'creador': app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra'],
-        'validador': self.usuario_erp,
-        'email_validador': destinatarios[0:-1]
-      }
-      #alert(datos)
-      #alert(f"Se procede a enviar datos al Script de Google:\n\n{datos}")
-      #alert("Aquí debe correr el script para generar pdf y envío por correo")
-      #correr script para generar pdf y envío por correo:
-      with Notification("Este proceso tomará algo de tiempo. Por favor espera...", title = "GENERANDO REPORTE PDF"):
-        contador_intentos = 0
-        generacion_reporte = [None]
-        while contador_intentos <= 3 and generacion_reporte[0] != True:
-          contador_intentos += 1
-          try:
-            generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
-            #alert(generacion_reporte)
-          except Exception as Ex:
-            alert(Ex)
-            id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
-            nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
-            folder_id_alerta = app_files.registros_alertas.get(id_alerta)
-            folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
-            folder_8D = folder_registro_alerta.get("Reporte 8D")
-            reporte_8d_pdf = folder_8D.get(nombre_alerta + ".pdf")
-            if reporte_8d_pdf != None:
-              generacion_reporte[0] = True
-              url_reporte = str(reporte_8d_pdf.url)
-              aux_str_1 = url_reporte.split("google-delegated.")
-              aux_str_2 = aux_str_1[1].split("/")
-              id_pdf = aux_str_2[0]
-              self.ultimo_registro_8d['id_pdf'] = id_pdf
-              break
-          else:
-            self.ultimo_registro_8d['id_pdf'] = generacion_reporte[1]
-            break
-        #alert(generacion_reporte)
-        if generacion_reporte[0]:
-          alert(VisorPDF(self.ultimo_registro_8d['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}",large=True)
-          Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
-        else:
-          self.ultimo_registro_8d['etapa_y_status'] = "Etapa 3: en validación"
-          self.ultimo_registro_8d['id_pdf'] = None
-          alert("Un error inesperado ha sucedido al intentar generar el reporte 8D en formato PDF. Por favor notifique al equipo de sistemas.")
+  def button_8D_1_aprobar_reporte_click(self, **event_args):
+    ban_continuar = None
+    if "Etapa 1" in self.ultimo_registro_8d['etapa_y_status']:
+      ban_continuar = self.validar_fechas_alcanzadas(self.repeating_panel_acciones_de_contencion.items)
+    elif "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
+      ban_continuar = self.validar_fechas_alcanzadas(self.repeating_panel_acciones_correctivas.items)
+    elif "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
+      ban_aux_1 = self.validar_fechas_alcanzadas(self.repeating_panel_eficacia_acciones.items)
+      ban_aux_2 = self.validar_fechas_alcanzadas(self.repeating_panel_prevencion_recurrencia.items)
+      ban_continuar = ban_aux_1 and ban_aux_2
+
+    if not ban_continuar:
+      alert("Antes de proceder con la aprobación, actualiza las fechas alcanzadas.",title="FECHAS ALCANZADAS PENDIENTES POR ACTUALIZAR")
     else:
-      envio_email = anvil.server.call(
-        'enviar_notificacion_8d',
-        datos = {
-          'tipo':'Aprobación',
-          'destinatarios': self.lista_email_creadores,
-          'cc': self.lista_email_validadores,
-          'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
-          'folio': self.label_ref_folio.text,
-        }
+      respuesta = confirm(
+        content = "¿Confirmas que deseas proceder con la aprobación de esta etapa del reporte 8D?",
+        title = "CONFIRMACIÓN DE APROBACIÓN",
+        buttons= [
+          ("CONTINUAR", True),
+          ("CANCELAR",False)
+        ]
       )
-      if envio_email[0]:
-        Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
-      else:
-        alert(f"El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.\n\nTipo de error: {envio_email[1]}\nMensaje de error: {envio_email[2]}", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
-    self.button_8D_volver_click()
+      if respuesta:
+        self.guardar_progreso(True)
+        nuevo_registro_8d_base = dict(self.ultimo_registro_8d).copy()
+        nuevo_registro_8d_base['etapa_y_status'] = "Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + ": validada"
+        nuevo_registro_8d_base['cambios_realizados'] = "Solicitud de validación aprobatoria"
+        nuevo_registro_8d_base['usuario_que_registra'] = self.usuario_erp
+        nuevo_registro_8d_base['marca_de_tiempo'] = datetime.now()
+        self.ultimo_registro_8d['registro_principal'] = False
+        self.ultimo_registro_8d = app_tables.calidad_8d_base.add_row(**nuevo_registro_8d_base)
+        self.registro_8d_etapa01['comentarios'] = nuevo_registro_8d_base['etapa_y_status']
+        
+        if "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
+          self.ultimo_registro_8d['fecha_cierre'] = date.today()
+          self.date_picker_fecha_cierre.date = self.ultimo_registro_8d['fecha_cierre']
+          self.ultimo_registro_8d['etapa_y_status'] = "Reporte 8D Terminado"
+          #creador = app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra']
+          registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=nuevo_registro_8d_base['id_alerta'], registro_principal=True)
+          imagenes_evidencia = ""
+          if len(self.repeating_panel_evidencias.items) > 0:
+            archivos = [item['evidencia'] for item in self.repeating_panel_evidencias.items]
+            for archivo in archivos:
+              nombre_partido = archivo.split('.')
+              if nombre_partido[-1] in ('bmp','gif','tiff','jpg','jpeg','png'):
+                imagenes_evidencia += archivo +'|'
+            imagenes_evidencia = imagenes_evidencia[0:-1]
+          lista_destinatarios = self.lista_email_validadores
+          lista_destinatarios.extend(self.lista_email_creadores)
+          destinatarios = ""
+          for email in lista_destinatarios:
+            destinatarios += email + ','
+          datos = {
+            'folio': self.label_ref_folio.text,
+            'numero_de_parte': self.label_ref_numero_de_parte.text,
+            'descripcion_producto': self.label_ref_descripcion_producto.text,
+            'lote': self.label_ref_lote.text,
+            'cantidad':self.label_ref_cantidad.text,
+            'procesos_involucrados': self.label_ref_areas.text,
+            'fecha_apertura': f"{self.date_picker_fecha_apertura.date}",
+            'fecha_cierre': f"{self.date_picker_fecha_cierre.date}",
+            'equipo_de_trabajo': json.dumps(self.registro_8d_etapa01['equipo_de_trabajo']),
+            'descripcion_del_problema': self.text_area_ref_defecto.text,
+            'tipo_alerta': self.label_ref_tipo_reporte.text,
+            'tipo_alerta_otro': '',
+            'id_alerta': str(self.ultimo_registro_8d['id_alerta']),
+            'nombre_alerta': registro_alerta['nombre_registro'],
+            'condicion_rechazada_1': registro_alerta['condicion_rechazada_1'],
+            'condicion_rechazada_2': registro_alerta['condicion_rechazada_2'],
+            'id_folder_evidencias': json.dumps(self.registro_8d_etapa01['id_folder_evidencias']),
+            'evidencias': imagenes_evidencia,
+            'acciones_de_contencion': json.dumps(self.registro_8d_etapa01['acciones_de_contencion']),
+            'inventarios': json.dumps(self.registro_8d_etapa01['inventarios']),
+            'analisis_5_porques': json.dumps(self.registro_8d_etapa01['analisis_5_porques']),
+            'causa_raiz': self.registro_8d_etapa01['causa_raiz'],
+            'acciones_correctivas': json.dumps(self.registro_8d_etapa01['acciones_correctivas']),
+            'validacion_eficacia': json.dumps(self.registro_8d_etapa01['validacion_eficacia']),
+            'prevencion_recurrencia': json.dumps(self.registro_8d_etapa01['prevencion_recurrencia']),
+            'creador': app_tables.calidad_8d_base.search(id_alerta=self.ultimo_registro_8d['id_alerta'])[0]['usuario_que_registra'],
+            'validador': self.usuario_erp,
+            'email_validador': destinatarios[0:-1]
+          }
+          #alert(datos)
+          #alert(f"Se procede a enviar datos al Script de Google:\n\n{datos}")
+          #alert("Aquí debe correr el script para generar pdf y envío por correo")
+          #correr script para generar pdf y envío por correo:
+          with Notification("Este proceso tomará algo de tiempo. Por favor espera...", title = "GENERANDO REPORTE PDF"):
+            contador_intentos = 0
+            generacion_reporte = [None]
+            while contador_intentos <= 3 and generacion_reporte[0] != True:
+              contador_intentos += 1
+              try:
+                generacion_reporte = anvil.server.call('generacion_reporte_8D', datos)
+                #alert(generacion_reporte)
+              except Exception as Ex:
+                alert(Ex)
+                id_alerta = app_tables.calidad_8d_base.get(id_reporte_8d=self.registro_8d_etapa01['id_reporte_8d'], registro_principal=True)['id_alerta']
+                nombre_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)['nombre_registro'] #¿Seguro que así está bien hacer esta búsqueda?
+                folder_id_alerta = app_files.registros_alertas.get(id_alerta)
+                folder_registro_alerta = folder_id_alerta.get(nombre_alerta)
+                folder_8D = folder_registro_alerta.get("Reporte 8D")
+                reporte_8d_pdf = folder_8D.get(nombre_alerta + ".pdf")
+                if reporte_8d_pdf != None:
+                  generacion_reporte[0] = True
+                  url_reporte = str(reporte_8d_pdf.url)
+                  aux_str_1 = url_reporte.split("google-delegated.")
+                  aux_str_2 = aux_str_1[1].split("/")
+                  id_pdf = aux_str_2[0]
+                  self.ultimo_registro_8d['id_pdf'] = id_pdf
+                  break
+              else:
+                self.ultimo_registro_8d['id_pdf'] = generacion_reporte[1]
+                break
+            #alert(generacion_reporte)
+            if generacion_reporte[0]:
+              alert(VisorPDF(self.ultimo_registro_8d['id_pdf']), title = f"REPORTE 8D {self.label_ref_folio.text}",large=True)
+              Notification("El reporte 8D ha sido concluido.",title="REPORTE 8D TERMINADO").show()
+            else:
+              self.ultimo_registro_8d['etapa_y_status'] = "Etapa 3: en validación"
+              self.ultimo_registro_8d['id_pdf'] = None
+              alert("Un error inesperado ha sucedido al intentar generar el reporte 8D en formato PDF. Por favor notifique al equipo de sistemas.")
+        else:
+          envio_email = anvil.server.call(
+            'enviar_notificacion_8d',
+            datos = {
+              'tipo':'Aprobación',
+              'destinatarios': self.lista_email_creadores,
+              'cc': self.lista_email_validadores,
+              'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
+              'folio': self.label_ref_folio.text,
+            }
+          )
+          if envio_email[0]:
+            Notification("La Etapa " + self.ultimo_registro_8d['etapa_y_status'][6] + " del reporte 8D ha sido aprobada.",title="REGISTRO DE APROBACIÓN").show()
+          else:
+            alert(f"El registro de aprobación se llevó a cabo satisfactoriamente, pero no fue posible enviar notificación por correo electrónico. Por favor notifica al creador del reporte que puede continuar con la siguiente etapa de la investigación.\n\nTipo de error: {envio_email[1]}\nMensaje de error: {envio_email[2]}", title="ERROR AL ENVIAR EMAIL DE NOTIFICACIÓN", large=True) 
+        self.button_8D_volver_click()
 
   def button_8D_1_rechazar_reporte_click(self, **event_args):
     text_area_rechazo = TextArea(auto_expand=True)
