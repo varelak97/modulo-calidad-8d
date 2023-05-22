@@ -345,7 +345,7 @@ db_schema:
       admin_ui: {width: 200}
       type: datetime
   calidad_8d_validadores:
-    client: none
+    client: full
     server: full
     columns:
     - name: validador
@@ -353,7 +353,7 @@ db_schema:
       type: string
     title: CALIDAD_8D_Validadores
   calidad_8d_creadores:
-    client: none
+    client: full
     server: full
     columns:
     - name: creador

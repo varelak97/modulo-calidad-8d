@@ -25,10 +25,11 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   #validador = "ADAYELY BELLO SUASTEGUI"
   #email_validador = 'f.cortes@ensel.org'  #Este valor debe ser None terminando etapa de pruebas.
   
-  validadores = [r['validador'] for r in app_tables.calidad_8d_validadores.search()]
-  lista_email_validadores = [app_tables.rh_empleados.get(nombre_completo=item, registro_principal=True)['email_laboral'] for item in validadores]
-  lista_email_creadores = [app_tables.rh_empleados.get(nombre_completo=item, registro_principal=True)['email_laboral'] for item in creadores]
-  creadores = [r['creador'] for r in app_tables.calidad_8d_creadores.search()]
+  validadores = None
+  lista_email_validadores = None
+
+  creadores = None
+  lista_email_creadores = None
   
   componentes_deshabilitables_etapa_1 = None
   componentes_deshabilitables_etapa_2 = None
@@ -38,6 +39,14 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   def __init__(self, empleado, id_alerta, **properties):
     self.init_components(**properties)
     self.usuario_erp = empleado
+
+    self.validadores = [r['validador'] for r in app_tables.calidad_8d_validadores.search()]
+    self.lista_email_validadores = [app_tables.rh_empleados.get(nombre_completo=item, registro_principal=True)['email_laboral'] for item in self.validadores]
+    self.creadores = [r['creador'] for r in app_tables.calidad_8d_creadores.search()]
+    self.lista_email_creadores = [app_tables.rh_empleados.get(nombre_completo=item, registro_principal=True)['email_laboral'] for item in self.creadores]
+    
+  
+
     
     self.set_event_handler('x-folio_nuevo_reporte_click', self.folio_nuevo_reporte_click)
     self.set_event_handler('x-folio_reporte_existente_click', self.folio_reporte_existente_click)
@@ -1616,8 +1625,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           if nombre_partido[-1] in ('bmp','gif','tiff','jpg','jpeg','png'):
             imagenes_evidencia += archivo +'|'
         imagenes_evidencia = imagenes_evidencia[0:-1]
-      lista_destinatarios = [app_tables.rh_empleados.get(nombre_completo=validador, registro_principal=True)['email_laboral'] for validador in self.validadores]
-      lista_destinatarios.extend([app_tables.rh_empleados.get(nombre_completo=creador, registro_principal=True)['email_laboral'] for creador in self.creadores])
+      lista_destinatarios = self.lista_email_validadores
+      lista_destinatarios.extend(self.lista_email_creadores)
       destinatarios = ""
       for email in lista_destinatarios:
         destinatarios += email + ','
@@ -1695,8 +1704,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'enviar_notificacion_8d',
         datos = {
           'tipo':'Aprobación',
-          'destinatarios': [app_tables.rh_empleados.get(nombre_completo=creador, registro_principal=True)['email_laboral'] for creador in self.creadores],
-          'cc': [app_tables.rh_empleados.get(nombre_completo=validador, registro_principal=True)['email_laboral'] for validador in self.validadores],
+          'destinatarios': self.lista_email_creadores,
+          'cc': self.lista_email_validadores,
           'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
           'folio': self.label_ref_folio.text,
         }
@@ -1730,8 +1739,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         'enviar_notificacion_8d',
         datos = {
           'tipo':'Rechazo',
-          'destinatarios': [app_tables.rh_empleados.get(nombre_completo=creador, registro_principal=True)['email_laboral'] for creador in self.creadores],
-          'cc': [app_tables.rh_empleados.get(nombre_completo=validador, registro_principal=True)['email_laboral'] for validador in self.validadores],
+          'destinatarios': self.lista_email_creadores,
+          'cc': self.lista_email_validadores,
           'etapa': self.ultimo_registro_8d['etapa_y_status'][0:7],
           'folio': self.label_ref_folio.text,
           'detalles': str(text_area_rechazo.text).replace("\n", "<p>").strip()
