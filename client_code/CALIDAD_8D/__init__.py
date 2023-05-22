@@ -22,7 +22,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
   files_evidencias = []
   ultimo_registro_8d = None
   registro_8d_etapa01 = None
-  validador = "ADAYELY BELLO SUASTEGUI"
+  #validador = "ADAYELY BELLO SUASTEGUI"
+  validadores = ["JEFE DE CALIDAD"]
   email_validador = 'f.cortes@ensel.org'  #Este valor debe ser None terminando etapa de pruebas.
   componentes_deshabilitables_etapa_1 = None
   componentes_deshabilitables_etapa_2 = None
