@@ -201,13 +201,13 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       self.date_picker_fecha_apertura.date = self.ultimo_registro_8d['fecha_apertura']
       self.date_picker_fecha_cierre.date = self.ultimo_registro_8d['fecha_cierre']
       self.label_ref_descripcion_producto.text = registro_alerta['descripcion_producto'].strip()
-      """
+      
       areas_involucradas = ""
       for area in registro_alerta['procesos_involucrados']:
         areas_involucradas += area +", "
       self.label_ref_areas.text = areas_involucradas[0:-2]
-      self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
-      """
+      #self.drop_down_departamento.items = sorted([area.strip() for area in self.label_ref_areas.text.split(',')])
+      
       self.text_area_ref_defecto.text = registro_alerta['descripcion_problema'].strip()
       self.label_ref_tipo_reporte.text = registro_alerta['clasificacion_alerta'][5:]
       folder_alerta = app_files.registros_alertas.get(str(registro_alerta['id_registro_alerta'])).get(registro_alerta['nombre_registro'])
