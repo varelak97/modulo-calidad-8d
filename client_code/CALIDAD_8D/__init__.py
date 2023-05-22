@@ -1612,7 +1612,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
       ban_continuar = self.validar_fechas_alcanzadas(self.repeating_panel_acciones_de_contencion.items)
     elif "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
       ban_continuar = self.validar_fechas_alcanzadas(self.repeating_panel_acciones_correctivas.items)
-    elif "Etapa 2" in self.ultimo_registro_8d['etapa_y_status']:
+    elif "Etapa 3" in self.ultimo_registro_8d['etapa_y_status']:
       ban_aux_1 = self.validar_fechas_alcanzadas(self.repeating_panel_eficacia_acciones.items)
       ban_aux_2 = self.validar_fechas_alcanzadas(self.repeating_panel_prevencion_recurrencia.items)
       ban_continuar = ban_aux_1 and ban_aux_2
