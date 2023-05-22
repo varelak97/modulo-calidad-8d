@@ -344,3 +344,19 @@ db_schema:
     - name: marca_de_tiempo
       admin_ui: {width: 200}
       type: datetime
+  calidad_8d_validadores:
+    client: none
+    server: full
+    columns:
+    - name: validador
+      admin_ui: {order: 0, width: 200}
+      type: string
+    title: CALIDAD_8D_Validadores
+  calidad_8d_creadores:
+    client: none
+    server: full
+    columns:
+    - name: creador
+      admin_ui: {order: 0, width: 200}
+      type: string
+    title: CALIDAD_8D_Creadores
