@@ -12,6 +12,7 @@ import anvil.media
 import json
 
 from ..VisorPDF import VisorPDF
+from .VisorEvidencias import VisorEvidencias
 
 
 class CALIDAD_8D(CALIDAD_8DTemplate):
@@ -1452,12 +1453,26 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           if type(componente) is Link:
             componente.visible = True
       
-      
-
   def click_en_evidencia(self, partida, **event_args):
-    with Notification("Por favor espera...", title="PREPARANDO DESCARGA"):
+    #with Notification("Por favor espera...", title="PREPARANDO DESCARGA"):
+      #anvil.media.download(self.files_evidencias[partida - 1])
+    extension = self.files_evidencias[partida - 1].name.split(".")[-1].lower()
+    if extension in ("bmp","jpeg","jpg","png","tiff","svg","mp4","mpeg","mov","wmv","avi","pdf"):
+      res = alert(
+        content = VisorEvidencias(self.files_evidencias[partida - 1], extension),
+        title = self.files_evidencias[partida - 1].name,
+        buttons = [
+          ("DESCARGAR",True),
+          ("CERRAR", False)
+        ],
+        large=True
+      )
+      if res:
+        anvil.media.download(self.files_evidencias[partida - 1])
+    else:
       anvil.media.download(self.files_evidencias[partida - 1])
-
+    
+    
   def eliminar_evidencia(self, partida, **event_args):
     self.actualizar_repeating_panel(self.repeating_panel_evidencias, self.repeating_panel_evidencias.items, self.label_cantidad_evidencias)
     cantidad_inicial_items = int(self.label_cantidad_evidencias.text)
