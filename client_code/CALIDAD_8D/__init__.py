@@ -385,7 +385,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
     if alertas != None:
       for i in range(len(alertas)):
         alertas[i] = dict(alertas[i])
+        alert(alertas[i])
         registro_8d_base = app_tables.calidad_8d_base.get(registro_principal=True,id_alerta=alertas[i]['id_registro_alerta'])
+        alert(registro_8d_base)
         alertas[i]['fecha_apertura'] = str(registro_8d_base['fecha_apertura'])
         alertas[i]['etapa_y_status'] = registro_8d_base['etapa_y_status']
       alertas.sort(key=lambda d:d['fecha_apertura'], reverse=True)
