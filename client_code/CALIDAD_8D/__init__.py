@@ -158,7 +158,8 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         )
         registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
         registro_alerta['status_form_8d'] = True
-        
+        folder_registro_alerta = app_files.registros_alertas.get("REGISTROS").get(str(id_alerta)).get(registro_alerta['nombre_registro'])
+        folder_registro_alerta.create_folder("Reporte 8D")
         registro_8d_base = app_tables.calidad_8d_base.get(id_alerta = registro_alerta['id_registro_alerta'], registro_principal=True)
         self.validador = registro_8d_base['validador']
         #self.email_validador = app_tables.rh_empleados.get(nombre_completo=self.validador, registro_principal=True)['email_laboral']
@@ -193,6 +194,7 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
           marca_de_tiempo=datetime.now()
         )
         self.ultimo_registro_8d = app_tables.calidad_8d_base.get(id_alerta=id_alerta, registro_principal=True)
+        
       registro_alerta = app_tables.alertas_calidad_registros.get(id_registro_alerta=id_alerta, registro_principal=True)
       
       self.label_ref_lote.text = registro_alerta['lote'].strip()
