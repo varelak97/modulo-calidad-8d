@@ -982,7 +982,7 @@ components:
                 tooltip: ''
                 border: ''
                 foreground: ''
-                rows_per_page: 5
+                rows_per_page: 10
                 visible: true
                 wrap_on: never
                 show_page_controls: true
@@ -1313,7 +1313,7 @@ components:
               tooltip: ''
               border: ''
               foreground: ''
-              rows_per_page: 5
+              rows_per_page: 10
               visible: true
               wrap_on: never
               show_page_controls: true
@@ -1552,7 +1552,7 @@ components:
               tooltip: ''
               border: ''
               foreground: ''
-              rows_per_page: 5
+              rows_per_page: 10
               visible: true
               wrap_on: never
               show_page_controls: true
@@ -1661,7 +1661,7 @@ components:
             tooltip: ''
             border: ''
             foreground: ''
-            rows_per_page: 5
+            rows_per_page: 10
             visible: true
             wrap_on: never
             show_page_controls: true
@@ -1967,7 +1967,7 @@ components:
             tooltip: ''
             border: ''
             foreground: ''
-            rows_per_page: 5
+            rows_per_page: 10
             visible: true
             wrap_on: never
             show_page_controls: true
@@ -2259,7 +2259,7 @@ components:
             tooltip: ''
             border: ''
             foreground: ''
-            rows_per_page: 5
+            rows_per_page: 10
             visible: true
             wrap_on: never
             show_page_controls: true
@@ -2514,7 +2514,7 @@ components:
             tooltip: ''
             border: ''
             foreground: ''
-            rows_per_page: 20
+            rows_per_page: 10
             visible: true
             wrap_on: never
             show_page_controls: true
@@ -2635,7 +2635,7 @@ components:
               tooltip: ''
               border: ''
               foreground: ''
-              rows_per_page: 10
+              rows_per_page: 20
               visible: true
               wrap_on: never
               show_page_controls: true
