@@ -1538,7 +1538,9 @@ class CALIDAD_8D(CALIDAD_8DTemplate):
         id_folder_evidencias = id_folder_evidencias + 1 if id_folder_evidencias != None else 1
         folder_evidencias = folder_8D.create_folder(str(id_folder_evidencias))
         for file in self.files_evidencias:
-          folder_evidencias.create_file(file.name, file)
+          bytes_media = file.get_bytes()
+          blob_media = anvil.BlobMedia(content_type=file.content_type,content=bytes_media, name=file.name)
+          folder_evidencias.create_file(file.name, blob_media)
     if len(cambios_realizados) > 0:
       cambios_realizados = "Actualización en:\n" + cambios_realizados[0:-2]
     else:
