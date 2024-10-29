@@ -1,5 +1,5 @@
-container:
-  type: ColumnPanel
-  event_bindings: {show: form_show}
 components: []
+container:
+  event_bindings: {show: form_show}
+  type: ColumnPanel
 is_package: true

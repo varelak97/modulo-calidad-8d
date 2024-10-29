@@ -1,362 +1,359 @@
-dependencies: []
-services:
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {}
-- source: /runtime/services/google.yml
-  client_config:
-    app_files:
-    - capabilities: {canEdit: true, canCopy: false}
-      editable: true
-      copyable: false
-      embedLink: https://drive.google.com/embeddedfolderview?id=1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
-      copyRequiresWriterPermission: false
-      python_name: registros_alertas
-      explicitlyTrashed: false
-      lastModifyingUser:
-        displayName: ERP ENSEL
-        kind: drive#user
-        isAuthenticatedUser: true
-        permissionId: 06466331473864975350
-        emailAddress: erp@ensel.org
-        picture: {url: 'https://lh3.googleusercontent.com/a/default-user=s64'}
-      shared: true
-      createdDate: '2023-02-03T17:32:03.966Z'
-      id: 1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
-      owners:
-      - displayName: ERP ENSEL
-        kind: drive#user
-        isAuthenticatedUser: true
-        permissionId: 06466331473864975350
-        emailAddress: erp@ensel.org
-        picture: {url: 'https://lh3.googleusercontent.com/a/default-user=s64'}
-      markedViewedByMeDate: '1970-01-01T00:00:00.000Z'
-      spaces: [drive]
-      parents:
-      - {selfLink: 'https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT/parents/1bqajdamzXVxV20EYUMjedpngg78rDidO',
-        id: 1bqajdamzXVxV20EYUMjedpngg78rDidO, isRoot: false, kind: drive#parentReference,
-        parentLink: 'https://www.googleapis.com/drive/v2/files/1bqajdamzXVxV20EYUMjedpngg78rDidO'}
-      labels: {viewed: true, restricted: false, starred: false, hidden: false, trashed: false}
-      iconLink: https://drive-thirdparty.googleusercontent.com/16/type/application/vnd.google-apps.folder+shared
-      selfLink: https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
-      lastViewedByMeDate: '2023-04-17T14:19:26.463Z'
-      userPermission: {id: me, type: user, role: owner, kind: drive#permission, selfLink: 'https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT/permissions/me',
-        etag: '"ZKJvRhE3NF_09NR0mgsWtjA70Cw"', pendingOwner: false}
-      lastModifyingUserName: ERP ENSEL
-      etag: '"MTY3NTg5NTc4MzE3Nw"'
-      kind: drive#file
-      modifiedByMeDate: '2023-02-08T22:36:23.177Z'
-      title: REGISTROS
-      version: '412'
-      appDataContents: false
-      writersCanShare: true
-      alternateLink: https://drive.google.com/drive/folders/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
-      mimeType: application/vnd.google-apps.folder
-      modifiedDate: '2023-02-08T22:36:23.177Z'
-      quotaBytesUsed: '0'
-      ownerNames: [ERP ENSEL]
-  server_config: {enc_delegation_refresh_token: oBbykf0UBsjZ1uUeTSuStFnD/+U3Dg4QmETBaBufo5fFbOZ49wed74fAmCePM+uL1L94EioO3tfagI8XTK6SU5Y+eH7Czflhk+oJ+vLUKEEqd2xY7a3A7BzBbmPshzq8kcepVqJdfyQIm7oHYM2L1+tUKSRkdVKtUQ2BWG7Q8XuScp9FSFf1oRPhvTxfIhFJwMbbnvg+iLM3h971fJTaipJjliUPXtg8+qXwL4QWyMg/umCmiSU/SAbO+khFi7SIsc3u0nX5yjJGPuy5JUW1Ze5gCPeM1kaZz39WvzPuJe3y3o2C7nwmRz1f1SHb}
-startup: {type: form, module: A_Inicio}
-package_name: Modulo_Calidad_8D
 allow_embedding: false
-name: Modulo_Calidad_8D
-runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
-startup_form: null
 db_schema:
-  rh_empleados:
-    title: RH_Empleados
-    client: full
-    server: full
-    columns:
-    - name: partida
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: numero_empleado
-      admin_ui: {width: 200}
-      type: number
-    - name: nombre_completo
-      admin_ui: {width: 200}
-      type: string
-    - name: puesto
-      admin_ui: {width: 200}
-      type: string
-    - name: email_laboral
-      admin_ui: {width: 200}
-      type: string
-    - name: empleado_activo
-      admin_ui: {width: 200}
-      type: bool
-    - name: nombre_empleado
-      admin_ui: {width: 200}
-      type: string
-    - name: primer_apellido
-      admin_ui: {width: 200}
-      type: string
-    - name: segundo_apellido
-      admin_ui: {width: 200}
-      type: string
-    - name: fotografia
-      admin_ui: {width: 200}
-      type: media
-    - name: fecha_ingreso
-      admin_ui: {width: 200}
-      type: date
-    - name: fecha_baja
-      admin_ui: {width: 200}
-      type: date
-    - name: curp
-      admin_ui: {width: 200}
-      type: string
-    - name: fecha_nacimiento
-      admin_ui: {width: 200}
-      type: date
-    - name: sexo
-      admin_ui: {width: 200}
-      type: string
-    - name: pais_nacimiento
-      admin_ui: {width: 200}
-      type: string
-    - name: estado_nacimiento
-      admin_ui: {width: 200}
-      type: string
-    - name: ciudad_nacimiento
-      admin_ui: {width: 200}
-      type: string
-    - name: rfc
-      admin_ui: {width: 200}
-      type: string
-    - name: nss
-      admin_ui: {width: 200}
-      type: string
-    - name: domicilio_calle
-      admin_ui: {width: 200}
-      type: string
-    - name: domicilio_colonia
-      admin_ui: {width: 200}
-      type: string
-    - name: domicilio_municipio
-      admin_ui: {width: 200}
-      type: string
-    - name: domicilio_codigo_postal
-      admin_ui: {width: 200}
-      type: string
-    - name: telefono
-      admin_ui: {width: 200}
-      type: string
-    - name: comentarios_adicionales
-      admin_ui: {width: 200}
-      type: string
-    - name: actividad_registro
-      admin_ui: {width: 200}
-      type: string
-    - name: usuario_que_registra
-      admin_ui: {width: 200}
-      type: string
-    - name: marca_de_tiempo
-      admin_ui: {width: 200}
-      type: datetime
   alertas_calidad_registros:
+    client: full
+    columns:
+    - admin_ui: {width: 200}
+      name: id_registro_alerta
+      type: number
+    - admin_ui: {width: 200}
+      name: folio
+      type: string
+    - admin_ui: {width: 200}
+      name: fecha_hora_creacion
+      type: datetime
+    - admin_ui: {width: 200}
+      name: nombre_registro
+      type: string
+    - admin_ui: {width: 200}
+      name: fecha_alerta
+      type: date
+    - admin_ui: {width: 200}
+      name: usuario
+      type: string
+    - admin_ui: {width: 200}
+      name: clasificacion_alerta
+      type: string
+    - admin_ui: {width: 200}
+      name: tipo_alerta
+      type: string
+    - admin_ui: {width: 200}
+      name: area_que_reporta
+      type: string
+    - admin_ui: {width: 200}
+      name: area_que_reporta_otra
+      type: string
+    - admin_ui: {width: 200}
+      name: cantidad
+      type: number
+    - admin_ui: {width: 200}
+      name: lote
+      type: string
+    - admin_ui: {width: 200}
+      name: cliente
+      type: string
+    - admin_ui: {width: 200}
+      name: referencia_cliente
+      type: string
+    - admin_ui: {width: 200}
+      name: numero_de_parte
+      type: string
+    - admin_ui: {width: 200}
+      name: descripcion_producto
+      type: string
+    - admin_ui: {width: 200}
+      name: descripcion_problema
+      type: string
+    - admin_ui: {width: 200}
+      name: procesos_involucrados
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: condicion_especificada_1
+      type: string
+    - admin_ui: {width: 200}
+      name: condicion_especificada_2
+      type: string
+    - admin_ui: {width: 200}
+      name: condicion_rechazada_1
+      type: string
+    - admin_ui: {width: 200}
+      name: condicion_rechazada_2
+      type: string
+    - admin_ui: {width: 200}
+      name: comentarios
+      type: string
+    - admin_ui: {width: 200}
+      name: confirmacion_google_scripts
+      type: bool
+    - admin_ui: {width: 200}
+      name: google_url_id
+      type: string
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: cambios_realizados
+      type: string
+    - admin_ui: {width: 200}
+      name: status_reporte_sopa
+      type: bool
+    - admin_ui: {width: 200}
+      name: status_form_8d
+      type: bool
+    server: full
     title: Alertas_Calidad_Registros
-    client: full
-    server: full
-    columns:
-    - name: id_registro_alerta
-      admin_ui: {width: 200}
-      type: number
-    - name: folio
-      admin_ui: {width: 200}
-      type: string
-    - name: fecha_hora_creacion
-      admin_ui: {width: 200}
-      type: datetime
-    - name: nombre_registro
-      admin_ui: {width: 200}
-      type: string
-    - name: fecha_alerta
-      admin_ui: {width: 200}
-      type: date
-    - name: usuario
-      admin_ui: {width: 200}
-      type: string
-    - name: clasificacion_alerta
-      admin_ui: {width: 200}
-      type: string
-    - name: tipo_alerta
-      admin_ui: {width: 200}
-      type: string
-    - name: area_que_reporta
-      admin_ui: {width: 200}
-      type: string
-    - name: area_que_reporta_otra
-      admin_ui: {width: 200}
-      type: string
-    - name: cantidad
-      admin_ui: {width: 200}
-      type: number
-    - name: lote
-      admin_ui: {width: 200}
-      type: string
-    - name: cliente
-      admin_ui: {width: 200}
-      type: string
-    - name: referencia_cliente
-      admin_ui: {width: 200}
-      type: string
-    - name: numero_de_parte
-      admin_ui: {width: 200}
-      type: string
-    - name: descripcion_producto
-      admin_ui: {width: 200}
-      type: string
-    - name: descripcion_problema
-      admin_ui: {width: 200}
-      type: string
-    - name: procesos_involucrados
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: condicion_especificada_1
-      admin_ui: {width: 200}
-      type: string
-    - name: condicion_especificada_2
-      admin_ui: {width: 200}
-      type: string
-    - name: condicion_rechazada_1
-      admin_ui: {width: 200}
-      type: string
-    - name: condicion_rechazada_2
-      admin_ui: {width: 200}
-      type: string
-    - name: comentarios
-      admin_ui: {width: 200}
-      type: string
-    - name: confirmacion_google_scripts
-      admin_ui: {width: 200}
-      type: bool
-    - name: google_url_id
-      admin_ui: {width: 200}
-      type: string
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: cambios_realizados
-      admin_ui: {width: 200}
-      type: string
-    - name: status_reporte_sopa
-      admin_ui: {width: 200}
-      type: bool
-    - name: status_form_8d
-      admin_ui: {width: 200}
-      type: bool
-  calidad_8d_registros:
-    title: CALIDAD_8D_Registros
-    client: full
-    server: full
-    columns:
-    - name: id_reporte_8d
-      admin_ui: {width: 200}
-      type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
-      type: bool
-    - name: equipo_de_trabajo
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: acciones_de_contencion
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: inventarios
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: analisis_5_porques
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: causa_raiz
-      admin_ui: {width: 200}
-      type: string
-    - name: acciones_correctivas
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: validacion_eficacia
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: prevencion_recurrencia
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: evidencias
-      admin_ui: {width: 200}
-      type: simpleObject
-    - name: id_folder_evidencias
-      admin_ui: {width: 200}
-      type: number
-    - name: comentarios
-      admin_ui: {width: 200}
-      type: string
-    - name: cambios_realizados
-      admin_ui: {width: 200}
-      type: string
-    - name: usuario_que_registra
-      admin_ui: {width: 200}
-      type: string
-    - name: marca_de_tiempo
-      admin_ui: {width: 200}
-      type: datetime
   calidad_8d_base:
-    title: CALIDAD_8D_Base
     client: full
-    server: full
     columns:
-    - name: id_alerta
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: id_alerta
       type: number
-    - name: id_reporte_8d
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: id_reporte_8d
       type: number
-    - name: registro_principal
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: registro_principal
       type: bool
-    - name: fecha_apertura
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: fecha_apertura
       type: date
-    - name: fecha_cierre
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: fecha_cierre
       type: date
-    - name: creador
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: creador
       type: string
-    - name: validador
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: validador
       type: string
-    - name: etapa_y_status
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: etapa_y_status
       type: string
-    - name: id_pdf
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: id_pdf
       type: string
-    - name: cambios_realizados
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: cambios_realizados
       type: string
-    - name: usuario_que_registra
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: usuario_que_registra
       type: string
-    - name: marca_de_tiempo
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: marca_de_tiempo
       type: datetime
-  calidad_8d_validadores:
-    client: full
     server: full
-    columns:
-    - name: validador
-      admin_ui: {order: 0, width: 200}
-      type: string
-    title: CALIDAD_8D_Validadores
+    title: CALIDAD_8D_Base
   calidad_8d_creadores:
     client: full
-    server: full
     columns:
-    - name: creador
-      admin_ui: {order: 0, width: 200}
+    - admin_ui: {order: 0, width: 200}
+      name: creador
       type: string
+    server: full
     title: CALIDAD_8D_Creadores
+  calidad_8d_registros:
+    client: full
+    columns:
+    - admin_ui: {width: 200}
+      name: id_reporte_8d
+      type: number
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: equipo_de_trabajo
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: acciones_de_contencion
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: inventarios
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: analisis_5_porques
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: causa_raiz
+      type: string
+    - admin_ui: {width: 200}
+      name: acciones_correctivas
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: validacion_eficacia
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: prevencion_recurrencia
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: evidencias
+      type: simpleObject
+    - admin_ui: {width: 200}
+      name: id_folder_evidencias
+      type: number
+    - admin_ui: {width: 200}
+      name: comentarios
+      type: string
+    - admin_ui: {width: 200}
+      name: cambios_realizados
+      type: string
+    - admin_ui: {width: 200}
+      name: usuario_que_registra
+      type: string
+    - admin_ui: {width: 200}
+      name: marca_de_tiempo
+      type: datetime
+    server: full
+    title: CALIDAD_8D_Registros
+  calidad_8d_validadores:
+    client: full
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: validador
+      type: string
+    server: full
+    title: CALIDAD_8D_Validadores
+  rh_empleados:
+    client: full
+    columns:
+    - admin_ui: {width: 200}
+      name: partida
+      type: number
+    - admin_ui: {width: 200}
+      name: registro_principal
+      type: bool
+    - admin_ui: {width: 200}
+      name: numero_empleado
+      type: number
+    - admin_ui: {width: 200}
+      name: nombre_completo
+      type: string
+    - admin_ui: {width: 200}
+      name: puesto
+      type: string
+    - admin_ui: {width: 200}
+      name: email_laboral
+      type: string
+    - admin_ui: {width: 200}
+      name: empleado_activo
+      type: bool
+    - admin_ui: {width: 200}
+      name: nombre_empleado
+      type: string
+    - admin_ui: {width: 200}
+      name: primer_apellido
+      type: string
+    - admin_ui: {width: 200}
+      name: segundo_apellido
+      type: string
+    - admin_ui: {width: 200}
+      name: fotografia
+      type: media
+    - admin_ui: {width: 200}
+      name: fecha_ingreso
+      type: date
+    - admin_ui: {width: 200}
+      name: fecha_baja
+      type: date
+    - admin_ui: {width: 200}
+      name: curp
+      type: string
+    - admin_ui: {width: 200}
+      name: fecha_nacimiento
+      type: date
+    - admin_ui: {width: 200}
+      name: sexo
+      type: string
+    - admin_ui: {width: 200}
+      name: pais_nacimiento
+      type: string
+    - admin_ui: {width: 200}
+      name: estado_nacimiento
+      type: string
+    - admin_ui: {width: 200}
+      name: ciudad_nacimiento
+      type: string
+    - admin_ui: {width: 200}
+      name: rfc
+      type: string
+    - admin_ui: {width: 200}
+      name: nss
+      type: string
+    - admin_ui: {width: 200}
+      name: domicilio_calle
+      type: string
+    - admin_ui: {width: 200}
+      name: domicilio_colonia
+      type: string
+    - admin_ui: {width: 200}
+      name: domicilio_municipio
+      type: string
+    - admin_ui: {width: 200}
+      name: domicilio_codigo_postal
+      type: string
+    - admin_ui: {width: 200}
+      name: telefono
+      type: string
+    - admin_ui: {width: 200}
+      name: comentarios_adicionales
+      type: string
+    - admin_ui: {width: 200}
+      name: actividad_registro
+      type: string
+    - admin_ui: {width: 200}
+      name: usuario_que_registra
+      type: string
+    - admin_ui: {width: 200}
+      name: marca_de_tiempo
+      type: datetime
+    server: full
+    title: RH_Empleados
+dependencies: []
+name: Modulo_Calidad_8D
+package_name: Modulo_Calidad_8D
+runtime_options: {client_version: '3', server_spec: null, server_version: python3-full, version: 2}
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+- client_config:
+    app_files:
+    - alternateLink: https://drive.google.com/drive/folders/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      appDataContents: false
+      capabilities: {canCopy: false, canEdit: true}
+      copyRequiresWriterPermission: false
+      copyable: false
+      createdDate: '2023-02-03T17:32:03.966Z'
+      editable: true
+      embedLink: https://drive.google.com/embeddedfolderview?id=1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      etag: '"MTY3NTg5NTc4MzE3Nw"'
+      explicitlyTrashed: false
+      iconLink: https://drive-thirdparty.googleusercontent.com/16/type/application/vnd.google-apps.folder+shared
+      id: 1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      kind: drive#file
+      labels: {hidden: false, restricted: false, starred: false, trashed: false, viewed: true}
+      lastModifyingUser:
+        displayName: ERP ENSEL
+        emailAddress: erp@ensel.org
+        isAuthenticatedUser: true
+        kind: drive#user
+        permissionId: '06466331473864975350'
+        picture: {url: 'https://lh3.googleusercontent.com/a/default-user=s64'}
+      lastModifyingUserName: ERP ENSEL
+      lastViewedByMeDate: '2023-04-17T14:19:26.463Z'
+      markedViewedByMeDate: '1970-01-01T00:00:00.000Z'
+      mimeType: application/vnd.google-apps.folder
+      modifiedByMeDate: '2023-02-08T22:36:23.177Z'
+      modifiedDate: '2023-02-08T22:36:23.177Z'
+      ownerNames: [ERP ENSEL]
+      owners:
+      - displayName: ERP ENSEL
+        emailAddress: erp@ensel.org
+        isAuthenticatedUser: true
+        kind: drive#user
+        permissionId: '06466331473864975350'
+        picture: {url: 'https://lh3.googleusercontent.com/a/default-user=s64'}
+      parents:
+      - {id: 1bqajdamzXVxV20EYUMjedpngg78rDidO, isRoot: false, kind: drive#parentReference, parentLink: 'https://www.googleapis.com/drive/v2/files/1bqajdamzXVxV20EYUMjedpngg78rDidO', selfLink: 'https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT/parents/1bqajdamzXVxV20EYUMjedpngg78rDidO'}
+      python_name: registros_alertas
+      quotaBytesUsed: '0'
+      selfLink: https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT
+      shared: true
+      spaces: [drive]
+      title: REGISTROS
+      userPermission: {etag: '"ZKJvRhE3NF_09NR0mgsWtjA70Cw"', id: me, kind: drive#permission, pendingOwner: false, role: owner, selfLink: 'https://www.googleapis.com/drive/v2/files/1pl741Ngp8lJzoCaOgCXtbBPdUzD41edT/permissions/me', type: user}
+      version: '412'
+      writersCanShare: true
+  server_config: {enc_delegation_refresh_token: oBbykf0UBsjZ1uUeTSuStFnD/+U3Dg4QmETBaBufo5fFbOZ49wed74fAmCePM+uL1L94EioO3tfagI8XTK6SU5Y+eH7Czflhk+oJ+vLUKEEqd2xY7a3A7BzBbmPshzq8kcepVqJdfyQIm7oHYM2L1+tUKSRkdVKtUQ2BWG7Q8XuScp9FSFf1oRPhvTxfIhFJwMbbnvg+iLM3h971fJTaipJjliUPXtg8+qXwL4QWyMg/umCmiSU/SAbO+khFi7SIsc3u0nX5yjJGPuy5JUW1Ze5gCPeM1kaZz39WvzPuJe3y3o2C7nwmRz1f1SHb}
+  source: /runtime/services/google.yml
+startup: {module: A_Inicio, type: form}
+startup_form: null
